@@ -5,7 +5,7 @@ import './Certifications.css';
 const Certifications = () => {
   const degree = {
     title: 'Bachiller en Desarrollo de Software',
-    issuer: 'Grado Académico · Formación Universitaria',
+    issuer: 'Grado Académico · Formación Técnica Profesional',
     image: '/titulobachiller.webp'
   };
 
@@ -37,7 +37,7 @@ const Certifications = () => {
           <span className="section-index">04 · Quién respalda tu proyecto</span>
           <h2 className="section-heading">Ingeniería formal aplicada a negocios reales</h2>
           <p className="section-lead">
-            Combino formación universitaria en desarrollo de software con experiencia práctica desplegando plataformas seguras en la nube.
+            Combino formación técnica profesional en desarrollo de software con experiencia práctica desplegando plataformas seguras en la nube.
           </p>
         </div>
 
