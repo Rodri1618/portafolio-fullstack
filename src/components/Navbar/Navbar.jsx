@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Sun, Moon } from 'lucide-react';
+import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
 import './Navbar.css';
 
 const Navbar = () => {
@@ -18,7 +18,7 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 16);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -33,29 +33,22 @@ const Navbar = () => {
   };
 
   const navLinks = [
-    { name: 'Inicio', href: '#home' },
     { name: 'Servicios', href: '#solutions' },
     { name: 'Proyectos', href: '#projects' },
-    { name: 'Cómo Trabajo', href: '#workflow' },
+    { name: 'Proceso', href: '#workflow' },
     { name: 'Respaldo', href: '#certifications' },
     { name: 'Contacto', href: '#contact' },
   ];
 
   return (
-    <nav className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}>
+    <header className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}>
       <div className="container navbar-container">
         <a href="#home" className="navbar-brand">
-          <div className="brand-badge">
-            <img src="/favicon.svg" alt="Logo Rodrigo Dulanto" className="brand-favicon" />
-          </div>
-          <div className="brand-text">
-            <span className="brand-name">Rodrigo <span className="text-gradient">Dulanto</span></span>
-            <span className="brand-role">Software & Web Solutions</span>
-          </div>
+          <img src="/favicon.svg" alt="Logo Rodrigo Dulanto" className="brand-favicon" />
+          <span className="brand-name">Rodrigo Dulanto</span>
         </a>
 
-        {/* Desktop Nav */}
-        <div className="desktop-nav-wrapper">
+        <nav className="desktop-nav-wrapper" aria-label="Navegación principal">
           <ul className="nav-links">
             {navLinks.map((link) => (
               <li key={link.name}>
@@ -66,30 +59,29 @@ const Navbar = () => {
 
           <div className="navbar-right">
             <button onClick={toggleTheme} className="theme-toggle" aria-label="Cambiar tema">
-              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+              {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
             </button>
-            <a href="#contact" className="btn btn-primary navbar-cta-btn">
-              Cotizar Proyecto
+            <a href="#contact" className="navbar-cta-link">
+              <span>Cotizar</span>
+              <ArrowUpRight size={15} />
             </a>
           </div>
-        </div>
+        </nav>
 
-        {/* Mobile Controls */}
         <div className="mobile-controls">
           <button onClick={toggleTheme} className="theme-toggle" aria-label="Cambiar tema">
-            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
           </button>
           <button
             className="mobile-toggle"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Abrir menú"
           >
-            {isOpen ? <X size={22} /> : <Menu size={22} />}
+            {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
 
-      {/* Simple Mobile Dropdown */}
       {isOpen && (
         <div className="mobile-nav">
           <ul className="nav-links-mobile">
@@ -104,10 +96,20 @@ const Navbar = () => {
                 </a>
               </li>
             ))}
+            <li className="mobile-cta-item">
+              <a
+                href="#contact"
+                className="btn btn-primary mobile-cta-btn"
+                onClick={() => setIsOpen(false)}
+              >
+                <span>Cotizar proyecto</span>
+                <ArrowUpRight size={15} />
+              </a>
+            </li>
           </ul>
         </div>
       )}
-    </nav>
+    </header>
   );
 };
 

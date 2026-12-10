@@ -1,107 +1,99 @@
 .workflow-section {
   position: relative;
+  background-color: var(--bg-band-workflow);
+  background-image: radial-gradient(ellipse 65% 45% at 50% 100%, rgba(16, 185, 129, 0.06) 0%, transparent 70%);
 }
 
-.workflow-steps-grid {
+[data-theme='light'] .workflow-section {
+  background-image: none;
+}
+
+.workflow-timeline {
+  list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
-.workflow-step-card {
-  padding: 2.5rem 2.15rem;
+.workflow-timeline::before {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  background: var(--border-hairline);
+  z-index: 0;
+}
+
+.workflow-step {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
-  position: relative;
-  overflow: hidden;
-}
-
-.workflow-step-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-highlight);
-}
-
-.step-top {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.35rem;
+  text-align: center;
+  gap: 0.7rem;
 }
 
-.step-badge {
-  font-size: 0.76rem;
-  font-weight: 700;
-  padding: 0.28rem 0.8rem;
+.workflow-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
   border-radius: 999px;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 0.4rem;
 }
 
-.step-icon-box {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+.workflow-icon-badge {
   display: flex;
   align-items: center;
-  justify-content: center;
+  color: var(--accent-primary);
 }
 
-.step-accent-warm .step-badge,
-.step-accent-warm .step-icon-box {
-  background: rgba(245, 158, 11, 0.14);
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  color: #fbbf24;
+.workflow-num-tag {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--accent-warm);
 }
 
-.step-accent-blue .step-badge,
-.step-accent-blue .step-icon-box {
-  background: rgba(59, 130, 246, 0.14);
-  border: 1px solid rgba(59, 130, 246, 0.35);
-  color: #60a5fa;
-}
-
-.step-accent-emerald .step-badge,
-.step-accent-emerald .step-icon-box {
-  background: rgba(16, 185, 129, 0.14);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  color: #34d399;
-}
-
-[data-theme='light'] .step-accent-warm .step-badge,
-[data-theme='light'] .step-accent-warm .step-icon-box {
-  color: #b45309;
-}
-
-[data-theme='light'] .step-accent-blue .step-badge,
-[data-theme='light'] .step-accent-blue .step-icon-box {
-  color: #1d4ed8;
-}
-
-[data-theme='light'] .step-accent-emerald .step-badge,
-[data-theme='light'] .step-accent-emerald .step-icon-box {
-  color: #047857;
-}
-
-.workflow-step-card h3 {
-  font-size: 1.32rem;
+.workflow-title {
+  font-size: 1.18rem;
   font-weight: 700;
   color: var(--text-primary);
+  line-height: 1.25;
 }
 
-.workflow-step-card p {
+.workflow-desc {
   font-size: 0.92rem;
   color: var(--text-secondary);
-  line-height: 1.58;
+  line-height: 1.6;
+  max-width: 30ch;
 }
 
-@media (max-width: 900px) {
-  .workflow-steps-grid {
+@media (max-width: 860px) {
+  .workflow-timeline {
     grid-template-columns: 1fr;
-    gap: 1.4rem;
+    gap: 2rem;
+    max-width: 460px;
   }
 
-  .workflow-step-card {
-    padding: 1.85rem 1.6rem;
+  .workflow-timeline::before {
+    display: none;
+  }
+
+  .workflow-step:not(:last-child)::after {
+    content: '';
+    width: 1px;
+    height: 20px;
+    background: var(--border-hairline);
+    margin-top: 0.5rem;
   }
 }

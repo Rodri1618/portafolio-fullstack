@@ -25,8 +25,11 @@ function App() {
         <Certifications />
         <Contact />
       </main>
-      <footer style={{ textAlign: 'center', padding: '2.5rem 1.25rem', borderTop: '1px solid var(--border-glass)', color: 'var(--text-secondary)', fontSize: '0.86rem' }}>
-        <p>© {CURRENT_YEAR} <strong>Rodrigo Dulanto</strong> · Ingeniería de Software & Soluciones para Empresas</p>
+      <footer className="site-footer" style={{ backgroundColor: 'var(--bg-closing)', borderTop: '1px solid rgba(255, 255, 255, 0.1)', color: '#94a3b8', fontSize: '0.84rem', textAlign: 'center' }}>
+        <div className="container" style={{ paddingTop: '1.85rem', paddingBottom: '4.5rem', display: 'flex', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem 1rem' }}>
+          <p>© {CURRENT_YEAR} <strong style={{ color: '#f8fafc' }}>Rodrigo Dulanto</strong> · Ingeniería de Software &amp; Soluciones para Empresas</p>
+          <span style={{ fontSize: '0.8rem', color: '#64748b' }}>· Lima, Perú</span>
+        </div>
       </footer>
       <FloatingAdvisor />
       <Analytics />

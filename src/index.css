@@ -1,83 +1,85 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'IBM Plex Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* 60-30-10 Triadic Palette (Dark Mode):
-     60% Deep Indigo Obsidian | 30% Royal Blue & Violet | 10% Warm Amber Gold */
-  --bg-primary: #080b14;
-  --bg-secondary: #0f1526;
-  --bg-card: linear-gradient(165deg, rgba(26, 35, 62, 0.78) 0%, rgba(15, 21, 38, 0.9) 100%);
-  --bg-glass: rgba(20, 28, 50, 0.75);
-  --bg-glass-strong: rgba(11, 16, 30, 0.94);
+  /* Dark Theme: Perceptible Contrast Between Every Adjacent Section */
+  --bg-primary: #080c15;
+  --bg-hero: #060911;
+  --bg-band-alt: #111a2e;
+  --bg-band-workflow: #131d34;
+  --bg-band-certs: #0a0f1c;
+  --bg-elevated: #17223a;
+  --bg-closing: #04060c;
+  --bg-glass-strong: rgba(6, 9, 17, 0.94);
 
   --text-primary: #f8fafc;
-  --text-secondary: #b4c2d6;
+  --text-secondary: #a7b4c9;
+  --text-muted: #6e7d96;
 
-  /* 3-Color Triad: Blue (Trust) + Violet (Innovation) + Amber Gold (Warmth & Action) */
   --accent-primary: #3b82f6;
-  --accent-secondary: #8b5cf6;
+  --accent-primary-hover: #2563eb;
   --accent-warm: #f59e0b;
+  --accent-warm-soft: rgba(245, 158, 11, 0.14);
   --accent-success: #10b981;
 
-  --border-glass: rgba(255, 255, 255, 0.09);
-  --border-specular: rgba(255, 255, 255, 0.18);
-  --border-highlight: rgba(139, 92, 246, 0.42);
-  --border-warm: rgba(245, 158, 11, 0.45);
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --border-accent: rgba(59, 130, 246, 0.4);
 
-  --shadow-neon: 0 12px 32px rgba(79, 70, 229, 0.35);
-  --shadow-warm: 0 12px 32px rgba(245, 158, 11, 0.22);
-  --shadow-glass: 0 14px 36px rgba(0, 0, 0, 0.42);
+  --surface-subtle: rgba(255, 255, 255, 0.03);
+  --surface-hover: rgba(255, 255, 255, 0.06);
 
-  --btn-bg: linear-gradient(135deg, #2563eb 0%, #7c3aed 55%, #db2777 100%);
-  --btn-text: #ffffff;
+  --btn-bg: #f8fafc;
+  --btn-text: #070a12;
+  --btn-primary-bg: #2563eb;
+  --btn-primary-text: #ffffff;
 
-  --surface-bg: rgba(255, 255, 255, 0.05);
-  --surface-hover: rgba(255, 255, 255, 0.1);
+  --badge-bg: rgba(59, 130, 246, 0.12);
+  --badge-text: #93c5fd;
 
-  --badge-bg: rgba(245, 158, 11, 0.13);
-  --badge-text: #fbbf24;
-
-  --gradient-main: linear-gradient(135deg, #60a5fa 0%, #a855f7 52%, #f59e0b 100%);
-  --transition-smooth: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-subtle: 0 4px 16px rgba(0, 0, 0, 0.22);
+  --transition-smooth: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme='light'] {
-  /* 60-30-10 Triadic Palette (Light Mode) */
-  --bg-primary: #f8fafc;
-  --bg-secondary: #eef2f9;
-  --bg-card: linear-gradient(165deg, #ffffff 0%, #f8fafc 100%);
-  --bg-glass: rgba(255, 255, 255, 0.9);
-  --bg-glass-strong: rgba(255, 255, 255, 0.96);
+  /* Light Theme: Distinct Tonal Contrast Between Sections */
+  --bg-primary: #ffffff;
+  --bg-hero: #ffffff;
+  --bg-band-alt: #e6effb;
+  --bg-band-workflow: #eceff5;
+  --bg-band-certs: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-closing: #0b1324;
+  --bg-glass-strong: rgba(255, 255, 255, 0.95);
 
   --text-primary: #0f172a;
   --text-secondary: #475569;
+  --text-muted: #64748b;
 
   --accent-primary: #2563eb;
-  --accent-secondary: #7c3aed;
-  --accent-warm: #d97706;
+  --accent-primary-hover: #1d4ed8;
+  --accent-warm: #b45309;
+  --accent-warm-soft: rgba(180, 83, 9, 0.1);
   --accent-success: #059669;
 
-  --border-glass: rgba(15, 23, 42, 0.09);
-  --border-specular: rgba(255, 255, 255, 0.9);
-  --border-highlight: rgba(124, 58, 237, 0.32);
-  --border-warm: rgba(217, 119, 6, 0.35);
+  --border-hairline: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --border-accent: rgba(37, 99, 235, 0.32);
 
-  --shadow-neon: 0 10px 28px rgba(79, 70, 229, 0.22);
-  --shadow-warm: 0 10px 28px rgba(217, 119, 6, 0.16);
-  --shadow-glass: 0 12px 32px rgba(15, 23, 42, 0.06);
+  --surface-subtle: rgba(15, 23, 42, 0.025);
+  --surface-hover: rgba(15, 23, 42, 0.05);
 
-  --btn-bg: linear-gradient(135deg, #2563eb 0%, #7c3aed 60%, #e11d48 100%);
+  --btn-bg: #0f172a;
   --btn-text: #ffffff;
+  --btn-primary-bg: #2563eb;
+  --btn-primary-text: #ffffff;
 
-  --surface-bg: rgba(15, 23, 42, 0.04);
-  --surface-hover: rgba(15, 23, 42, 0.08);
+  --badge-bg: rgba(37, 99, 235, 0.08);
+  --badge-text: #1d4ed8;
 
-  --badge-bg: rgba(217, 119, 6, 0.11);
-  --badge-text: #b45309;
-
-  --gradient-main: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #d97706 100%);
+  --shadow-subtle: 0 4px 18px rgba(15, 23, 42, 0.05);
 }
 
 * {
@@ -107,14 +109,12 @@ html {
 
 body {
   font-family: var(--font-sans);
-  font-optical-sizing: auto;
-  font-weight: 450;
-  font-size: 1.02rem;
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  font-weight: 400;
+  font-size: clamp(0.95rem, 1vw, 1.02rem);
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  line-height: 1.62;
-  letter-spacing: -0.012em;
+  line-height: 1.65;
+  letter-spacing: -0.004em;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -127,12 +127,11 @@ h2,
 h3,
 h4,
 h5,
-h6,
-.section-title {
+h6 {
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: -0.015em;
-  word-spacing: 0.03em;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
@@ -145,120 +144,113 @@ a {
   color: inherit;
 }
 
-/* Tactile 3D Card Depth */
-.glass-panel {
-  background: var(--bg-card);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--border-glass);
-  border-top: 1px solid var(--border-specular);
-  border-radius: 22px;
-  box-shadow: var(--shadow-glass);
-  transition: var(--transition-smooth);
-}
-
-.text-gradient {
-  background: var(--gradient-main);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
 .container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 0 clamp(1.25rem, 5vw, 3.5rem);
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
 }
 
 .section {
-  padding: clamp(6.5rem, 11vw, 9rem) 0;
+  padding: clamp(4.5rem, 8vw, 6.5rem) 0;
   position: relative;
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border-strong);
 }
 
-.section-alt {
-  background: linear-gradient(
-    180deg,
-    rgba(15, 21, 38, 0.85) 0%,
-    rgba(22, 28, 52, 0.65) 50%,
-    rgba(15, 21, 38, 0.85) 100%
-  );
-  border-top: 1px solid var(--border-glass);
-  border-bottom: 1px solid var(--border-glass);
+.section-muted {
+  background-color: var(--bg-band-alt);
 }
 
-[data-theme='light'] .section-alt {
-  background: linear-gradient(
-    180deg,
-    rgba(238, 242, 249, 0.9) 0%,
-    rgba(245, 243, 255, 0.85) 50%,
-    rgba(238, 242, 249, 0.9) 100%
-  );
+.section-workflow {
+  background-color: var(--bg-band-workflow);
 }
 
-.section-title {
-  font-size: clamp(2.05rem, 4.4vw, 3.25rem);
-  font-weight: 800;
-  margin-bottom: 3.5rem;
+.section-certs {
+  background-color: var(--bg-band-certs);
+}
+
+/* Clean Section Header (No noisy pill border) */
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  color: var(--text-primary);
-  line-height: 1.15;
+  gap: 0.6rem;
+  margin: 0 auto clamp(2.5rem, 5vw, 3.5rem);
+  max-width: 660px;
 }
 
-/* Warm Amber 3rd Color Eyebrow Pill */
-.section-title span {
-  display: block;
-  width: fit-content;
-  margin: 0 auto 0.75rem;
+.section-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  color: var(--badge-text);
-  background: var(--badge-bg);
-  border: 1px solid var(--border-warm);
-  padding: 0.28rem 0.9rem;
-  border-radius: 9999px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 1.2px;
+  color: var(--accent-warm);
 }
 
+.section-index::before {
+  content: '';
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-warm);
+}
+
+.section-heading {
+  font-size: clamp(1.75rem, 3.4vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--text-primary);
+}
+
+.section-lead {
+  font-size: clamp(0.95rem, 1.25vw, 1.04rem);
+  color: var(--text-secondary);
+  line-height: 1.62;
+  max-width: 54ch;
+}
+
+/* Clean Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  padding: 0.9rem 1.75rem;
-  border-radius: 9999px;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 9px;
   font-weight: 600;
   transition: var(--transition-smooth);
   cursor: pointer;
-  border: none;
+  border: 1px solid transparent;
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  line-height: 1.2;
 }
 
 .btn-primary {
-  background: var(--btn-bg);
-  color: var(--btn-text);
-  box-shadow: var(--shadow-neon);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.08);
-  box-shadow: 0 14px 34px rgba(124, 58, 237, 0.42);
+  background: var(--accent-primary-hover);
+  transform: translateY(-1px);
 }
 
 .btn-secondary {
-  background: var(--surface-bg);
-  border: 1px solid var(--border-glass);
+  background: transparent;
+  border: 1px solid var(--border-strong);
   color: var(--text-primary);
 }
 
 .btn-secondary:hover {
   background: var(--surface-hover);
-  border-color: var(--border-highlight);
-  transform: translateY(-2px);
+  border-color: var(--text-secondary);
 }
 
 @media (max-width: 768px) {
@@ -267,10 +259,10 @@ a {
   }
 
   .section {
-    padding: 5.25rem 0;
+    padding: 3.75rem 0;
   }
 
-  .section-title {
-    margin-bottom: 2.35rem;
+  .section-header {
+    margin-bottom: 2.25rem;
   }
 }
