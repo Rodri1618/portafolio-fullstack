@@ -106,21 +106,12 @@ const FloatingAdvisor = () => {
             type="button"
             className="advisor-launcher-btn"
             onClick={() => setIsOpen(true)}
-            aria-label="Abrir consulta directa por WhatsApp"
+            aria-label="Cotizar por WhatsApp"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.22 }}
           >
-            <span className="launcher-wa-badge" aria-hidden="true">
-              <FaWhatsapp size={19} />
-            </span>
-            <span className="launcher-copy">
-              <strong className="launcher-title">Asesoría WhatsApp</strong>
-              <span className="launcher-sub">
-                <span className="launcher-online-dot" aria-hidden="true" />
-                Respuesta en el día
-              </span>
-            </span>
+            <FaWhatsapp size={25} className="launcher-wa-icon" />
           </motion.button>
         )}
       </AnimatePresence>

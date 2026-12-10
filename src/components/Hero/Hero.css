@@ -1,10 +1,54 @@
 .hero-section {
   position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
   background-color: var(--bg-hero);
-  padding: clamp(7rem, 10.5vw, 9rem) 0 clamp(4.25rem, 7.5vw, 6.25rem);
+  padding: clamp(5.5rem, 8vw, 6.75rem) 0 clamp(3rem, 5vw, 4.25rem);
+}
+
+/* Subtle architectural line-grid & soft ambient light scoped only to Hero */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 78% 68% at 68% 42%, rgba(0, 0, 0, 0.9) 0%, transparent 74%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 68% at 68% 42%, rgba(0, 0, 0, 0.9) 0%, transparent 74%);
+}
+
+[data-theme='light'] .hero-section::before {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+}
+
+.hero-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 55% 50% at 76% 42%, rgba(37, 99, 235, 0.11) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 40% at 15% 20%, rgba(245, 158, 11, 0.05) 0%, transparent 70%);
+}
+
+[data-theme='light'] .hero-section::after {
+  background:
+    radial-gradient(ellipse 55% 50% at 76% 42%, rgba(37, 99, 235, 0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 40% at 15% 20%, rgba(180, 83, 9, 0.04) 0%, transparent 70%);
 }
 
 .hero-layout {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: clamp(2.5rem, 5vw, 4.5rem);
@@ -178,8 +222,52 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .portrait-svg-orbit {
+  .portrait-svg-orbit,
+  .scroll-cue-dot {
     animation: none;
+  }
+}
+
+/* Subtle Bottom Scroll Indicator */
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: 20px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+  opacity: 0.65;
+  transition: opacity var(--transition-smooth), border-color var(--transition-smooth);
+}
+
+.hero-scroll-cue:hover {
+  opacity: 1;
+  border-color: var(--accent-primary);
+}
+
+.scroll-cue-dot {
+  width: 3px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  animation: scrollCueGlide 2.2s ease-in-out infinite;
+}
+
+@keyframes scrollCueGlide {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  60% {
+    transform: translateY(9px);
+    opacity: 0.25;
   }
 }
 
@@ -242,7 +330,12 @@
 
 @media (max-width: 540px) {
   .hero-section {
-    padding: 5.5rem 0 3.25rem;
+    min-height: 100svh;
+    padding: 4.75rem 0 3.5rem;
+  }
+
+  .hero-scroll-cue {
+    bottom: 1rem;
   }
 
   .hero-portrait-stage {
