@@ -94,7 +94,7 @@ const Projects = () => {
       images: ['/image-hse.webp'],
       imageClass: 'project-image-hse',
       tech: 'React · PostgreSQL',
-      live: 'https://app.riskpreventionperu.com/login',
+      live: 'https://app.riskpreventionperu.com/',
       ctaLabel: 'Ver sistema'
     },
     {
@@ -106,7 +106,7 @@ const Projects = () => {
       images: ['/image-bowtie.webp'],
       imageClass: 'project-image-hse',
       tech: 'React · TypeScript · PostgreSQL',
-      live: 'https://bowtie.riskpreventionperu.com/login',
+      live: 'https://bowtie.riskpreventionperu.com/',
       ctaLabel: 'Ver plataforma'
     }
   ];
