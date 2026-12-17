@@ -65,6 +65,8 @@ import {
 } from 'react-icons/si';
 import SignaturePadField from './SignaturePadField';
 import LimaGeoMap from '../Solutions/LimaGeoMap';
+import EmprendedoresSimulator from './EmprendedoresSimulator';
+import { useEmprendedoresPos } from './useEmprendedoresPos';
 import './TechLaunchpad.css';
 
 const easeEditorial = [0.22, 1, 0.36, 1];
@@ -75,14 +77,14 @@ const INDUSTRIES = [
     label: 'Emprendedores',
     icon: Store,
     categoryFilter: 'ecommerce',
-    url: 'Demo · Tienda y Yape',
+    url: 'mitienda.pe/catalogo',
     photo: '/solutions/entrepreneur-store.webp',
     photoAlt: 'Tienda moderna de emprendimiento en Lima',
-    photoBadge: 'Tienda Física + Web · Yape / Plin',
+    photoBadge: 'Tienda WhatsApp · Lima y Provincia',
     modules: [
-      { label: '1. Catálogo', icon: Store },
+      { label: '1. Tienda', icon: Store },
       { label: '2. Pago Yape', icon: QrCode },
-      { label: '3. Caja día', icon: Wallet }
+      { label: '3. Pedidos', icon: Wallet }
     ]
   },
   {
@@ -208,19 +210,6 @@ const INITIAL_SHIPMENTS = [
   { id: '8829', route: 'Lince → San Isidro', pkgs: 14, van: 'Camioneta 1', status: 'Entregado', progress: 100, eta: 0 }
 ];
 
-const INITIAL_STORE_PRODUCTS = [
-  { id: 'polera', name: 'Polera Oversize', detail: 'Talla M · Beige', price: 79, stock: 12 },
-  { id: 'zapatilla', name: 'Zapatillas Urbanas', detail: 'Talla 41 · Blancas', price: 149, stock: 6 },
-  { id: 'cartera', name: 'Cartera Eco-Cuero', detail: 'Color Negro', price: 119, stock: 9 }
-];
-
-const BASE_CASH_BY_METHOD = [
-  { metodo: 'Yape', monto: 340 },
-  { metodo: 'Plin', monto: 185 },
-  { metodo: 'Efectivo', monto: 160 },
-  { metodo: 'Tarjeta', monto: 120 }
-];
-
 const STATUS_TONE = {
   'Por llegar': 'tone-amber',
   'En consulta': 'tone-blue',
@@ -295,11 +284,8 @@ const TechLaunchpad = ({ onSelectCategory }) => {
   const [selectedShipId, setSelectedShipId] = useState('8821');
   const [hasSignature, setHasSignature] = useState(false);
 
-  // 5. Emprendedores (Buscador + Stock vivo + Yape QR + Caja Recharts)
-  const [storeQuery, setStoreQuery] = useState('');
-  const [storeCart, setStoreCart] = useState({ polera: 1, zapatilla: 1, cartera: 0 });
-  const [yapeVerified, setYapeVerified] = useState(false);
-  const [confirmedYapeSales, setConfirmedYapeSales] = useState(0);
+  // 5. Emprendedores (POS + Yape QR + TanStack Ventas + Recharts Caja)
+  const emprendedoresPos = useEmprendedoresPos();
 
   const active = INDUSTRIES.find((i) => i.id === industryId) || INDUSTRIES[0];
 
@@ -430,24 +416,9 @@ const TechLaunchpad = ({ onSelectCategory }) => {
     showNotice(`Envío #${id} reasignado`);
   };
 
-  // Helpers Emprendedores
-  const storeTotal = INITIAL_STORE_PRODUCTS.reduce(
-    (sum, p) => sum + (storeCart[p.id] || 0) * p.price,
-    0
-  );
-  const storeItemsCount = Object.values(storeCart).reduce((acc, q) => acc + q, 0);
-  const updateStoreQty = (prodId, maxStock, delta) => {
-    stopGuide();
-    setYapeVerified(false);
-    setStoreCart((prev) => ({
-      ...prev,
-      [prodId]: Math.max(0, Math.min(maxStock, (prev[prodId] || 0) + delta))
-    }));
-  };
-
   const renderSidebarSummary = () => {
     if (industryId === 'emprendedores') {
-      return `${storeItemsCount} prendas · S/ ${storeTotal}`;
+      return emprendedoresPos.sidebarSummary;
     }
     if (industryId === 'clinicas') {
       const done = appointments.filter((a) => a.status === 'Atendido').length;
@@ -467,190 +438,14 @@ const TechLaunchpad = ({ onSelectCategory }) => {
   const renderWorkspace = () => {
     // ================= 0. EMPRENDEDORES =================
     if (industryId === 'emprendedores') {
-      const visibleProducts = INITIAL_STORE_PRODUCTS.filter((p) =>
-        `${p.name} ${p.detail}`.toLowerCase().includes(storeQuery.trim().toLowerCase())
-      );
-
-      if (screen === 0) {
-        return (
-          <div className="sys-view">
-            <div className="sys-toolbar">
-              <span className="sys-title">Catálogo y stock en vivo</span>
-              <div className="sys-search-box">
-                <Search size={12} aria-hidden="true" />
-                <input
-                  type="text"
-                  value={storeQuery}
-                  onChange={(e) => {
-                    stopGuide();
-                    setStoreQuery(e.target.value);
-                  }}
-                  placeholder="Buscar producto..."
-                  aria-label="Buscar producto"
-                />
-              </div>
-            </div>
-
-            <div ref={listAnimRef} className="sys-list">
-              {visibleProducts.map((prod) => {
-                const qty = storeCart[prod.id] || 0;
-                const remaining = prod.stock - qty;
-                return (
-                  <div key={prod.id} className="sys-row">
-                    <div className="sys-row-main">
-                      <strong>{prod.name}</strong>
-                      <span>{prod.detail} · S/ {prod.price}</span>
-                    </div>
-                    <span className={`sys-status-btn sys-stock-pill ${remaining <= 3 ? 'tone-amber' : 'tone-green'}`}>
-                      Quedan <NumberFlow value={remaining} />
-                    </span>
-                    <div className="sys-stepper">
-                      <button
-                        type="button"
-                        aria-label="Quitar producto"
-                        onClick={() => updateStoreQty(prod.id, prod.stock, -1)}
-                      >
-                        <Minus size={12} />
-                      </button>
-                      <span>{qty}</span>
-                      <button
-                        type="button"
-                        aria-label="Agregar producto"
-                        onClick={() => updateStoreQty(prod.id, prod.stock, 1)}
-                      >
-                        <Plus size={12} />
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="sys-footer-bar">
-              <span className="sys-hint sys-hint-keep">
-                Pedido:{' '}
-                <strong className="sys-val-accent">
-                  <NumberFlow value={storeTotal} prefix="S/ " suffix=".00" />
-                </strong>
-              </span>
-              <button type="button" className="sys-primary-btn" onClick={() => handleSwitchModule(1)}>
-                <span>Cobrar con Yape / WhatsApp</span>
-                <ArrowRight size={13} />
-              </button>
-            </div>
-          </div>
-        );
-      }
-
-      if (screen === 1) {
-        const yapeQrData = `YAPE|TIENDA_LIMA|Pedido:${storeItemsCount}items|Total:S/${storeTotal}.00`;
-        return (
-          <div className="sys-view">
-            <div className="sys-toolbar">
-              <span className="sys-title">Validar pago Yape / Plin</span>
-              <span className={`sys-status-btn ${yapeVerified ? 'tone-green' : 'tone-amber'}`}>
-                {yapeVerified ? 'Pago verificado ✓' : 'Por confirmar'}
-              </span>
-            </div>
-
-            <div className="sys-pass-panel">
-              <div className="sys-qr-frame">
-                <QRCodeSVG
-                  value={yapeQrData}
-                  size={86}
-                  bgColor="#ffffff"
-                  fgColor="#0f172a"
-                  level="M"
-                />
-              </div>
-              <div className="sys-pass-details">
-                <strong>
-                  Total a cobrar:{' '}
-                  <NumberFlow value={storeTotal} prefix="S/ " suffix=".00" />
-                </strong>
-                <span>{storeItemsCount} productos · Descuenta stock automático</span>
-                <div className="sys-inline-actions">
-                  <button
-                    type="button"
-                    className={`sys-action-chip ${yapeVerified ? 'chip-confirmed' : ''}`}
-                    onClick={() => {
-                      stopGuide();
-                      if (!yapeVerified) {
-                        setYapeVerified(true);
-                        setConfirmedYapeSales((prev) => prev + storeTotal);
-                        showNotice(`Yape de S/ ${storeTotal}.00 validado y sumado a caja`);
-                      }
-                    }}
-                  >
-                    <CheckCircle2 size={12} />
-                    <span>{yapeVerified ? 'Yape confirmado' : 'Confirmar ingreso Yape'}</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div className="sys-footer-bar">
-              <button
-                type="button"
-                className="sys-action-chip"
-                onClick={() => {
-                  stopGuide();
-                  showNotice('Resumen del pedido listo para enviar por WhatsApp');
-                }}
-              >
-                <Send size={12} />
-                <span>Enviar por WhatsApp</span>
-              </button>
-              <button type="button" className="sys-primary-btn" onClick={() => handleSwitchModule(2)}>
-                <span>Ver caja del día</span>
-                <ArrowRight size={13} />
-              </button>
-            </div>
-          </div>
-        );
-      }
-
-      const cashData = BASE_CASH_BY_METHOD.map((row) =>
-        row.metodo === 'Yape' ? { ...row, monto: row.monto + confirmedYapeSales } : row
-      );
-      const dailyTotal = cashData.reduce((sum, r) => sum + r.monto, 0);
-
       return (
-        <div className="sys-view">
-          <div className="sys-toolbar">
-            <span className="sys-title">Caja del día</span>
-            <strong className="sys-val-accent">
-              <NumberFlow value={dailyTotal} prefix="Total: S/ " suffix=".00" />
-            </strong>
-          </div>
-
-          <div className="sys-chart-strip">
-            <div className="sys-micro-label">Ingresos por medio de pago (S/)</div>
-            <ResponsiveContainer width="100%" height={110}>
-              <BarChart data={cashData} margin={{ top: 6, right: 6, left: 6, bottom: 0 }}>
-                <XAxis dataKey="metodo" tick={{ fontSize: 11, fill: '#7f90ac' }} axisLine={false} tickLine={false} />
-                <Tooltip
-                  cursor={{ fill: 'rgba(16, 185, 129, 0.08)' }}
-                  contentStyle={{
-                    background: 'var(--bg-glass-strong)',
-                    border: '1px solid var(--mirror-seam)',
-                    borderRadius: '8px',
-                    fontSize: '11px',
-                    color: 'var(--text-primary)'
-                  }}
-                />
-                <Bar dataKey="monto" fill="#10b981" radius={[5, 5, 0, 0]} isAnimationActive={false} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-
-          <div className="sys-footer-bar">
-            <span className="sys-hint">Cuadre automático sin hojas de cálculo</span>
-            <button type="button" className="sys-primary-btn" onClick={() => handleSwitchModule(0)}>
-              <span>Nueva venta</span>
-            </button>
-          </div>
-        </div>
+        <EmprendedoresSimulator
+          pos={emprendedoresPos}
+          screen={screen}
+          onSwitchModule={handleSwitchModule}
+          stopGuide={stopGuide}
+          showNotice={showNotice}
+        />
       );
     }
 

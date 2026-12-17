@@ -1,0 +1,319 @@
+import NumberFlow from '@number-flow/react';
+import { QRCodeSVG } from 'qrcode.react';
+import { ResponsiveContainer, BarChart, Bar, Cell, XAxis, Tooltip } from 'recharts';
+import { Minus, Plus, ArrowRight, CheckCircle2, Send, ShoppingBag } from 'lucide-react';
+
+const PAY_COLORS = {
+  Yape: '#8b5cf6',
+  Plin: '#06b6d4',
+  Efectivo: '#10b981'
+};
+
+const DISPATCH_TONE = {
+  'Por empacar': 'tone-amber',
+  'En ruta': 'tone-blue',
+  Entregado: 'tone-green'
+};
+
+/**
+ * Clean, bespoke Peruvian boutique & Yape checkout simulator for Emprendedores:
+ * 1. Visual photo storefront with instant stock & bag counter
+ * 2. Branded Yape/Plin QR checkout with Lima / Shalom shipping toggle
+ * 3. Live order tracking + Recharts daily register summary
+ */
+export default function EmprendedoresSimulator({ pos, screen, onSwitchModule, stopGuide, showNotice }) {
+  const {
+    products,
+    cart,
+    shipping,
+    setShipping,
+    shippingLabel,
+    shippingFee,
+    payMethod,
+    setPayMethod,
+    orderSeq,
+    sales,
+    todayLabel,
+    itemsCount,
+    subtotal,
+    total,
+    updateQty,
+    cycleLatestDispatch,
+    confirmSale
+  } = pos;
+
+  // ================= PANTALLA 0: TIENDA VISUAL PERSONALIZADA =================
+  if (screen === 0) {
+    return (
+      <div className="sys-view">
+        <div className="sys-toolbar">
+          <span className="sys-title">Tu Marca · Catálogo</span>
+          <span className="emp-bag-pill">
+            <ShoppingBag size={12} aria-hidden="true" />
+            <span><NumberFlow value={itemsCount} /> en bolsa</span>
+          </span>
+        </div>
+
+        <div className="emp-store-grid">
+          {products.map((prod) => {
+            const qty = cart[prod.id] || 0;
+            const remaining = Math.max(0, prod.stock - qty);
+            return (
+              <div key={prod.id} className={`emp-product-tile ${qty > 0 ? 'emp-tile-active' : ''}`}>
+                <div className="emp-product-photo-wrap">
+                  <img src={prod.image} alt={prod.name} className="emp-product-photo" loading="lazy" />
+                  <span className="emp-stock-badge">{remaining} disp.</span>
+                </div>
+
+                <div className="emp-product-meta">
+                  <strong>{prod.name}</strong>
+                  <span className="emp-product-price">S/ {prod.price}</span>
+                </div>
+
+                <div className="sys-stepper emp-tile-stepper">
+                  <button
+                    type="button"
+                    aria-label={`Quitar ${prod.name}`}
+                    disabled={qty === 0}
+                    onClick={() => {
+                      stopGuide();
+                      updateQty(prod.id, -1);
+                    }}
+                  >
+                    <Minus size={12} />
+                  </button>
+                  <span>{qty}</span>
+                  <button
+                    type="button"
+                    aria-label={`Agregar ${prod.name}`}
+                    disabled={remaining === 0}
+                    onClick={() => {
+                      stopGuide();
+                      updateQty(prod.id, 1);
+                    }}
+                  >
+                    <Plus size={12} />
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="sys-footer-bar">
+          <span className="sys-hint sys-hint-keep">
+            Subtotal:{' '}
+            <strong className="sys-val-accent">
+              <NumberFlow value={subtotal} prefix="S/ " suffix=".00" />
+            </strong>
+          </span>
+          <button
+            type="button"
+            className="sys-primary-btn"
+            disabled={itemsCount === 0}
+            onClick={() => onSwitchModule(1)}
+          >
+            <span>Ir a Yape / Plin</span>
+            <ArrowRight size={13} />
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // ================= PANTALLA 1: PAGO YAPE / PLIN + ENVÍO PERÚ =================
+  if (screen === 1) {
+    const hasBag = itemsCount > 0;
+    const qrPayload = `${payMethod.toUpperCase()}|TIENDA|ORD-${orderSeq}|ENVIO:${shippingLabel}|TOTAL:S/${total}.00`;
+
+    return (
+      <div className="sys-view">
+        <div className="sys-toolbar">
+          <span className="sys-title">Pedido #{orderSeq}</span>
+          <div className="sys-mini-tabs" role="tablist" aria-label="Billetera digital">
+            {['Yape', 'Plin'].map((m) => (
+              <button
+                key={m}
+                type="button"
+                role="tab"
+                aria-selected={payMethod === m}
+                className={payMethod === m ? 'mini-tab-on' : ''}
+                onClick={() => {
+                  stopGuide();
+                  setPayMethod(m);
+                }}
+              >
+                {m}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="emp-checkout-grid">
+          <div className="emp-pay-visual">
+            <div className={`emp-wallet-frame ${payMethod === 'Plin' ? 'wallet-plin' : 'wallet-yape'}`}>
+              <div className="sys-qr-frame">
+                <QRCodeSVG value={qrPayload} size={82} bgColor="#ffffff" fgColor="#0f172a" level="M" />
+              </div>
+              <span className="emp-wallet-tag">
+                {payMethod} · S/ {total}.00
+              </span>
+            </div>
+          </div>
+
+          <div className="emp-checkout-summary">
+            <div className="emp-ship-options" role="tablist" aria-label="Modalidad de envío">
+              {[
+                { id: 'pickup', label: 'Recojo S/ 0' },
+                { id: 'lima', label: 'Lima +S/ 10' },
+                { id: 'shalom', label: 'Shalom +S/ 15' }
+              ].map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={shipping === opt.id}
+                  className={`emp-ship-btn ${shipping === opt.id ? 'emp-ship-active' : ''}`}
+                  onClick={() => {
+                    stopGuide();
+                    setShipping(opt.id);
+                  }}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="sys-ledger emp-checkout-ledger">
+              <div className="sys-ledger-row">
+                <span>Productos ({itemsCount})</span>
+                <strong>S/ {subtotal}.00</strong>
+              </div>
+              <div className="sys-ledger-row">
+                <span>{shippingLabel}</span>
+                <strong>{shippingFee > 0 ? `S/ ${shippingFee}.00` : 'Gratis'}</strong>
+              </div>
+              <div className="sys-ledger-row emp-ledger-total">
+                <span>Total con boleta</span>
+                <strong className="sys-val-accent">
+                  <NumberFlow value={total} prefix="S/ " suffix=".00" />
+                </strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="sys-footer-bar">
+          <button
+            type="button"
+            className="sys-action-chip"
+            disabled={!hasBag}
+            onClick={() => {
+              stopGuide();
+              showNotice(`Pedido #${orderSeq} (${shippingLabel}) listo para WhatsApp`, 'info');
+            }}
+          >
+            <Send size={12} />
+            <span>Enviar por WhatsApp</span>
+          </button>
+
+          {hasBag ? (
+            <button
+              type="button"
+              className="sys-primary-btn"
+              onClick={() => {
+                stopGuide();
+                const res = confirmSale();
+                if (res) {
+                  showNotice(`${res.method} de S/ ${res.total}.00 confirmado · Stock descontado`);
+                  onSwitchModule(2);
+                }
+              }}
+            >
+              <CheckCircle2 size={13} />
+              <span>Confirmar {payMethod}</span>
+            </button>
+          ) : (
+            <button type="button" className="sys-primary-btn" onClick={() => onSwitchModule(0)}>
+              <span>Elegir productos</span>
+              <ArrowRight size={13} />
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // ================= PANTALLA 2: PEDIDOS Y CAJA DEL DÍA =================
+  const latestSale = sales[0];
+  const dailyTotal = sales.reduce((sum, r) => sum + r.total, 0);
+  const cashData = ['Yape', 'Plin', 'Efectivo'].map((method) => ({
+    metodo: method,
+    color: PAY_COLORS[method],
+    monto: sales.filter((s) => s.method === method).reduce((sum, s) => sum + s.total, 0)
+  }));
+
+  return (
+    <div className="sys-view">
+      <div className="sys-toolbar">
+        <span className="sys-title">Caja del día · {todayLabel}</span>
+        <strong className="sys-val-accent">
+          <NumberFlow value={dailyTotal} prefix="S/ " suffix=".00" format={{ useGrouping: true }} />
+        </strong>
+      </div>
+
+      {latestSale && (
+        <div className="emp-latest-order">
+          <div className="sys-row-main">
+            <strong>Pedido #{latestSale.id} · {latestSale.dest}</strong>
+            <span>Pagado por {latestSale.method} · S/ {latestSale.total}.00</span>
+          </div>
+          <button
+            type="button"
+            className={`sys-status-btn ${DISPATCH_TONE[latestSale.status] || 'tone-muted'}`}
+            onClick={() => {
+              stopGuide();
+              const next = cycleLatestDispatch(latestSale.id);
+              if (next) showNotice(`Pedido #${latestSale.id}: ${next}`);
+            }}
+          >
+            {latestSale.status}
+          </button>
+        </div>
+      )}
+
+      <div className="sys-chart-strip">
+        <div className="sys-micro-label">Ingresos por medio de cobro (S/)</div>
+        <ResponsiveContainer width="100%" height={104}>
+          <BarChart data={cashData} margin={{ top: 6, right: 6, left: 6, bottom: 0 }}>
+            <XAxis dataKey="metodo" tick={{ fontSize: 11, fill: '#7f90ac' }} axisLine={false} tickLine={false} />
+            <Tooltip
+              cursor={{ fill: 'rgba(16, 185, 129, 0.08)' }}
+              formatter={(value) => [`S/ ${value}`, 'Cobrado']}
+              contentStyle={{
+                background: 'var(--bg-glass-strong)',
+                border: '1px solid var(--mirror-seam)',
+                borderRadius: '8px',
+                fontSize: '11px',
+                color: 'var(--text-primary)'
+              }}
+            />
+            <Bar dataKey="monto" radius={[6, 6, 0, 0]} isAnimationActive={false}>
+              {cashData.map((entry) => (
+                <Cell key={entry.metodo} fill={entry.color} />
+              ))}
+            </Bar>
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+
+      <div className="sys-footer-bar">
+        <span className="sys-hint">Stock y caja sincronizados</span>
+        <button type="button" className="sys-primary-btn" onClick={() => onSwitchModule(0)}>
+          <span>Nueva venta</span>
+          <ArrowRight size={13} />
+        </button>
+      </div>
+    </div>
+  );
+}
