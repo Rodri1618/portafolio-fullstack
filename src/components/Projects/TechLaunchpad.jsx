@@ -1,17 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
-import { useAutoAnimate } from '@formkit/auto-animate/react';
-import { QRCodeSVG } from 'qrcode.react';
 import NumberFlow from '@number-flow/react';
-import * as Slider from '@radix-ui/react-slider';
 import * as Switch from '@radix-ui/react-switch';
-import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  Tooltip
-} from 'recharts';
 import {
   Stethoscope,
   Building2,
@@ -21,15 +11,12 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
-  Minus,
-  Plus,
   QrCode,
   CalendarPlus,
-  LayoutGrid,
   Calculator,
+  Clock,
   Navigation,
   ShieldCheck,
-  Receipt,
   ClipboardCheck,
   Info,
   Store,
@@ -59,6 +46,8 @@ import ClinicasSimulator from './ClinicasSimulator';
 import { useClinicasAgenda } from './useClinicasAgenda';
 import InmobiliariaSimulator from './InmobiliariaSimulator';
 import { useInmobiliariaSim } from './useInmobiliariaSim';
+import RestaurantesSimulator from './RestaurantesSimulator';
+import { useRestauranteSim } from './useRestauranteSim';
 import './TechLaunchpad.css';
 
 const easeEditorial = [0.22, 1, 0.36, 1];
@@ -114,14 +103,14 @@ const INDUSTRIES = [
     label: 'Restaurantes',
     icon: UtensilsCrossed,
     categoryFilter: 'ecommerce',
-    url: 'Demo · Restaurante',
+    url: 'carta.pe/mesa-04',
     photo: '/solutions/restaurant-dish.webp',
     photoAlt: 'Plato gourmet en restaurante',
-    photoBadge: 'Salón Principal · Caja y Cocina',
+    photoBadge: 'Carta QR · Cocina en vivo',
     modules: [
-      { label: '1. Mesas', icon: LayoutGrid },
-      { label: '2. Pedido', icon: Receipt },
-      { label: '3. Pago QR', icon: QrCode }
+      { label: '1. Carta QR', icon: UtensilsCrossed },
+      { label: '2. Cocina', icon: Clock },
+      { label: '3. Cuenta', icon: QrCode }
     ]
   },
   {
@@ -158,25 +147,6 @@ const MARQUEE_STACK = [
   { name: 'Google Cloud', icon: SiGooglecloud }
 ];
 
-const INITIAL_TABLES = [
-  { id: 1, label: 'Mesa 01', status: 'Libre' },
-  { id: 2, label: 'Mesa 02', status: 'Ocupada' },
-  { id: 3, label: 'Mesa 03', status: 'Por cobrar' },
-  { id: 4, label: 'Mesa 04', status: 'Activa' }
-];
-const HOURLY_SALES = [
-  { hora: '12h', ventas: 420 },
-  { hora: '13h', ventas: 860 },
-  { hora: '14h', ventas: 1120 },
-  { hora: '15h', ventas: 790 },
-  { hora: '16h', ventas: 540 }
-];
-const MENU_ITEMS = [
-  { id: 'ceviche', name: 'Ceviche Clásico', price: 48 },
-  { id: 'lomo', name: 'Lomo Saltado', price: 54 },
-  { id: 'chicha', name: 'Jarra de Chicha', price: 18 }
-];
-
 const INITIAL_SHIPMENTS = [
   { id: '8821', route: 'Ate → Surco', pkgs: 18, van: 'Camioneta 1', status: 'En camino', progress: 65, eta: 12 },
   { id: '8824', route: 'Callao → Miraflores', pkgs: 9, van: 'Camioneta 2', status: 'En camino', progress: 40, eta: 22 },
@@ -204,7 +174,6 @@ const TechLaunchpad = ({ onSelectCategory }) => {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { amount: 0.22 });
   const prefersReduced = useReducedMotion();
-  const [listAnimRef] = useAutoAnimate({ duration: 220 });
 
   const [industryId, setIndustryId] = useState('emprendedores');
   const [screen, setScreen] = useState(0);
@@ -232,12 +201,8 @@ const TechLaunchpad = ({ onSelectCategory }) => {
   // 2. Inmobiliaria (Dptos con foto + Radix Slider + Recharts Donut + Visita QR)
   const inmobiliariaSim = useInmobiliariaSim();
 
-  // 3. Restaurantes (Recharts BarChart + Radix Slider split bill + QRCodeSVG + NumberFlow)
-  const [tables, setTables] = useState(INITIAL_TABLES);
-  const [activeTable, setActiveTable] = useState(4);
-  const [orderMap, setOrderMap] = useState({ ceviche: 2, lomo: 1, chicha: 1 });
-  const [splitPeople, setSplitPeople] = useState(2);
-  const [kitchenStatus, setKitchenStatus] = useState('En cocina');
+  // 3. Restaurantes (Carta QR + Comanda Cocina KDS + Dividir Cuenta)
+  const restauranteSim = useRestauranteSim();
 
   // 4. Logística (Recharts AreaChart + SignaturePad + NumberFlow)
   const [shipments, setShipments] = useState(INITIAL_SHIPMENTS);
@@ -273,17 +238,6 @@ const TechLaunchpad = ({ onSelectCategory }) => {
     if (onSelectCategory) onSelectCategory(active.categoryFilter);
     const anchor = document.getElementById('projects-gallery-anchor');
     if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  // Helpers Restaurantes
-  const orderTotal = MENU_ITEMS.reduce((sum, item) => sum + (orderMap[item.id] || 0) * item.price, 0);
-  const perPersonAmount = Math.round((orderTotal / splitPeople) * 100) / 100;
-  const updateDishQty = (dishId, delta) => {
-    stopGuide();
-    setOrderMap((prev) => ({
-      ...prev,
-      [dishId]: Math.max(0, Math.min(8, (prev[dishId] || 0) + delta))
-    }));
   };
 
   // Helpers Logística
@@ -325,7 +279,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
       return inmobiliariaSim.sidebarSummary;
     }
     if (industryId === 'restaurantes') {
-      return `Mesa 0${activeTable} · S/ ${orderTotal}`;
+      return restauranteSim.sidebarSummary;
     }
     const onRoute = shipments.filter((s) => s.status === 'En camino').length;
     return `${onRoute} en camino · Envío #${activeShip.id}`;
@@ -373,210 +327,14 @@ const TechLaunchpad = ({ onSelectCategory }) => {
 
     // ================= 3. RESTAURANTES =================
     if (industryId === 'restaurantes') {
-      if (screen === 0) {
-        return (
-          <div className="sys-view">
-            <div className="sys-toolbar">
-              <span className="sys-title">Mesas y ventas de hoy</span>
-              <span className="sys-hint">Activa: Mesa 0{activeTable}</span>
-            </div>
-
-            <div className="sys-table-grid">
-              {tables.map((t) => {
-                const isActive = t.id === activeTable;
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    className={`sys-table-cell ${isActive ? 'sys-cell-selected' : ''}`}
-                    onClick={() => {
-                      stopGuide();
-                      setActiveTable(t.id);
-                    }}
-                  >
-                    <strong>{t.label}</strong>
-                    <span className={`sys-status-dot-label ${STATUS_TONE[t.status]}`}>{t.status}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="sys-chart-strip">
-              <div className="sys-micro-label">Movimiento por hora (S/)</div>
-              <ResponsiveContainer width="100%" height={78}>
-                <BarChart data={HOURLY_SALES} margin={{ top: 4, right: 4, left: 4, bottom: 0 }}>
-                  <XAxis dataKey="hora" tick={{ fontSize: 10, fill: '#7f90ac' }} axisLine={false} tickLine={false} />
-                  <Tooltip
-                    cursor={{ fill: 'rgba(59, 130, 246, 0.08)' }}
-                    contentStyle={{
-                      background: 'var(--bg-glass-strong)',
-                      border: '1px solid var(--mirror-seam)',
-                      borderRadius: '8px',
-                      fontSize: '11px',
-                      color: 'var(--text-primary)'
-                    }}
-                  />
-                  <Bar dataKey="ventas" fill="#3b82f6" radius={[4, 4, 0, 0]} isAnimationActive={false} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-
-            <div className="sys-footer-bar">
-              <button
-                type="button"
-                className="sys-action-chip"
-                onClick={() => {
-                  stopGuide();
-                  let nextStatus = '';
-                  setTables((prev) =>
-                    prev.map((t) => {
-                      if (t.id !== activeTable) return t;
-                      nextStatus = t.status === 'Libre' ? 'Activa' : t.status === 'Activa' ? 'Por cobrar' : 'Libre';
-                      return { ...t, status: nextStatus };
-                    })
-                  );
-                  if (nextStatus) showNotice(`Mesa 0${activeTable}: ${nextStatus}`);
-                }}
-              >
-                Cambiar estado
-              </button>
-              <button type="button" className="sys-primary-btn" onClick={() => handleSwitchModule(1)}>
-                <span>Tomar pedido</span>
-                <ArrowRight size={13} />
-              </button>
-            </div>
-          </div>
-        );
-      }
-
-      if (screen === 1) {
-        return (
-          <div className="sys-view">
-            <div className="sys-toolbar">
-              <span className="sys-title">Pedido · Mesa 0{activeTable}</span>
-              <strong className="sys-val-accent">
-                <NumberFlow value={orderTotal} prefix="S/ " suffix=".00" />
-              </strong>
-            </div>
-
-            <div ref={listAnimRef} className="sys-list">
-              {MENU_ITEMS.map((item) => {
-                const count = orderMap[item.id] || 0;
-                return (
-                  <div key={item.id} className="sys-row">
-                    <div className="sys-row-main">
-                      <strong>{item.name}</strong>
-                      <span>S/ {item.price}.00 c/u</span>
-                    </div>
-                    <div className="sys-stepper">
-                      <button type="button" aria-label="Quitar" onClick={() => updateDishQty(item.id, -1)}>
-                        <Minus size={12} />
-                      </button>
-                      <span>{count}</span>
-                      <button type="button" aria-label="Agregar" onClick={() => updateDishQty(item.id, 1)}>
-                        <Plus size={12} />
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="sys-footer-bar">
-              <span className="sys-hint">Suma al instante</span>
-              <button
-                type="button"
-                className="sys-primary-btn"
-                onClick={() => {
-                  stopGuide();
-                  setKitchenStatus('En cocina');
-                  showNotice(`Pedido de Mesa 0${activeTable} enviado a cocina`);
-                  setScreen(2);
-                }}
-              >
-                <span>Enviar a cocina</span>
-                <ArrowRight size={13} />
-              </button>
-            </div>
-          </div>
-        );
-      }
-
-      const restQrValue = `PAGO|Mesa0${activeTable}|Total:S/${orderTotal}|Entre:${splitPeople}|Cuota:S/${perPersonAmount}`;
       return (
-        <div className="sys-view">
-          <div className="sys-toolbar">
-            <span className="sys-title">Cuenta · Mesa 0{activeTable}</span>
-            <button
-              type="button"
-              className={`sys-status-btn ${kitchenStatus === 'Pagado' ? 'tone-green' : kitchenStatus === 'Listo' ? 'tone-blue' : 'tone-amber'}`}
-              onClick={() => {
-                stopGuide();
-                const next = kitchenStatus === 'En cocina' ? 'Listo' : kitchenStatus === 'Listo' ? 'Pagado' : 'En cocina';
-                setKitchenStatus(next);
-                showNotice(`Mesa 0${activeTable}: ${next}`);
-              }}
-            >
-              {kitchenStatus}
-            </button>
-          </div>
-
-          <div className="sys-pass-panel">
-            <div className="sys-qr-frame">
-              <QRCodeSVG
-                value={restQrValue}
-                size={84}
-                bgColor="#ffffff"
-                fgColor="#0f172a"
-                level="M"
-              />
-            </div>
-            <div className="sys-pass-details">
-              <strong>
-                Por persona:{' '}
-                <NumberFlow value={perPersonAmount} prefix="S/ " format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }} />
-              </strong>
-              <span>Total mesa: S/ {orderTotal}.00 · Yape / Plin / Tarjeta</span>
-              <div className="sys-split-slider">
-                <span className="sys-micro-label">Dividir cuenta: {splitPeople} {splitPeople === 1 ? 'persona' : 'personas'}</span>
-                <Slider.Root
-                  className="radix-slider"
-                  value={[splitPeople]}
-                  min={1}
-                  max={4}
-                  step={1}
-                  aria-label="Dividir cuenta entre personas"
-                  onValueChange={([v]) => {
-                    stopGuide();
-                    setSplitPeople(v);
-                  }}
-                >
-                  <Slider.Track className="radix-slider-track">
-                    <Slider.Range className="radix-slider-range" />
-                  </Slider.Track>
-                  <Slider.Thumb className="radix-slider-thumb" />
-                </Slider.Root>
-              </div>
-            </div>
-          </div>
-
-          <div className="sys-footer-bar">
-            <button
-              type="button"
-              className="sys-action-chip"
-              onClick={() => {
-                stopGuide();
-                setKitchenStatus('Pagado');
-                showNotice(`Cobro registrado en Mesa 0${activeTable}`);
-              }}
-            >
-              {kitchenStatus === 'Pagado' ? 'Cobrado ✓' : 'Marcar como pagado'}
-            </button>
-            <button type="button" className="sys-primary-btn" onClick={() => handleSwitchModule(0)}>
-              <span>Volver a mesas</span>
-            </button>
-          </div>
-        </div>
+        <RestaurantesSimulator
+          sim={restauranteSim}
+          screen={screen}
+          onSwitchModule={handleSwitchModule}
+          stopGuide={stopGuide}
+          showNotice={showNotice}
+        />
       );
     }
 
