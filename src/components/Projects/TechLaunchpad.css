@@ -1208,23 +1208,24 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 0.75rem;
+    gap: 0.65rem;
     padding-bottom: 0.75rem;
-    margin-bottom: 1.35rem;
+    margin-bottom: 1.25rem;
   }
 
   .launchpad-tabs {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.55rem 1.05rem;
+    gap: 0.5rem 1.1rem;
     width: 100%;
   }
 
   .launchpad-tab {
     flex-shrink: 0;
     white-space: nowrap;
-    padding: 0.32rem 0.1rem;
+    padding: 0.35rem 0.1rem;
+    background: transparent;
   }
 
   .launchpad-tab-line {
@@ -1411,12 +1412,58 @@
     font-size: 0.66rem;
   }
 
+  .launchpad-top-bar {
+    padding-bottom: 0;
+    border-bottom: none;
+    margin-bottom: 1.1rem;
+  }
+
   .launchpad-tabs {
-    gap: 0.45rem 0.85rem;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0;
+    width: 100%;
   }
 
   .launchpad-tab {
+    justify-content: center;
+    width: 100%;
+    padding: 0.6rem 0.2rem;
+    border: none;
+    border-bottom: 1px solid var(--mirror-seam);
+    border-radius: 0;
+    background: transparent;
     font-size: 0.77rem;
+  }
+
+  .launchpad-tab:nth-child(-n + 3) {
+    grid-column: span 2;
+  }
+
+  .launchpad-tab:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  .launchpad-tab:nth-child(1),
+  .launchpad-tab:nth-child(2),
+  .launchpad-tab:nth-child(4) {
+    border-right: 1px solid var(--mirror-seam);
+  }
+
+  .launchpad-tab svg {
+    display: none;
+  }
+
+  .launchpad-tab-active {
+    background: transparent;
+    color: var(--accent-primary);
+  }
+
+  .launchpad-tab-line {
+    display: block;
+    left: 16%;
+    right: 16%;
+    bottom: -1px;
   }
 
   .sys-nav-btn {

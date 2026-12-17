@@ -94,8 +94,8 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: 0.58, delay: 0.08, ease: easeEditorial }}
           >
-            Plataformas web y{' '}
-            <span className="hero-highlight">sistemas con respaldo real</span>
+            Software y webs{' '}
+            <span className="hero-highlight">con respaldo real</span>
           </motion.h1>
 
           <motion.p

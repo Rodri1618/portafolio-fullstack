@@ -225,6 +225,25 @@
   }
 }
 
+@media (max-width: 640px) {
+  .navbar-container {
+    padding: 0 1.1rem;
+  }
+
+  .navbar-brand {
+    gap: 0.52rem;
+  }
+
+  .brand-favicon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand-name {
+    font-size: 0.94rem;
+  }
+}
+
 /* Festive Twinkling Garland Bulbs along Navbar seam in Navidad theme */
 .navbar-fairy-lights {
   position: absolute;

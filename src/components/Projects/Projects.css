@@ -245,22 +245,16 @@
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, background 0.24s ease;
 }
 
-.project-action-wa {
-  background: linear-gradient(180deg, rgba(34, 197, 94, 0.84) 0%, rgba(21, 128, 61, 0.92) 100%);
-  border: 1px solid rgba(134, 239, 172, 0.36);
-  border-top-color: rgba(255, 255, 255, 0.48);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    0 10px 24px -8px rgba(21, 128, 61, 0.48);
-  color: #ffffff;
+.project-action-demo {
+  background: var(--btn-primary-gradient, var(--btn-primary-bg));
+  border: 1px solid var(--btn-primary-border);
+  box-shadow: var(--btn-primary-shadow);
+  color: var(--btn-primary-text);
 }
 
-.project-action-wa:hover {
-  background: linear-gradient(180deg, rgba(34, 197, 94, 0.92) 0%, rgba(21, 128, 61, 0.98) 100%);
+.project-action-demo:hover {
+  background: var(--btn-primary-gradient-hover, var(--accent-primary-hover));
   transform: translateY(-1.5px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    0 14px 28px -8px rgba(21, 128, 61, 0.56);
 }
 
 /* Open Editorial Gallery (Zero Outer Card Boxes) */
@@ -389,23 +383,57 @@
   }
 }
 
-@media (max-width: 540px) {
+@media (max-width: 640px) {
   .projects-filters {
-    justify-content: center;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
-    gap: 0.4rem 1.1rem;
+    gap: 0;
+    margin: 0 auto 1.55rem;
+    border-bottom: none;
   }
 
   .filter-pill {
-    flex-shrink: 0;
-    white-space: nowrap;
-    padding: 0.5rem 0.1rem;
-    font-size: 0.82rem;
+    width: 100%;
+    text-align: center;
+    padding: 0.6rem 0.35rem;
+    border: none;
+    border-bottom: 1px solid var(--mirror-seam);
+    border-radius: 0;
+    background: transparent;
+    font-size: 0.8rem;
+  }
+
+  .filter-pill:nth-child(odd) {
+    border-right: 1px solid var(--mirror-seam);
+  }
+
+  .filter-pill-active {
+    background: transparent;
+    color: var(--accent-primary);
+  }
+
+  .filter-pill-underline {
+    display: block;
+    left: 14%;
+    right: 14%;
+    bottom: -1px;
+  }
+
+  .project-featured-row {
+    gap: 1.05rem;
+    padding-bottom: 1.55rem;
+    margin-bottom: 1.55rem;
+  }
+
+  .project-visual-frame,
+  .project-visual-featured {
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
   }
 
   .projects-gallery {
-    gap: 1.75rem;
+    gap: 1.65rem;
   }
 
   .project-entry .project-meta-text,

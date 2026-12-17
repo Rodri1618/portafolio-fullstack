@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa';
 import './Projects.css';
 
 const easeEditorial = [0.22, 1, 0.36, 1];
@@ -66,16 +65,15 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
       id: 5,
       category: 'ecommerce',
       featured: true,
-      tag: 'Bot WhatsApp IA',
-      title: 'Mini Asistente Virtual',
+      tag: 'Proyecto Cliente · Bot IA',
+      title: 'Bot IA · MinifraganciaPe',
       description:
-        'Cotiza y arma pedidos en WhatsApp con tu stock real las 24 horas.',
+        'Asistente de tienda para cliente: cotiza perfumes y arma pedidos con stock real 24/7.',
       images: ['/mini-chatbot.webp'],
       imageClass: 'project-image-bot',
       frameClass: 'project-visual-frame-bot',
       live: 'https://wa.me/51944228935?text=Hola%20Mini,%20quiero%20consultar%20sobre%20sus%20perfumes%20y%20decants.',
-      ctaLabel: 'Probar asistente',
-      isWhatsapp: true
+      ctaLabel: 'Ver demo de cliente'
     },
     {
       id: 4,
@@ -146,7 +144,7 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
           transition={{ duration: 0.55, ease: easeEditorial }}
         >
           <span className="section-index">02 · Portafolio</span>
-          <h2 className="section-heading">Proyectos reales en producción</h2>
+          <h2 className="section-heading">Proyectos en producción</h2>
         </motion.div>
 
         <motion.div
@@ -215,17 +213,15 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
                   <h3 className="project-featured-title">{featuredProject.title}</h3>
                   <p className="project-featured-desc">{featuredProject.description}</p>
 
-                  <motion.a
+                  <a
                     href={featuredProject.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="project-action-btn project-action-wa"
-                    whileTap={{ scale: 0.98 }}
+                    className="project-text-link"
                   >
-                    <FaWhatsapp size={17} />
                     <span>{featuredProject.ctaLabel}</span>
                     <ArrowUpRight size={15} />
-                  </motion.a>
+                  </a>
                 </div>
               </motion.article>
             )}
@@ -261,9 +257,8 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
                       href={project.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`project-text-link ${project.isWhatsapp ? 'project-wa-text' : ''}`}
+                      className="project-text-link"
                     >
-                      {project.isWhatsapp ? <FaWhatsapp size={15} /> : null}
                       <span>{project.ctaLabel}</span>
                       <ArrowUpRight size={15} />
                     </a>

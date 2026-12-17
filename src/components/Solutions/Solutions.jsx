@@ -2,13 +2,11 @@ import { useState, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Check,
-  ArrowRight,
   ShoppingBag,
   Layers,
   Globe,
   Sparkles
 } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa';
 import { WhatsAppDemo, DashboardDemo, CorporateDemo } from './SolutionDemos';
 import './Solutions.css';
 
@@ -22,7 +20,7 @@ const SOLUTIONS = [
     num: '01',
     tabLabel: 'Vender 24/7',
     icon: <ShoppingBag size={16} />,
-    title: 'Tiendas Online y Catálogos con IA',
+    title: 'Catálogos Web con IA',
     points: [
       'Pedidos armados directo a WhatsApp',
       'Respuestas de precio y stock 24/7',
@@ -35,7 +33,7 @@ const SOLUTIONS = [
     num: '02',
     tabLabel: 'Ordenar negocio',
     icon: <Layers size={16} />,
-    title: 'Sistemas Web a Medida en la Nube',
+    title: 'Sistemas de Gestión Cloud',
     points: [
       'Ventas, caja e inventario al día',
       'Accesos por trabajador o rol',
@@ -48,7 +46,7 @@ const SOLUTIONS = [
     num: '03',
     tabLabel: 'Web y QR',
     icon: <Globe size={16} />,
-    title: 'Webs Corporativas y Entradas QR',
+    title: 'Webs Corporativas y QR',
     points: [
       'Diseño rápido adaptado a celular',
       'Posicionamiento en Google local',
@@ -61,7 +59,7 @@ const SOLUTIONS = [
     num: '04',
     tabLabel: 'Analítica & IA',
     icon: <Sparkles size={16} />,
-    title: 'Analíticas, Mapas de Calor y GPT de Clientes',
+    title: 'Analítica Web, GPS y GPT',
     points: [
       'Mapas de calor de clics en tu web',
       'GPT que califica clientes potenciales',
@@ -99,7 +97,7 @@ const Solutions = () => {
           transition={{ duration: 0.55, ease: easeEditorial }}
         >
           <span className="section-index">01 · Soluciones</span>
-          <h2 className="section-heading">Soluciones para vender y ordenar tu negocio</h2>
+          <h2 className="section-heading">Soluciones digitales a medida</h2>
         </motion.div>
 
         <motion.div
@@ -169,18 +167,6 @@ const Solutions = () => {
                     </motion.li>
                   ))}
                 </ul>
-
-                <motion.a
-                  href={`https://wa.me/51984207998?text=${encodeURIComponent(active.whatsappText)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-primary stage-cta-btn"
-                  whileTap={{ scale: 0.98 }}
-                >
-                  <FaWhatsapp size={17} />
-                  <span>Cotizar esta solución</span>
-                  <ArrowRight size={15} />
-                </motion.a>
               </div>
 
               <div className="stage-preview">

@@ -44,7 +44,7 @@ const Certifications = () => {
           transition={{ duration: 0.55, ease: easeEditorial }}
         >
           <span className="section-index">05 · Respaldo</span>
-          <h2 className="section-heading">Ingeniería formal aplicada a negocios reales</h2>
+          <h2 className="section-heading">Formación y respaldo técnico</h2>
         </motion.div>
 
         <motion.div

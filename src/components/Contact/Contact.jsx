@@ -22,7 +22,7 @@ const Contact = () => {
           <span>Agenda abierta · Diagnóstico gratuito</span>
         </div>
 
-        <h2 className="contact-heading">¿Listo para digitalizar tu negocio?</h2>
+        <h2 className="contact-heading">Hablemos de tu proyecto</h2>
         <p className="contact-sub">
           Escríbeme por WhatsApp y revisamos tu proyecto hoy.
         </p>

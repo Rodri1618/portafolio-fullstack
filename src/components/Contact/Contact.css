@@ -100,9 +100,11 @@
 }
 
 .contact-heading {
-  font-size: clamp(1.9rem, 3.9vw, 2.75rem);
+  font-size: clamp(1.55rem, 3.2vw, 2.3rem);
   font-weight: 800;
-  line-height: 1.14;
+  line-height: 1.16;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
   color: #ffffff;
 }
 
@@ -276,7 +278,7 @@
   }
 }
 
-@media (max-width: 540px) {
+@media (max-width: 640px) {
   .contact-centered {
     gap: 0.85rem;
   }
@@ -287,7 +289,7 @@
 
   .whatsapp-btn {
     width: 100%;
-    max-width: 340px;
+    max-width: 310px;
   }
 
   .contact-guarantees {

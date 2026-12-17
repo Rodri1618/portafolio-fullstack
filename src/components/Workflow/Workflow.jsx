@@ -37,7 +37,7 @@ const Workflow = () => {
           transition={{ duration: 0.55, ease: easeEditorial }}
         >
           <span className="section-index">04 · Proceso</span>
-          <h2 className="section-heading">De la primera reunión a tu sistema en línea</h2>
+          <h2 className="section-heading">De la idea a producción</h2>
         </motion.div>
 
         <div className="workflow-track-container">
