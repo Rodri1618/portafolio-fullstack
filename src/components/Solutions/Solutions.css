@@ -1486,12 +1486,12 @@
   }
 
   .stage-preview {
-    min-height: 0;
+    min-height: 410px;
     padding: 1.25rem;
   }
 
   .chat-sim-area {
-    min-height: 270px;
+    min-height: 315px;
   }
 
   .stage-content {
@@ -1595,6 +1595,7 @@
   }
 
   .stage-preview {
+    min-height: 475px;
     padding: 1.05rem;
     border-radius: 14px;
   }
@@ -1642,7 +1643,7 @@
   }
 
   .chat-sim-area {
-    min-height: 245px;
+    min-height: 355px;
     padding: 0.65rem 0 0;
     gap: 0.55rem;
   }

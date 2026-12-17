@@ -181,89 +181,98 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
           })}
         </motion.div>
 
-        {featuredProject && (
-          <motion.article
-            className="project-featured-row"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.58, ease: easeEditorial }}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={filter}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
           >
-            <a
-              href={featuredProject.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="project-featured-media"
-              aria-label={featuredProject.title}
-            >
-              <ProjectVisual project={featuredProject} featured />
-            </a>
-
-            <div className="project-featured-body">
-              <span className="project-meta-text">
-                <span className="project-live-dot" aria-hidden="true" />
-                <span>{featuredProject.tag}</span>
-              </span>
-              <h3 className="project-featured-title">{featuredProject.title}</h3>
-              <p className="project-featured-desc">{featuredProject.description}</p>
-
-              <motion.a
-                href={featuredProject.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-action-btn project-action-wa"
-                whileTap={{ scale: 0.98 }}
+            {featuredProject && (
+              <motion.article
+                className="project-featured-row"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, ease: easeEditorial }}
               >
-                <FaWhatsapp size={17} />
-                <span>{featuredProject.ctaLabel}</span>
-                <ArrowUpRight size={15} />
-              </motion.a>
-            </div>
-          </motion.article>
-        )}
-
-        <div className={`projects-gallery ${galleryProjects.length === 1 ? 'projects-gallery-single' : ''}`}>
-          {galleryProjects.map((project, idx) => (
-            <motion.article
-              key={project.id}
-              layout
-              className="project-entry"
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.5, delay: idx * 0.08, ease: easeEditorial }}
-            >
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="project-entry-media"
-              >
-                <ProjectVisual project={project} />
-              </a>
-
-              <div className="project-entry-body">
-                <span className="project-meta-text">
-                  <span className="project-live-dot" aria-hidden="true" />
-                  <span>{project.tag}</span>
-                </span>
-                <h3 className="project-entry-title">{project.title}</h3>
-                <p className="project-entry-desc">{project.description}</p>
-
                 <a
-                  href={project.live}
+                  href={featuredProject.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`project-text-link ${project.isWhatsapp ? 'project-wa-text' : ''}`}
+                  className="project-featured-media"
+                  aria-label={featuredProject.title}
                 >
-                  {project.isWhatsapp ? <FaWhatsapp size={15} /> : null}
-                  <span>{project.ctaLabel}</span>
-                  <ArrowUpRight size={15} />
+                  <ProjectVisual project={featuredProject} featured />
                 </a>
-              </div>
-            </motion.article>
-          ))}
-        </div>
+
+                <div className="project-featured-body">
+                  <span className="project-meta-text">
+                    <span className="project-live-dot" aria-hidden="true" />
+                    <span>{featuredProject.tag}</span>
+                  </span>
+                  <h3 className="project-featured-title">{featuredProject.title}</h3>
+                  <p className="project-featured-desc">{featuredProject.description}</p>
+
+                  <motion.a
+                    href={featuredProject.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-action-btn project-action-wa"
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    <FaWhatsapp size={17} />
+                    <span>{featuredProject.ctaLabel}</span>
+                    <ArrowUpRight size={15} />
+                  </motion.a>
+                </div>
+              </motion.article>
+            )}
+
+            <div className={`projects-gallery ${galleryProjects.length === 1 ? 'projects-gallery-single' : ''}`}>
+              {galleryProjects.map((project, idx) => (
+                <motion.article
+                  key={project.id}
+                  className="project-entry"
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.4, delay: idx * 0.05, ease: easeEditorial }}
+                >
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-entry-media"
+                  >
+                    <ProjectVisual project={project} />
+                  </a>
+
+                  <div className="project-entry-body">
+                    <span className="project-meta-text">
+                      <span className="project-live-dot" aria-hidden="true" />
+                      <span>{project.tag}</span>
+                    </span>
+                    <h3 className="project-entry-title">{project.title}</h3>
+                    <p className="project-entry-desc">{project.description}</p>
+
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`project-text-link ${project.isWhatsapp ? 'project-wa-text' : ''}`}
+                    >
+                      {project.isWhatsapp ? <FaWhatsapp size={15} /> : null}
+                      <span>{project.ctaLabel}</span>
+                      <ArrowUpRight size={15} />
+                    </a>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );
