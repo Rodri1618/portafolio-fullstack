@@ -1332,6 +1332,10 @@
   flex-wrap: wrap;
 }
 
+.heatmap-mobile-hint {
+  display: none;
+}
+
 .gpt-table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -1556,110 +1560,91 @@
 
   .stage-content {
     padding: 0;
-    gap: 0.5rem;
+    gap: 0.55rem;
   }
 
-  .transformation-line {
-    display: none;
-  }
-
-  .intel-explain {
-    display: none;
-  }
-
-  .stage-title {
-    font-size: 1.2rem;
-    line-height: 1.24;
-  }
-
-  .demo-interactive-hint {
-    display: none;
-  }
-
-  .stage-points {
-    width: 100%;
-    gap: 0.36rem;
-    margin: 0.1rem 0 0.25rem;
-  }
-
-  .stage-points li:nth-child(n + 2) {
-    display: none;
-  }
-
+  .transformation-line,
+  .intel-explain,
+  .stage-points,
+  .demo-live-group,
   .demo-interactive-hint,
+  .chat-agent-status,
+  .chat-bot-label,
   .chat-footer-status,
   .dash-live-ticker,
+  .qr-demo-details p,
+  .seo-metric-tag,
+  .heatmap-desktop-hint,
   .gpt-action-row .dash-orders {
     display: none;
   }
 
-  .stage-points li {
-    font-size: 0.84rem;
-    line-height: 1.38;
+  .heatmap-mobile-hint {
+    display: inline;
+    font-size: 0.7rem;
+  }
+
+  .stage-title {
+    font-size: 1.12rem;
+    line-height: 1.24;
   }
 
   .stage-cta-btn {
+    width: auto;
     max-width: 100%;
-    padding: 0.72rem 1rem;
-    font-size: 0.86rem;
+    align-self: flex-start;
+    padding: 0.56rem 1.05rem;
+    font-size: 0.82rem;
   }
 
   .stage-preview {
-    min-height: 475px;
-    padding: 1.05rem;
+    min-height: 0;
+    padding: 0.92rem;
     border-radius: 14px;
   }
 
   .demo-header-row {
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
+    justify-content: center;
     gap: 0.5rem;
-    padding-bottom: 0.65rem;
-  }
-
-  .demo-live-group {
-    align-items: center;
+    padding-bottom: 0.55rem;
   }
 
   .demo-pill-switch {
     display: inline-flex;
-    width: auto;
-    gap: 0.65rem;
+    justify-content: center;
+    width: 100%;
+    gap: 0.85rem;
   }
 
   .demo-switch-btn {
     padding: 0.3rem 0.05rem;
-    font-size: 0.73rem;
+    font-size: 0.74rem;
   }
 
   /* WhatsApp mobile layout */
   .chat-window-topbar {
-    padding: 0.1rem 0 0.55rem;
+    padding: 0.05rem 0 0.5rem;
   }
 
   .chat-agent-avatar {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
   }
 
   .chat-agent-meta strong {
     font-size: 0.76rem;
   }
 
-  .chat-agent-status {
-    font-size: 0.66rem;
-  }
-
   .chat-sim-area {
-    min-height: 355px;
-    padding: 0.65rem 0 0;
-    gap: 0.55rem;
+    min-height: 295px;
+    padding: 0.55rem 0 0;
+    gap: 0.5rem;
   }
 
   .chat-bubble {
-    padding: 0.58rem 0.75rem;
+    padding: 0.56rem 0.74rem;
     font-size: 0.79rem;
   }
 
@@ -1669,11 +1654,12 @@
 
   .chat-bot {
     max-width: 95%;
-    padding: 0.62rem 0.78rem;
+    padding: 0.58rem 0.76rem;
   }
 
   .chat-action-card {
-    padding: 0.52rem 0.62rem;
+    margin-top: 0.48rem;
+    padding: 0.44rem 0 0.06rem;
     gap: 0.5rem;
   }
 
@@ -1733,12 +1719,12 @@
   }
 
   .dash-orders {
-    font-size: 0.7rem;
+    display: none;
   }
 
   .dash-chart-card {
-    padding: 0.68rem 0;
-    gap: 0.55rem;
+    padding: 0.58rem 0 0.3rem;
+    gap: 0.45rem;
   }
 
   .dash-chart {
@@ -1807,10 +1793,22 @@
   }
 
   .seo-result-preview {
-    padding: 0.8rem 0 0 0.75rem;
+    padding: 0.65rem 0 0 0.7rem;
+  }
+
+  .seo-result-preview p {
+    font-size: 0.75rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .seo-sitelinks {
     display: none;
+  }
+
+  .gpt-lead-cell span {
+    font-size: 0.68rem;
   }
 }

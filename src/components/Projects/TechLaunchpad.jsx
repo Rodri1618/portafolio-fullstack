@@ -501,7 +501,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
                       <strong>{prod.name}</strong>
                       <span>{prod.detail} · S/ {prod.price}</span>
                     </div>
-                    <span className={`sys-status-btn ${remaining <= 3 ? 'tone-amber' : 'tone-green'}`}>
+                    <span className={`sys-status-btn sys-stock-pill ${remaining <= 3 ? 'tone-amber' : 'tone-green'}`}>
                       Quedan <NumberFlow value={remaining} />
                     </span>
                     <div className="sys-stepper">
@@ -527,7 +527,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
             </div>
 
             <div className="sys-footer-bar">
-              <span className="sys-hint">
+              <span className="sys-hint sys-hint-keep">
                 Pedido:{' '}
                 <strong className="sys-val-accent">
                   <NumberFlow value={storeTotal} prefix="S/ " suffix=".00" />
@@ -1106,7 +1106,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
                 <span className="sys-mono">Dpto {lead.unit}</span>
                 <div className="sys-row-main">
                   <strong>{lead.name}</strong>
-                  <span>Seguimiento de visita</span>
+                  <span className="sys-lead-sub">Seguimiento de visita</span>
                 </div>
                 <button
                   type="button"
@@ -1357,7 +1357,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
                   setSelectedShipId(s.id);
                 }}
               >
-                <span className="sys-mono">#{s.id}</span>
+                <span className="sys-mono sys-ship-id">#{s.id}</span>
                 <div className="sys-row-main">
                   <strong>{s.route}</strong>
                   <span>{s.pkgs} cajas</span>
@@ -1606,9 +1606,10 @@ const TechLaunchpad = ({ onSelectCategory }) => {
                     className={`sys-inline-toast ${notice.tone === 'info' ? 'sys-toast-info' : ''}`}
                     role="status"
                     aria-live="polite"
-                    initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                    onClick={() => setNotice(null)}
+                    initial={{ opacity: 0, y: -6, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 4, scale: 0.97 }}
+                    exit={{ opacity: 0, y: -4, scale: 0.97 }}
                     transition={{ duration: 0.2, ease: easeEditorial }}
                   >
                     {notice.tone === 'info' ? (

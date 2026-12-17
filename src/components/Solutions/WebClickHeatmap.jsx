@@ -151,8 +151,11 @@ const WebClickHeatmap = () => {
       </div>
 
       <div className="heatmap-legend-bar">
-        <span className="dash-orders">
+        <span className="dash-orders heatmap-desktop-hint">
           Haz clic en la página para simular interés ({clicksAdded > 0 ? `+${clicksAdded} clics` : 'zona caliente en botón WhatsApp'})
+        </span>
+        <span className="dash-orders heatmap-mobile-hint">
+          {clicksAdded > 0 ? `+${clicksAdded} clics` : 'Toca el mapa para simular'}
         </span>
         {clicksAdded > 0 && (
           <button
