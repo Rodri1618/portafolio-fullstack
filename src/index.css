@@ -3,15 +3,15 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Dark Theme: Refined Neutral Obsidian & Smoked Graphite Alternation */
-  --bg-primary: #06080d;
-  --bg-hero: #05070b;
-  --bg-band-alt: #0e121b;
-  --bg-band-demos: #101520;
-  --bg-band-workflow: #070a10;
-  --bg-band-certs: #0f141e;
-  --bg-elevated: #141925;
-  --bg-closing: #030408;
+  /* Dark Theme: Crisp Obsidian vs Elevated Midnight Slate Alternation */
+  --bg-primary: #06080f;
+  --bg-hero: #04060b;
+  --bg-band-alt: #111827;
+  --bg-band-demos: #131c2e;
+  --bg-band-workflow: #06080f;
+  --bg-band-certs: #101726;
+  --bg-elevated: #172033;
+  --bg-closing: #020409;
   --bg-glass-strong: rgba(7, 12, 24, 0.82);
   --test-surface-bg: #080c15;
   --test-surface-topbar: #0c1220;
@@ -82,15 +82,15 @@
 }
 
 [data-theme='light'] {
-  /* Light Theme: Gallery Alabaster & Mineral Slate Alternation */
+  /* Light Theme: Pure Gallery White vs Cool Mineral Slate Alternation */
   --bg-primary: #ffffff;
   --bg-hero: #ffffff;
-  --bg-band-alt: #f4f5f7;
-  --bg-band-demos: #eef0f4;
-  --bg-band-workflow: #ffffff;
-  --bg-band-certs: #f4f5f7;
+  --bg-band-alt: #e9eef6;
+  --bg-band-demos: #e3eaf5;
+  --bg-band-workflow: #fcfdff;
+  --bg-band-certs: #e9eef6;
   --bg-elevated: #ffffff;
-  --bg-closing: #091121;
+  --bg-closing: #081020;
   --bg-glass-strong: rgba(255, 255, 255, 0.86);
   --test-surface-bg: #ffffff;
   --test-surface-topbar: #f8fafc;
@@ -167,14 +167,14 @@
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --bg-primary: #070d0b;
-  --bg-hero: #060b09;
-  --bg-band-alt: #0c1713;
-  --bg-band-demos: #101d18;
+  --bg-primary: #07100c;
+  --bg-hero: #060d0a;
+  --bg-band-alt: #170c0f;
+  --bg-band-demos: #121e18;
   --bg-band-workflow: #070d0b;
-  --bg-band-certs: #0c1713;
-  --bg-elevated: #14221c;
-  --bg-closing: #0f0708;
+  --bg-band-certs: #160d0f;
+  --bg-elevated: #1b2821;
+  --bg-closing: #0c0406;
   --bg-glass-strong: rgba(7, 13, 11, 0.88);
   --test-surface-bg: #070e0b;
   --test-surface-topbar: #0d1814;
@@ -202,14 +202,14 @@
 }
 
 [data-theme='light'][data-style='navidad'] {
-  --bg-primary: #fffdfa;
-  --bg-hero: #fffdfa;
-  --bg-band-alt: #f5efe6;
-  --bg-band-demos: #efe6d8;
-  --bg-band-workflow: #fffdfa;
-  --bg-band-certs: #f5efe6;
+  --bg-primary: #fffdf9;
+  --bg-hero: #fffdf9;
+  --bg-band-alt: #f4e8dc;
+  --bg-band-demos: #e8efe9;
+  --bg-band-workflow: #fffdf9;
+  --bg-band-certs: #f3e6da;
   --bg-elevated: #ffffff;
-  --bg-closing: #12080a;
+  --bg-closing: #130709;
   --bg-glass-strong: rgba(255, 253, 250, 0.9);
   --test-surface-bg: #ffffff;
   --test-surface-topbar: #faf6ef;
@@ -241,14 +241,14 @@
   --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --bg-primary: #0a0406;
-  --bg-hero: #080305;
-  --bg-band-alt: #15090d;
-  --bg-band-demos: #190b10;
-  --bg-band-workflow: #0a0406;
-  --bg-band-certs: #15090d;
-  --bg-elevated: #210e15;
-  --bg-closing: #120609;
+  --bg-primary: #0a0407;
+  --bg-hero: #080306;
+  --bg-band-alt: #1c0b12;
+  --bg-band-demos: #220e17;
+  --bg-band-workflow: #090407;
+  --bg-band-certs: #1b0b12;
+  --bg-elevated: #27101a;
+  --bg-closing: #100408;
   --bg-glass-strong: rgba(14, 5, 8, 0.88);
   --test-surface-bg: #0b0407;
   --test-surface-topbar: #16090e;
@@ -278,12 +278,12 @@
 [data-theme='light'][data-style='sanvalentin'] {
   --bg-primary: #fffcfd;
   --bg-hero: #fffcfd;
-  --bg-band-alt: #f7eaee;
-  --bg-band-demos: #f2dfe6;
+  --bg-band-alt: #f6dfe7;
+  --bg-band-demos: #efe3eb;
   --bg-band-workflow: #fffcfd;
-  --bg-band-certs: #f7eaee;
+  --bg-band-certs: #f5dde6;
   --bg-elevated: #ffffff;
-  --bg-closing: #1b070e;
+  --bg-closing: #1a060d;
   --bg-glass-strong: rgba(255, 252, 253, 0.9);
   --test-surface-bg: #ffffff;
   --test-surface-topbar: #fdf6f8;
@@ -316,12 +316,12 @@
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   --bg-primary: #030305;
-  --bg-hero: #020203;
-  --bg-band-alt: #0d0d11;
-  --bg-band-demos: #13110c;
+  --bg-hero: #020204;
+  --bg-band-alt: #121218;
+  --bg-band-demos: #17150e;
   --bg-band-workflow: #030305;
-  --bg-band-certs: #0d0d11;
-  --bg-elevated: #17171c;
+  --bg-band-certs: #111116;
+  --bg-elevated: #1b1b22;
   --bg-closing: #000000;
   --bg-glass-strong: rgba(5, 5, 7, 0.92);
   --test-surface-bg: #050507;
@@ -353,10 +353,10 @@
 [data-theme='light'][data-style='blackfriday'] {
   --bg-primary: #ffffff;
   --bg-hero: #ffffff;
-  --bg-band-alt: #f4f3ee;
-  --bg-band-demos: #efede6;
+  --bg-band-alt: #eceae2;
+  --bg-band-demos: #e7e4da;
   --bg-band-workflow: #ffffff;
-  --bg-band-certs: #f4f3ee;
+  --bg-band-certs: #eceae2;
   --bg-elevated: #ffffff;
   --bg-closing: #020203;
   --bg-glass-strong: rgba(255, 255, 255, 0.92);
@@ -633,6 +633,24 @@ a {
   overflow: hidden;
   background-color: var(--bg-primary);
   border-top: 1px solid var(--border-strong);
+}
+
+.section-muted,
+.section-demos,
+.section-certs {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 24px 36px -28px rgba(0, 0, 0, 0.65),
+    inset 0 -20px 32px -26px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme='light'] .section-muted,
+[data-theme='light'] .section-demos,
+[data-theme='light'] .section-certs {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 14px 26px -22px rgba(15, 23, 42, 0.14),
+    inset 0 -14px 24px -22px rgba(15, 23, 42, 0.1);
 }
 
 .section-muted {

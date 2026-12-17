@@ -2,6 +2,23 @@
   position: relative;
 }
 
+.demos-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 62% 48% at 24% 38%, rgba(var(--accent-rgb), 0.11) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 42% at 78% 72%, rgba(var(--accent-secondary-rgb), 0.08) 0%, transparent 72%);
+}
+
+[data-theme='light'] .demos-section::after {
+  background:
+    radial-gradient(ellipse 62% 48% at 24% 38%, rgba(var(--accent-rgb), 0.06) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 42% at 78% 72%, rgba(var(--accent-secondary-rgb), 0.05) 0%, transparent 72%);
+}
+
 .tech-launchpad {
   position: relative;
 }
