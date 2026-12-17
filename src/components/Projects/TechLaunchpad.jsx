@@ -1478,8 +1478,8 @@ const TechLaunchpad = ({ onSelectCategory }) => {
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.55, ease: easeEditorial }}
         >
-          <span className="section-index">03 · Simulador por rubro</span>
-          <h2 className="section-heading">Simulador interactivo por rubro</h2>
+          <span className="section-index">03 · Demos en vivo</span>
+          <h2 className="section-heading">Simulador por rubro</h2>
         </motion.div>
 
         <motion.div

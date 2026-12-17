@@ -833,6 +833,10 @@
     padding: 0.8rem 1.25rem;
   }
 
+  .hero-actions .btn-secondary {
+    display: none;
+  }
+
   .hero-metric-value {
     font-size: 1.15rem;
   }

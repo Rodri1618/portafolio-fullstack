@@ -91,12 +91,14 @@
   }
 }
 
-.closing-index::before {
+.closing-index::before,
+.closing-index::after {
   content: '';
   width: 14px;
-  height: 2px;
+  height: 1.5px;
   border-radius: 2px;
   background: #fbbf24;
+  opacity: 0.8;
 }
 
 .contact-heading {
@@ -285,6 +287,12 @@
 
   .contact-sub {
     display: none;
+  }
+
+  .closing-index {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    gap: 0.42rem;
   }
 
   .whatsapp-btn {

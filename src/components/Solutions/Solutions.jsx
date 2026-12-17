@@ -97,7 +97,7 @@ const Solutions = () => {
           transition={{ duration: 0.55, ease: easeEditorial }}
         >
           <span className="section-index">01 · Soluciones</span>
-          <h2 className="section-heading">Soluciones digitales a medida</h2>
+          <h2 className="section-heading">Sistemas y webs a medida</h2>
         </motion.div>
 
         <motion.div
