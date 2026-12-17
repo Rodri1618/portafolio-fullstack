@@ -62,7 +62,7 @@
   right: 0;
   bottom: -0.92rem;
   height: 2px;
-  background: linear-gradient(90deg, var(--accent-primary), #06b6d4);
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
 }
 
 .launchpad-filter-link {
@@ -1100,9 +1100,9 @@
   gap: 0.4rem;
   padding: 0.56rem 0.95rem;
   border-radius: 9px;
-  border: 1px solid rgba(147, 197, 253, 0.36);
-  background: linear-gradient(180deg, rgba(59, 130, 246, 0.9) 0%, rgba(37, 99, 235, 0.96) 100%);
-  color: #ffffff;
+  border: 1px solid var(--btn-primary-border);
+  background: var(--btn-primary-gradient);
+  color: var(--btn-primary-text);
   font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 600;
@@ -1112,7 +1112,7 @@
 }
 
 .sys-primary-btn:hover:not(:disabled) {
-  box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.45);
+  box-shadow: 0 8px 18px -6px rgba(var(--accent-rgb), 0.45);
 }
 
 .sys-primary-btn:disabled {

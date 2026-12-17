@@ -1,0 +1,308 @@
+/* Trigger Button inside Navbar */
+.style-studio-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  height: 34px;
+  padding: 0 0.72rem;
+  border-radius: 9px;
+  border: 1px solid var(--mirror-seam);
+  background: var(--glass-bg-pill);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.style-studio-trigger:hover,
+.style-trigger-open {
+  border-color: var(--border-accent);
+  background: var(--surface-hover);
+}
+
+.style-active-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* Single Frosted Glass Popover Surface */
+.style-studio-popover {
+  width: min(352px, calc(100vw - 24px));
+  padding: 1.05rem;
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(10, 15, 28, 0.92) 0%, rgba(6, 10, 20, 0.9) 100%);
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  z-index: 1200;
+  outline: none;
+}
+
+[data-theme='light'] .style-studio-popover {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.95) 0%, rgba(246, 248, 252, 0.92) 100%);
+}
+
+.style-popover-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.style-popover-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.style-popover-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+}
+
+.style-popover-title-wrap h3 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.style-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.26rem 0.55rem;
+  border-radius: 7px;
+  border: 1px solid var(--mirror-seam);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.style-reset-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-accent);
+}
+
+.style-popover-sub {
+  font-size: 0.77rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--mirror-seam);
+}
+
+/* Hairline Interactive Style Rows (No Nested Cards) */
+.style-options-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.style-option-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  width: 100%;
+  padding: 0.62rem 0.55rem;
+  border: none;
+  border-bottom: 1px solid var(--mirror-seam);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.style-option-row:last-child {
+  border-bottom: none;
+}
+
+.style-option-row:hover {
+  background: var(--surface-hover);
+}
+
+.style-option-selected {
+  background: var(--surface-subtle);
+}
+
+.style-option-bar {
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 2.5px;
+  border-radius: 2px;
+  background: var(--accent-primary);
+}
+
+.style-option-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.style-option-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.style-option-top {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-wrap: wrap;
+}
+
+.style-option-top strong {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.style-option-tag {
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  font-weight: 600;
+  padding: 0.08rem 0.38rem;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+}
+
+.style-option-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.style-option-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  flex-shrink: 0;
+}
+
+.style-swatches {
+  display: inline-flex;
+  align-items: center;
+}
+
+.style-swatches span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  margin-left: -3px;
+}
+
+.style-swatches span:first-child {
+  margin-left: 0;
+}
+
+.style-check-badge {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--mirror-seam);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-primary);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.style-check-badge.checked {
+  border-color: var(--accent-primary);
+  background: var(--badge-bg);
+}
+
+/* Inline Animated Confirmation Strip */
+.style-applied-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 9px;
+  background: var(--badge-bg);
+  border-left: 2.5px solid var(--accent-primary);
+  font-size: 0.73rem;
+  color: var(--text-primary);
+}
+
+.style-applied-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.style-popover-footer {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--mirror-seam);
+  display: flex;
+  justify-content: center;
+}
+
+.style-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  transition: opacity 0.18s ease;
+}
+
+.style-cta-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .style-studio-trigger {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .style-trigger-label {
+    display: none;
+  }
+
+  .style-active-dot {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 6px;
+    height: 6px;
+  }
+}

@@ -50,14 +50,14 @@
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(ellipse 52% 38% at 76% 30%, rgba(59, 130, 246, 0.16) 0%, transparent 72%),
-    radial-gradient(ellipse 46% 36% at 22% 76%, rgba(16, 185, 129, 0.1) 0%, transparent 72%);
+    radial-gradient(ellipse 52% 38% at 76% 30%, rgba(var(--accent-rgb), 0.16) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 36% at 22% 76%, rgba(var(--accent-secondary-rgb), 0.1) 0%, transparent 72%);
 }
 
 [data-theme='light'] .projects-section::after {
   background:
-    radial-gradient(ellipse 52% 38% at 76% 30%, rgba(37, 99, 235, 0.08) 0%, transparent 72%),
-    radial-gradient(ellipse 46% 36% at 22% 76%, rgba(5, 150, 105, 0.06) 0%, transparent 72%);
+    radial-gradient(ellipse 52% 38% at 76% 30%, rgba(var(--accent-rgb), 0.08) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 36% at 22% 76%, rgba(var(--accent-secondary-rgb), 0.06) 0%, transparent 72%);
 }
 
 .projects-filters {
@@ -98,8 +98,8 @@
   right: 0;
   bottom: -1px;
   height: 2px;
-  background: linear-gradient(90deg, var(--accent-primary), #06b6d4);
-  box-shadow: 0 0 10px rgba(59, 130, 246, 0.45);
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.45);
 }
 
 /* Beveled Mirror-Glass Media Viewport (Open Typography Outside, Zero Card-in-Card) */

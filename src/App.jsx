@@ -11,6 +11,7 @@ import Workflow from './components/Workflow/Workflow';
 import Certifications from './components/Certifications/Certifications';
 import Contact from './components/Contact/Contact';
 import FloatingAdvisor from './components/FloatingAdvisor/FloatingAdvisor';
+import StyleMascot from './components/Background/StyleMascot';
 import './App.css';
 
 const TechLaunchpad = lazy(() => import('./components/Projects/TechLaunchpad'));
@@ -150,6 +151,7 @@ function App() {
           </div>
         </footer>
         <FloatingAdvisor />
+        <StyleMascot />
         <Analytics />
       </div>
     </MotionConfig>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
+import StyleStudio from './StyleStudio';
 import './Navbar.css';
 
 const Navbar = () => {
@@ -12,10 +13,31 @@ const Navbar = () => {
     if (savedTheme) return savedTheme;
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   });
+  const [webStyle, setWebStyle] = useState(() => {
+    if (typeof window === 'undefined') return 'editorial';
+    const allowed = new Set(['editorial', 'navidad', 'sanvalentin', 'blackfriday']);
+    const saved = localStorage.getItem('web-style') || 'editorial';
+    const normalized = allowed.has(saved) ? saved : 'editorial';
+    if (normalized !== 'editorial') {
+      document.documentElement.setAttribute('data-style', normalized);
+    } else {
+      document.documentElement.removeAttribute('data-style');
+    }
+    return normalized;
+  });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    if (webStyle === 'editorial') {
+      document.documentElement.removeAttribute('data-style');
+    } else {
+      document.documentElement.setAttribute('data-style', webStyle);
+    }
+    localStorage.setItem('web-style', webStyle);
+  }, [webStyle]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -68,6 +90,7 @@ const Navbar = () => {
           </ul>
 
           <div className="navbar-right">
+            <StyleStudio webStyle={webStyle} onChangeStyle={setWebStyle} />
             <button onClick={toggleTheme} className="theme-toggle" aria-label="Cambiar tema">
               {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
             </button>
@@ -79,6 +102,7 @@ const Navbar = () => {
         </nav>
 
         <div className="mobile-controls">
+          <StyleStudio webStyle={webStyle} onChangeStyle={setWebStyle} />
           <button onClick={toggleTheme} className="theme-toggle" aria-label="Cambiar tema">
             {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
           </button>
@@ -92,6 +116,25 @@ const Navbar = () => {
           </button>
         </div>
       </div>
+
+      {(webStyle === 'navidad' || webStyle === 'sanvalentin') && (
+        <div className="navbar-fairy-lights" aria-hidden="true">
+          {Array.from({ length: 14 }).map((_, i) => (
+            <span key={i} className={`fairy-bulb bulb-${i % 3}`} style={{ animationDelay: `${(i % 4) * 0.45}s` }} />
+          ))}
+        </div>
+      )}
+
+      {webStyle === 'blackfriday' && (
+        <div className="navbar-bf-ticker" aria-hidden="true">
+          <div className="bf-ticker-track">
+            <span>BLACK FRIDAY · HASTA -60% EN DESARROLLO WEB · CUPOS LIMITADOS ⚡</span>
+            <span>OFERTA FLASH · SISTEMAS CON IA Y WHATSAPP · CONSULTA HOY ⚡</span>
+            <span>BLACK FRIDAY · HASTA -60% EN DESARROLLO WEB · CUPOS LIMITADOS ⚡</span>
+            <span>OFERTA FLASH · SISTEMAS CON IA Y WHATSAPP · CONSULTA HOY ⚡</span>
+          </div>
+        </div>
+      )}
 
       <AnimatePresence>
         {isOpen && (

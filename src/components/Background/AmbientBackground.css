@@ -36,14 +36,14 @@
   background:
     radial-gradient(
       ellipse 56% 62% at 58% 45%,
-      rgba(59, 130, 246, 0.28) 0%,
-      rgba(14, 165, 233, 0.14) 44%,
+      rgba(var(--accent-rgb), 0.28) 0%,
+      rgba(var(--accent-secondary-rgb), 0.14) 44%,
       transparent 76%
     ),
     linear-gradient(
       115deg,
       transparent 22%,
-      rgba(147, 197, 253, 0.12) 48%,
+      rgba(var(--accent-rgb), 0.12) 48%,
       rgba(255, 255, 255, 0.06) 52%,
       transparent 76%
     );
@@ -54,14 +54,14 @@
   background:
     radial-gradient(
       ellipse 56% 62% at 58% 45%,
-      rgba(37, 99, 235, 0.18) 0%,
-      rgba(14, 165, 233, 0.12) 46%,
+      rgba(var(--accent-rgb), 0.18) 0%,
+      rgba(var(--accent-secondary-rgb), 0.12) 46%,
       transparent 76%
     ),
     linear-gradient(
       115deg,
       transparent 22%,
-      rgba(59, 130, 246, 0.1) 48%,
+      rgba(var(--accent-rgb), 0.1) 48%,
       rgba(255, 255, 255, 0.35) 54%,
       transparent 76%
     );
@@ -80,7 +80,7 @@
   right: 6%;
   width: 380px;
   height: 380px;
-  background: radial-gradient(circle at 35% 35%, rgba(59, 130, 246, 0.34) 0%, rgba(37, 99, 235, 0.16) 50%, transparent 74%);
+  background: radial-gradient(circle at 35% 35%, rgba(var(--accent-rgb), 0.34) 0%, rgba(var(--accent-rgb), 0.16) 50%, transparent 74%);
   animation: orbDriftA 18s ease-in-out infinite alternate;
 }
 
@@ -89,7 +89,7 @@
   left: -4%;
   width: 420px;
   height: 420px;
-  background: radial-gradient(circle at 50% 45%, rgba(14, 165, 233, 0.26) 0%, rgba(59, 130, 246, 0.1) 52%, transparent 75%);
+  background: radial-gradient(circle at 50% 45%, rgba(var(--accent-secondary-rgb), 0.26) 0%, rgba(var(--accent-rgb), 0.1) 52%, transparent 75%);
   animation: orbDriftB 22s ease-in-out infinite alternate;
 }
 
@@ -145,8 +145,61 @@
   }
 }
 
+.ambient-fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 950;
+}
+
+[data-style='sanvalentin'] .ambient-orb-emerald,
+[data-style='sanvalentin'] .ambient-orb-amber {
+  background: radial-gradient(circle at 50% 50%, rgba(225, 29, 72, 0.16) 0%, rgba(253, 164, 175, 0.1) 54%, transparent 76%);
+}
+
+[data-theme='light'][data-style='sanvalentin'] .ambient-orb-emerald,
+[data-theme='light'][data-style='sanvalentin'] .ambient-orb-amber {
+  background: radial-gradient(circle at 50% 50%, rgba(190, 18, 60, 0.1) 0%, rgba(251, 113, 133, 0.07) 54%, transparent 76%);
+}
+
+[data-style='navidad'] .ambient-orb-emerald {
+  background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.16) 0%, rgba(185, 28, 28, 0.12) 54%, transparent 76%);
+}
+
+[data-style='navidad'] .ambient-orb-amber {
+  background: radial-gradient(circle at 50% 50%, rgba(220, 38, 38, 0.14) 0%, rgba(212, 175, 55, 0.08) 54%, transparent 76%);
+}
+
+[data-theme='light'][data-style='navidad'] .ambient-orb-emerald,
+[data-theme='light'][data-style='navidad'] .ambient-orb-amber {
+  background: radial-gradient(circle at 50% 50%, rgba(180, 83, 9, 0.11) 0%, rgba(153, 27, 27, 0.07) 54%, transparent 76%);
+}
+
+[data-style='blackfriday'] .ambient-orb-emerald,
+[data-style='blackfriday'] .ambient-orb-amber {
+  background: radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.24) 0%, rgba(220, 38, 38, 0.14) 52%, transparent 76%);
+}
+
+[data-theme='light'][data-style='blackfriday'] .ambient-orb-emerald,
+[data-theme='light'][data-style='blackfriday'] .ambient-orb-amber {
+  background: radial-gradient(circle at 50% 50%, rgba(220, 38, 38, 0.1) 0%, rgba(234, 179, 8, 0.08) 54%, transparent 76%);
+}
+
+[data-style='blackfriday'] .ambient-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(250, 204, 21, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(250, 204, 21, 0.07) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ambient-orb {
     animation: none;
+  }
+
+  .ambient-fx-canvas {
+    display: none;
   }
 }

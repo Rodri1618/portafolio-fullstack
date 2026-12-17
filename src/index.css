@@ -47,9 +47,14 @@
 
   --accent-primary: #3b82f6;
   --accent-primary-hover: #2563eb;
+  --accent-secondary: #06b6d4;
+  --accent-rgb: 59, 130, 246;
+  --accent-secondary-rgb: 6, 182, 212;
   --accent-warm: #f59e0b;
   --accent-warm-soft: rgba(245, 158, 11, 0.14);
   --accent-success: #10b981;
+  --hero-highlight-gradient: linear-gradient(125deg, #60a5fa 0%, #3b82f6 52%, #38bdf8 100%);
+  --progress-gradient: linear-gradient(90deg, #3b82f6 0%, #06b6d4 55%, #10b981 100%);
 
   --border-hairline: rgba(255, 255, 255, 0.1);
   --border-strong: rgba(255, 255, 255, 0.18);
@@ -62,6 +67,12 @@
   --btn-text: #070a12;
   --btn-primary-bg: #2563eb;
   --btn-primary-text: #ffffff;
+  --btn-primary-gradient: linear-gradient(180deg, rgba(59, 130, 246, 0.86) 0%, rgba(37, 99, 235, 0.92) 100%);
+  --btn-primary-gradient-hover: linear-gradient(180deg, rgba(59, 130, 246, 0.94) 0%, rgba(29, 78, 216, 0.96) 100%);
+  --btn-primary-border: rgba(147, 197, 253, 0.38);
+  --btn-primary-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 10px 24px -8px rgba(37, 99, 235, 0.52);
 
   --badge-bg: rgba(59, 130, 246, 0.15);
   --badge-text: #93c5fd;
@@ -115,9 +126,14 @@
 
   --accent-primary: #2563eb;
   --accent-primary-hover: #1d4ed8;
+  --accent-secondary: #0284c7;
+  --accent-rgb: 37, 99, 235;
+  --accent-secondary-rgb: 2, 132, 199;
   --accent-warm: #b45309;
   --accent-warm-soft: rgba(180, 83, 9, 0.1);
   --accent-success: #059669;
+  --hero-highlight-gradient: linear-gradient(125deg, #1d4ed8 0%, #2563eb 55%, #0284c7 100%);
+  --progress-gradient: linear-gradient(90deg, #2563eb 0%, #0284c7 55%, #059669 100%);
 
   --border-hairline: rgba(15, 23, 42, 0.09);
   --border-strong: rgba(15, 23, 42, 0.16);
@@ -130,11 +146,348 @@
   --btn-text: #ffffff;
   --btn-primary-bg: #2563eb;
   --btn-primary-text: #ffffff;
+  --btn-primary-gradient: linear-gradient(180deg, rgba(59, 130, 246, 0.92) 0%, rgba(37, 99, 235, 0.98) 100%);
+  --btn-primary-gradient-hover: linear-gradient(180deg, rgba(37, 99, 235, 0.96) 0%, rgba(29, 78, 216, 1) 100%);
+  --btn-primary-border: rgba(147, 197, 253, 0.42);
+  --btn-primary-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 10px 24px -8px rgba(37, 99, 235, 0.38);
 
   --badge-bg: rgba(37, 99, 235, 0.1);
   --badge-text: #1d4ed8;
 
   --shadow-subtle: 0 10px 28px rgba(15, 23, 42, 0.09);
+}
+
+/* =========================================================
+   WEB STYLE PRESETS: Navidad · Cyber · Luxe Dorado
+   ========================================================= */
+[data-style='navidad'] {
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --bg-primary: #070d0b;
+  --bg-hero: #060b09;
+  --bg-band-alt: #0c1713;
+  --bg-band-demos: #101d18;
+  --bg-band-workflow: #070d0b;
+  --bg-band-certs: #0c1713;
+  --bg-elevated: #14221c;
+  --bg-closing: #0f0708;
+  --bg-glass-strong: rgba(7, 13, 11, 0.88);
+  --test-surface-bg: #070e0b;
+  --test-surface-topbar: #0d1814;
+  --border-strong: rgba(212, 175, 55, 0.2);
+
+  --accent-primary: #dc2626;
+  --accent-primary-hover: #b91c1c;
+  --accent-secondary: #d4af37;
+  --accent-rgb: 220, 38, 38;
+  --accent-secondary-rgb: 212, 175, 55;
+  --accent-warm: #e5b84b;
+  --accent-warm-soft: rgba(229, 184, 75, 0.14);
+  --accent-success: #34d399;
+  --border-accent: rgba(212, 175, 55, 0.45);
+  --badge-bg: rgba(220, 38, 38, 0.15);
+  --badge-text: #fca5a5;
+  --hero-highlight-gradient: linear-gradient(125deg, #fde68a 0%, #ef4444 58%, #d4af37 100%);
+  --progress-gradient: linear-gradient(90deg, #b91c1c 0%, #e5b84b 100%);
+  --btn-primary-bg: #b91c1c;
+  --btn-primary-text: #ffffff;
+  --btn-primary-gradient: linear-gradient(180deg, rgba(220, 38, 38, 0.92) 0%, rgba(153, 27, 27, 0.98) 100%);
+  --btn-primary-gradient-hover: linear-gradient(180deg, rgba(239, 68, 68, 0.96) 0%, rgba(127, 29, 29, 1) 100%);
+  --btn-primary-border: rgba(229, 184, 75, 0.45);
+  --btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 10px 24px -8px rgba(185, 28, 28, 0.5);
+}
+
+[data-theme='light'][data-style='navidad'] {
+  --bg-primary: #fffdfa;
+  --bg-hero: #fffdfa;
+  --bg-band-alt: #f5efe6;
+  --bg-band-demos: #efe6d8;
+  --bg-band-workflow: #fffdfa;
+  --bg-band-certs: #f5efe6;
+  --bg-elevated: #ffffff;
+  --bg-closing: #12080a;
+  --bg-glass-strong: rgba(255, 253, 250, 0.9);
+  --test-surface-bg: #ffffff;
+  --test-surface-topbar: #faf6ef;
+  --border-strong: rgba(180, 83, 9, 0.18);
+
+  --accent-primary: #991b1b;
+  --accent-primary-hover: #7f1d1d;
+  --accent-secondary: #b45309;
+  --accent-rgb: 153, 27, 27;
+  --accent-secondary-rgb: 180, 83, 9;
+  --accent-warm: #b45309;
+  --accent-warm-soft: rgba(180, 83, 9, 0.12);
+  --accent-success: #059669;
+  --border-accent: rgba(153, 27, 27, 0.38);
+  --badge-bg: rgba(153, 27, 27, 0.09);
+  --badge-text: #7f1d1d;
+  --hero-highlight-gradient: linear-gradient(125deg, #991b1b 0%, #b45309 62%, #d97706 100%);
+  --progress-gradient: linear-gradient(90deg, #991b1b 0%, #b45309 100%);
+  --btn-primary-bg: #991b1b;
+  --btn-primary-text: #ffffff;
+  --btn-primary-gradient: linear-gradient(180deg, rgba(185, 28, 28, 0.94) 0%, rgba(127, 29, 29, 0.98) 100%);
+  --btn-primary-gradient-hover: linear-gradient(180deg, rgba(153, 27, 27, 0.98) 0%, rgba(105, 20, 20, 1) 100%);
+  --btn-primary-border: rgba(212, 175, 55, 0.5);
+  --btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 10px 24px -8px rgba(153, 27, 27, 0.34);
+}
+
+[data-style='sanvalentin'] {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --bg-primary: #0a0406;
+  --bg-hero: #080305;
+  --bg-band-alt: #15090d;
+  --bg-band-demos: #190b10;
+  --bg-band-workflow: #0a0406;
+  --bg-band-certs: #15090d;
+  --bg-elevated: #210e15;
+  --bg-closing: #120609;
+  --bg-glass-strong: rgba(14, 5, 8, 0.88);
+  --test-surface-bg: #0b0407;
+  --test-surface-topbar: #16090e;
+  --border-strong: rgba(251, 113, 133, 0.22);
+
+  --accent-primary: #fb7185;
+  --accent-primary-hover: #f43f5e;
+  --accent-secondary: #fda4af;
+  --accent-rgb: 225, 29, 72;
+  --accent-secondary-rgb: 253, 164, 175;
+  --accent-warm: #fda4af;
+  --accent-warm-soft: rgba(253, 164, 175, 0.14);
+  --accent-success: #34d399;
+  --border-accent: rgba(251, 113, 133, 0.48);
+  --badge-bg: rgba(225, 29, 72, 0.16);
+  --badge-text: #fecdd3;
+  --hero-highlight-gradient: linear-gradient(125deg, #fecdd3 0%, #fb7185 55%, #e11d48 100%);
+  --progress-gradient: linear-gradient(90deg, #be123c 0%, #fda4af 100%);
+  --btn-primary-bg: #be123c;
+  --btn-primary-text: #ffffff;
+  --btn-primary-gradient: linear-gradient(180deg, rgba(225, 29, 72, 0.92) 0%, rgba(159, 18, 57, 0.98) 100%);
+  --btn-primary-gradient-hover: linear-gradient(180deg, rgba(244, 63, 94, 0.96) 0%, rgba(136, 19, 55, 1) 100%);
+  --btn-primary-border: rgba(253, 164, 175, 0.45);
+  --btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 10px 24px -8px rgba(190, 18, 60, 0.5);
+}
+
+[data-theme='light'][data-style='sanvalentin'] {
+  --bg-primary: #fffcfd;
+  --bg-hero: #fffcfd;
+  --bg-band-alt: #f7eaee;
+  --bg-band-demos: #f2dfe6;
+  --bg-band-workflow: #fffcfd;
+  --bg-band-certs: #f7eaee;
+  --bg-elevated: #ffffff;
+  --bg-closing: #1b070e;
+  --bg-glass-strong: rgba(255, 252, 253, 0.9);
+  --test-surface-bg: #ffffff;
+  --test-surface-topbar: #fdf6f8;
+  --border-strong: rgba(190, 18, 60, 0.16);
+
+  --accent-primary: #be123c;
+  --accent-primary-hover: #9f1239;
+  --accent-secondary: #db2777;
+  --accent-rgb: 190, 18, 60;
+  --accent-secondary-rgb: 244, 114, 182;
+  --accent-warm: #9f1239;
+  --accent-warm-soft: rgba(190, 18, 60, 0.1);
+  --accent-success: #059669;
+  --border-accent: rgba(190, 18, 60, 0.38);
+  --badge-bg: rgba(190, 18, 60, 0.09);
+  --badge-text: #881337;
+  --hero-highlight-gradient: linear-gradient(125deg, #9f1239 0%, #be123c 55%, #e11d48 100%);
+  --progress-gradient: linear-gradient(90deg, #9f1239 0%, #fb7185 100%);
+  --btn-primary-bg: #be123c;
+  --btn-primary-text: #ffffff;
+  --btn-primary-gradient: linear-gradient(180deg, rgba(225, 29, 72, 0.94) 0%, rgba(159, 18, 57, 0.98) 100%);
+  --btn-primary-gradient-hover: linear-gradient(180deg, rgba(190, 18, 60, 0.98) 0%, rgba(136, 19, 55, 1) 100%);
+  --btn-primary-border: rgba(253, 164, 175, 0.5);
+  --btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 10px 24px -8px rgba(190, 18, 60, 0.34);
+}
+
+[data-style='blackfriday'] {
+  --font-display: 'Bebas Neue', Impact, sans-serif;
+  --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --bg-primary: #030305;
+  --bg-hero: #020203;
+  --bg-band-alt: #0d0d11;
+  --bg-band-demos: #13110c;
+  --bg-band-workflow: #030305;
+  --bg-band-certs: #0d0d11;
+  --bg-elevated: #17171c;
+  --bg-closing: #000000;
+  --bg-glass-strong: rgba(5, 5, 7, 0.92);
+  --test-surface-bg: #050507;
+  --test-surface-topbar: #121216;
+  --border-strong: rgba(250, 204, 21, 0.24);
+
+  --accent-primary: #facc15;
+  --accent-primary-hover: #eab308;
+  --accent-secondary: #ef4444;
+  --accent-rgb: 250, 204, 21;
+  --accent-secondary-rgb: 239, 68, 68;
+  --accent-warm: #facc15;
+  --accent-warm-soft: rgba(250, 204, 21, 0.16);
+  --accent-success: #22c55e;
+  --border-accent: rgba(250, 204, 21, 0.72);
+  --mirror-seam: rgba(250, 204, 21, 0.2);
+  --badge-bg: rgba(250, 204, 21, 0.16);
+  --badge-text: #fde047;
+  --hero-highlight-gradient: linear-gradient(125deg, #fef08a 0%, #facc15 58%, #f59e0b 100%);
+  --progress-gradient: linear-gradient(90deg, #facc15 0%, #dc2626 100%);
+  --btn-primary-bg: #facc15;
+  --btn-primary-text: #050505;
+  --btn-primary-gradient: linear-gradient(135deg, #fde047 0%, #facc15 55%, #eab308 100%);
+  --btn-primary-gradient-hover: linear-gradient(135deg, #fef08a 0%, #facc15 100%);
+  --btn-primary-border: rgba(255, 255, 255, 0.68);
+  --btn-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 0 28px -4px rgba(250, 204, 21, 0.55);
+}
+
+[data-theme='light'][data-style='blackfriday'] {
+  --bg-primary: #ffffff;
+  --bg-hero: #ffffff;
+  --bg-band-alt: #f4f3ee;
+  --bg-band-demos: #efede6;
+  --bg-band-workflow: #ffffff;
+  --bg-band-certs: #f4f3ee;
+  --bg-elevated: #ffffff;
+  --bg-closing: #020203;
+  --bg-glass-strong: rgba(255, 255, 255, 0.92);
+  --test-surface-bg: #ffffff;
+  --test-surface-topbar: #f5f4f0;
+  --mirror-seam: rgba(9, 9, 11, 0.16);
+  --border-strong: rgba(9, 9, 11, 0.18);
+
+  --accent-primary: #dc2626;
+  --accent-primary-hover: #b91c1c;
+  --accent-secondary: #eab308;
+  --accent-rgb: 220, 38, 38;
+  --accent-secondary-rgb: 234, 179, 8;
+  --accent-warm: #b91c1c;
+  --accent-warm-soft: rgba(220, 38, 38, 0.12);
+  --accent-success: #16a34a;
+  --border-accent: rgba(220, 38, 38, 0.58);
+  --badge-bg: rgba(9, 9, 11, 0.08);
+  --badge-text: #09090b;
+  --hero-highlight-gradient: linear-gradient(120deg, #09090b 0%, #dc2626 55%, #b91c1c 100%);
+  --progress-gradient: linear-gradient(90deg, #09090b 0%, #dc2626 55%, #eab308 100%);
+  --btn-primary-bg: #09090b;
+  --btn-primary-text: #facc15;
+  --btn-primary-gradient: linear-gradient(135deg, #18181b 0%, #050505 100%);
+  --btn-primary-gradient-hover: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  --btn-primary-border: rgba(250, 204, 21, 0.85);
+  --btn-primary-shadow: inset 0 1px 0 rgba(250, 204, 21, 0.35), 0 12px 26px -6px rgba(9, 9, 11, 0.38);
+}
+
+/* Style-Specific Typography Scale, Geometry & Motion Signatures */
+[data-style='navidad'] h1,
+[data-style='navidad'] h2,
+[data-style='navidad'] h3 {
+  letter-spacing: -0.015em;
+}
+
+[data-style='navidad'] .btn,
+[data-style='navidad'] .whatsapp-btn {
+  border-radius: 999px;
+}
+
+/* Geometric Winter Snowflake / Star Architectural Filigree for Christmas Sections */
+[data-style='navidad'] .section-muted,
+[data-style='navidad'] .section-demos,
+[data-style='navidad'] .section-certs {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='0.9' stroke-opacity='0.11'%3E%3Cpath d='M48 16v64M16 48h64M25.4 25.4l45.2 45.2M70.6 25.4L25.4 70.6'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3Cpath d='M48 22l4 6-4 4-4-4zM48 74l4-6-4-4-4 4zM22 48l6-4 4 4-4 4zM74 48l-6-4-4 4 4 4z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+[data-theme='light'][data-style='navidad'] .section-muted,
+[data-theme='light'][data-style='navidad'] .section-demos,
+[data-theme='light'][data-style='navidad'] .section-certs {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23991b1b' stroke-width='0.85' stroke-opacity='0.065'%3E%3Cpath d='M48 16v64M16 48h64M25.4 25.4l45.2 45.2M70.6 25.4L25.4 70.6'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3Cpath d='M48 22l4 6-4 4-4-4zM48 74l4-6-4-4-4 4zM22 48l6-4 4 4-4 4zM74 48l-6-4-4 4 4 4z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-style='sanvalentin'] h1,
+[data-style='sanvalentin'] h2,
+[data-style='sanvalentin'] h3 {
+  letter-spacing: -0.02em;
+}
+
+[data-style='sanvalentin'] .btn,
+[data-style='sanvalentin'] .whatsapp-btn {
+  border-radius: 999px;
+}
+
+[data-style='sanvalentin'] .stage-preview,
+[data-style='sanvalentin'] .mini-browser-frame {
+  border-radius: 22px;
+}
+
+/* Geometric Interlaced Heart & Diamond Architectural Filigree for San Valentín Sections */
+[data-style='sanvalentin'] .section-muted,
+[data-style='sanvalentin'] .section-demos,
+[data-style='sanvalentin'] .section-certs {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23fda4af' stroke-width='0.9' stroke-opacity='0.11'%3E%3Cpath d='M48 64 C48 64 31 52 31 41 C31 35.5 35.5 32 40.5 32 C44 32 46.6 34 48 36.5 C49.4 34 52 32 55.5 32 C60.5 32 65 35.5 65 41 C65 52 48 64 48 64 Z'/%3E%3Cpath d='M48 8L88 48L48 88L8 48Z' stroke-opacity='0.06'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+[data-theme='light'][data-style='sanvalentin'] .section-muted,
+[data-theme='light'][data-style='sanvalentin'] .section-demos,
+[data-theme='light'][data-style='sanvalentin'] .section-certs {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23be123c' stroke-width='0.85' stroke-opacity='0.065'%3E%3Cpath d='M48 64 C48 64 31 52 31 41 C31 35.5 35.5 32 40.5 32 C44 32 46.6 34 48 36.5 C49.4 34 52 32 55.5 32 C60.5 32 65 35.5 65 41 C65 52 48 64 48 64 Z'/%3E%3Cpath d='M48 8L88 48L48 88L8 48Z' stroke-opacity='0.045'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-style='blackfriday'] h1,
+[data-style='blackfriday'] h2,
+[data-style='blackfriday'] .brand-name {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+[data-style='blackfriday'] .hero-title {
+  font-size: clamp(2.65rem, 5.4vw, 4.45rem);
+  line-height: 0.98;
+}
+
+[data-style='blackfriday'] .section-heading {
+  font-size: clamp(2.25rem, 4.5vw, 3.35rem);
+  line-height: 1.02;
+}
+
+[data-style='blackfriday'] .btn,
+[data-style='blackfriday'] .whatsapp-btn,
+[data-style='blackfriday'] .stage-preview,
+[data-style='blackfriday'] .mini-browser-frame {
+  border-radius: 2px;
+}
+
+[data-style='blackfriday'] .btn-primary {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+[data-theme='light'][data-style='blackfriday'] .btn-primary:hover {
+  color: #ffffff;
+}
+
+/* Kinetic Diagonal Speedline & Retail Poster Pattern for Black Friday Sections */
+[data-style='blackfriday'] .section-muted,
+[data-style='blackfriday'] .section-demos,
+[data-style='blackfriday'] .section-certs {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23facc15' stroke-width='1.1' stroke-opacity='0.09'%3E%3Cpath d='M-16 64L64-16M16 80L80 16M0 32L32 0'/%3E%3Cpath d='M32 22l10 10-10 10-10-10z' stroke-opacity='0.07'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+[data-theme='light'][data-style='blackfriday'] .section-muted,
+[data-theme='light'][data-style='blackfriday'] .section-demos,
+[data-theme='light'][data-style='blackfriday'] .section-certs {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%2309090b' stroke-width='1' stroke-opacity='0.055'%3E%3Cpath d='M-16 64L64-16M16 80L80 16M0 32L32 0'/%3E%3Cpath d='M32 22l10 10-10 10-10-10z' stroke='%23dc2626' stroke-opacity='0.065'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 .scroll-progress-bar {
@@ -144,8 +497,8 @@
   right: 0;
   height: 2px;
   transform-origin: 0% 50%;
-  background: linear-gradient(90deg, #3b82f6 0%, #06b6d4 55%, #10b981 100%);
-  box-shadow: 0 0 12px rgba(59, 130, 246, 0.65);
+  background: var(--progress-gradient);
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.65);
   z-index: 1100;
   pointer-events: none;
 }
@@ -381,21 +734,19 @@ a {
 }
 
 .btn-primary {
-  background: linear-gradient(180deg, rgba(59, 130, 246, 0.86) 0%, rgba(37, 99, 235, 0.92) 100%);
-  border-color: rgba(147, 197, 253, 0.38);
+  background: var(--btn-primary-gradient);
+  border-color: var(--btn-primary-border);
   border-top-color: rgba(255, 255, 255, 0.5);
-  color: #ffffff;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.36),
-    0 10px 24px -8px rgba(37, 99, 235, 0.52);
+  color: var(--btn-primary-text);
+  box-shadow: var(--btn-primary-shadow);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(180deg, rgba(59, 130, 246, 0.94) 0%, rgba(29, 78, 216, 0.96) 100%);
+  background: var(--btn-primary-gradient-hover);
   transform: translateY(-1.5px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.44),
-    0 14px 28px -8px rgba(37, 99, 235, 0.6);
+    0 14px 28px -8px rgba(var(--accent-rgb), 0.55);
 }
 
 .btn-secondary {

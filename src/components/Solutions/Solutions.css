@@ -76,8 +76,8 @@
   right: 0;
   bottom: -1px;
   height: 2px;
-  background: linear-gradient(90deg, var(--accent-primary), #06b6d4);
-  box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.5);
   z-index: 1;
 }
 
@@ -816,8 +816,8 @@
 
 .chart-col-active .chart-bar-fill,
 .chart-col:hover .chart-bar-fill {
-  background: linear-gradient(180deg, var(--accent-primary) 0%, rgba(37, 99, 235, 0.75) 100%);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
+  background: linear-gradient(180deg, var(--accent-primary) 0%, rgba(var(--accent-rgb), 0.72) 100%);
+  box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.28);
 }
 
 .chart-day {

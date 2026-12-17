@@ -224,3 +224,116 @@
     width: 100%;
   }
 }
+
+/* Festive Twinkling Garland Bulbs along Navbar seam in Navidad theme */
+.navbar-fairy-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 2%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fairy-bulb {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: fairyTwinkle 2.2s ease-in-out infinite;
+}
+
+.bulb-0,
+.bulb-1,
+.bulb-2 {
+  background: #fbbf24;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+}
+
+.bulb-1 {
+  background: #fde68a;
+}
+
+.bulb-2 {
+  background: #d97706;
+  box-shadow: 0 0 7px rgba(217, 119, 6, 0.7);
+}
+
+[data-style='sanvalentin'] .bulb-0,
+[data-style='sanvalentin'] .bulb-1,
+[data-style='sanvalentin'] .bulb-2 {
+  background: #fda4af;
+  box-shadow: 0 0 8px rgba(251, 113, 133, 0.75);
+}
+
+[data-style='sanvalentin'] .bulb-1 {
+  background: #fecdd3;
+}
+
+[data-style='sanvalentin'] .bulb-2 {
+  background: #fb7185;
+}
+
+@keyframes fairyTwinkle {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fairy-bulb {
+    animation: none;
+    opacity: 0.85;
+  }
+
+  .bf-ticker-track {
+    animation: none;
+  }
+}
+
+/* Loud Black Friday Promo Ticker Ribbon beneath Navbar */
+.navbar-bf-ticker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 22px;
+  overflow: hidden;
+  background: linear-gradient(90deg, #facc15 0%, #fbbf24 50%, #facc15 100%);
+  border-bottom: 1.5px solid #09090b;
+  color: #050505;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bf-ticker-track {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  width: max-content;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  animation: bfTickerScroll 22s linear infinite;
+}
+
+@keyframes bfTickerScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
