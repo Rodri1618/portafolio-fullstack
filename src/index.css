@@ -167,14 +167,15 @@
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --bg-primary: #07100c;
-  --bg-hero: #060d0a;
-  --bg-band-alt: #170c0f;
-  --bg-band-demos: #121e18;
-  --bg-band-workflow: #070d0b;
-  --bg-band-certs: #160d0f;
-  --bg-elevated: #1b2821;
-  --bg-closing: #0c0406;
+  /* 60% Neutral Pine-Obsidian | 30% Elevated Pine-Slate | 10% Crimson & Gold */
+  --bg-primary: #070b0a;
+  --bg-hero: #050908;
+  --bg-band-alt: #101915;
+  --bg-band-demos: #131e19;
+  --bg-band-workflow: #070b0a;
+  --bg-band-certs: #101915;
+  --bg-elevated: #17241e;
+  --bg-closing: #080405;
   --bg-glass-strong: rgba(7, 13, 11, 0.88);
   --test-surface-bg: #070e0b;
   --test-surface-topbar: #0d1814;
@@ -202,14 +203,15 @@
 }
 
 [data-theme='light'][data-style='navidad'] {
+  /* 60% Warm Ivory | 30% Muted Stone-Champagne | 10% Crimson & Gold */
   --bg-primary: #fffdf9;
   --bg-hero: #fffdf9;
-  --bg-band-alt: #f4e8dc;
-  --bg-band-demos: #e8efe9;
+  --bg-band-alt: #efe9df;
+  --bg-band-demos: #eae2d5;
   --bg-band-workflow: #fffdf9;
-  --bg-band-certs: #f3e6da;
+  --bg-band-certs: #efe9df;
   --bg-elevated: #ffffff;
-  --bg-closing: #130709;
+  --bg-closing: #12080a;
   --bg-glass-strong: rgba(255, 253, 250, 0.9);
   --test-surface-bg: #ffffff;
   --test-surface-topbar: #faf6ef;
@@ -241,14 +243,15 @@
   --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --bg-primary: #0a0407;
-  --bg-hero: #080306;
-  --bg-band-alt: #1c0b12;
-  --bg-band-demos: #220e17;
-  --bg-band-workflow: #090407;
-  --bg-band-certs: #1b0b12;
-  --bg-elevated: #27101a;
-  --bg-closing: #100408;
+  /* 60% Neutral Obsidian-Plum | 30% Elevated Slate-Mauve | 10% Rose & Blush */
+  --bg-primary: #090608;
+  --bg-hero: #070507;
+  --bg-band-alt: #140e12;
+  --bg-band-demos: #181116;
+  --bg-band-workflow: #090608;
+  --bg-band-certs: #140e12;
+  --bg-elevated: #1e151b;
+  --bg-closing: #0d0509;
   --bg-glass-strong: rgba(14, 5, 8, 0.88);
   --test-surface-bg: #0b0407;
   --test-surface-topbar: #16090e;
@@ -276,14 +279,15 @@
 }
 
 [data-theme='light'][data-style='sanvalentin'] {
-  --bg-primary: #fffcfd;
-  --bg-hero: #fffcfd;
-  --bg-band-alt: #f6dfe7;
-  --bg-band-demos: #efe3eb;
-  --bg-band-workflow: #fffcfd;
-  --bg-band-certs: #f5dde6;
+  /* 60% Pure Alabaster | 30% Muted Rose-Mist | 10% Deep Rose */
+  --bg-primary: #fffdfe;
+  --bg-hero: #fffdfe;
+  --bg-band-alt: #f2e7ec;
+  --bg-band-demos: #ece0e6;
+  --bg-band-workflow: #fffdfe;
+  --bg-band-certs: #f2e7ec;
   --bg-elevated: #ffffff;
-  --bg-closing: #1a060d;
+  --bg-closing: #18070d;
   --bg-glass-strong: rgba(255, 252, 253, 0.9);
   --test-surface-bg: #ffffff;
   --test-surface-topbar: #fdf6f8;
@@ -315,12 +319,13 @@
   --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --bg-primary: #030305;
+  /* 60% Pure Carbon | 30% Neutral Graphite | 10% Volt Yellow & Crimson */
+  --bg-primary: #040406;
   --bg-hero: #020204;
-  --bg-band-alt: #121218;
-  --bg-band-demos: #17150e;
-  --bg-band-workflow: #030305;
-  --bg-band-certs: #111116;
+  --bg-band-alt: #111115;
+  --bg-band-demos: #15151a;
+  --bg-band-workflow: #040406;
+  --bg-band-certs: #111115;
   --bg-elevated: #1b1b22;
   --bg-closing: #000000;
   --bg-glass-strong: rgba(5, 5, 7, 0.92);
@@ -351,12 +356,13 @@
 }
 
 [data-theme='light'][data-style='blackfriday'] {
+  /* 60% Pure White | 30% Cool Neutral Stone | 10% Crimson & Volt Gold */
   --bg-primary: #ffffff;
   --bg-hero: #ffffff;
-  --bg-band-alt: #eceae2;
-  --bg-band-demos: #e7e4da;
+  --bg-band-alt: #ececef;
+  --bg-band-demos: #e4e4e9;
   --bg-band-workflow: #ffffff;
-  --bg-band-certs: #eceae2;
+  --bg-band-certs: #ececef;
   --bg-elevated: #ffffff;
   --bg-closing: #020203;
   --bg-glass-strong: rgba(255, 255, 255, 0.92);
