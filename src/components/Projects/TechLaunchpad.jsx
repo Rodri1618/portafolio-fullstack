@@ -7,9 +7,6 @@ import * as Slider from '@radix-ui/react-slider';
 import * as Switch from '@radix-ui/react-switch';
 import {
   ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
   BarChart,
   Bar,
   XAxis,
@@ -30,7 +27,6 @@ import {
   CalendarPlus,
   LayoutGrid,
   Calculator,
-  Users,
   Navigation,
   ShieldCheck,
   Receipt,
@@ -61,6 +57,8 @@ import EmprendedoresSimulator from './EmprendedoresSimulator';
 import { useEmprendedoresPos } from './useEmprendedoresPos';
 import ClinicasSimulator from './ClinicasSimulator';
 import { useClinicasAgenda } from './useClinicasAgenda';
+import InmobiliariaSimulator from './InmobiliariaSimulator';
+import { useInmobiliariaSim } from './useInmobiliariaSim';
 import './TechLaunchpad.css';
 
 const easeEditorial = [0.22, 1, 0.36, 1];
@@ -101,14 +99,14 @@ const INDUSTRIES = [
     label: 'Inmobiliaria',
     icon: Building2,
     categoryFilter: 'all',
-    url: 'Demo · Inmobiliaria',
+    url: 'edificio-prado.pe/dptos',
     photo: '/solutions/real-estate-apt.webp',
     photoAlt: 'Interior moderno de departamento en Miraflores',
     photoBadge: 'Edificio Prado · Miraflores',
     modules: [
       { label: '1. Dptos', icon: Building2 },
       { label: '2. Cuotas', icon: Calculator },
-      { label: '3. Clientes', icon: Users }
+      { label: '3. Visita QR', icon: QrCode }
     ]
   },
   {
@@ -159,18 +157,6 @@ const MARQUEE_STACK = [
   { name: 'Docker', icon: SiDocker },
   { name: 'Google Cloud', icon: SiGooglecloud }
 ];
-
-const INITIAL_UNITS = [
-  { id: '402', label: 'Dpto 402', spec: '3 dorm · 118 m²', price: 195000, status: 'Disponible' },
-  { id: '501', label: 'Dpto 501', spec: '2 dorm · 94 m²', price: 158000, status: 'Disponible' },
-  { id: '604', label: 'Dpto 604', spec: '3 dorm · 132 m²', price: 220000, status: 'Reservado' }
-];
-const INITIAL_LEADS = [
-  { id: 'l1', name: 'Ana Salazar', unit: '402', stage: 'Visita hoy' },
-  { id: 'l2', name: 'Miguel Vega', unit: '501', stage: 'Evaluación OK' },
-  { id: 'l3', name: 'Carla Ríos', unit: '604', stage: 'Reservado' }
-];
-const LEAD_STAGE_CYCLE = ['Por contactar', 'Visita hoy', 'Evaluación OK', 'Reservado'];
 
 const INITIAL_TABLES = [
   { id: 1, label: 'Mesa 01', status: 'Libre' },
@@ -243,14 +229,8 @@ const TechLaunchpad = ({ onSelectCategory }) => {
   // 1. Clínicas (Especialistas + DayPicker + Pase QR)
   const clinicasAgenda = useClinicasAgenda();
 
-  // 2. Inmobiliaria (Radix Slider + Recharts PieChart + NumberFlow)
-  const [units, setUnits] = useState(INITIAL_UNITS);
-  const [unitFilter, setUnitFilter] = useState('all');
-  const [selectedUnitId, setSelectedUnitId] = useState('402');
-  const [currency, setCurrency] = useState('USD');
-  const [downPct, setDownPct] = useState(20);
-  const [years, setYears] = useState(20);
-  const [leads, setLeads] = useState(INITIAL_LEADS);
+  // 2. Inmobiliaria (Dptos con foto + Radix Slider + Recharts Donut + Visita QR)
+  const inmobiliariaSim = useInmobiliariaSim();
 
   // 3. Restaurantes (Recharts BarChart + Radix Slider split bill + QRCodeSVG + NumberFlow)
   const [tables, setTables] = useState(INITIAL_TABLES);
@@ -293,42 +273,6 @@ const TechLaunchpad = ({ onSelectCategory }) => {
     if (onSelectCategory) onSelectCategory(active.categoryFilter);
     const anchor = document.getElementById('projects-gallery-anchor');
     if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  // Helpers Inmobiliaria
-  const activeUnit = units.find((u) => u.id === selectedUnitId) || units[0];
-  const toggleUnitStatus = (id) => {
-    stopGuide();
-    let nextState = '';
-    setUnits((prev) =>
-      prev.map((u) => {
-        if (u.id !== id) return u;
-        nextState = u.status === 'Disponible' ? 'Reservado' : 'Disponible';
-        return { ...u, status: nextState };
-      })
-    );
-    if (nextState) showNotice(`Dpto ${id} marcado como ${nextState}`);
-  };
-
-  const calcMonthlyNumeric = () => {
-    const principal = activeUnit.price * (1 - downPct / 100);
-    const rate = 0.075 / 12;
-    const months = years * 12;
-    const usdMonthly = (principal * rate) / (1 - Math.pow(1 + rate, -months));
-    return currency === 'USD' ? Math.round(usdMonthly) : Math.round(usdMonthly * 3.75);
-  };
-
-  const cycleLeadStage = (id) => {
-    stopGuide();
-    let nextStage = '';
-    setLeads((prev) =>
-      prev.map((l) => {
-        if (l.id !== id) return l;
-        nextStage = LEAD_STAGE_CYCLE[(LEAD_STAGE_CYCLE.indexOf(l.stage) + 1) % LEAD_STAGE_CYCLE.length];
-        return { ...l, stage: nextStage };
-      })
-    );
-    if (nextStage) showNotice(`Cliente actualizado a: ${nextStage}`);
   };
 
   // Helpers Restaurantes
@@ -378,8 +322,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
       return clinicasAgenda.sidebarSummary;
     }
     if (industryId === 'inmobiliaria') {
-      const free = units.filter((u) => u.status === 'Disponible').length;
-      return `${free} disponibles · Dpto ${activeUnit.id}`;
+      return inmobiliariaSim.sidebarSummary;
     }
     if (industryId === 'restaurantes') {
       return `Mesa 0${activeTable} · S/ ${orderTotal}`;
@@ -417,255 +360,14 @@ const TechLaunchpad = ({ onSelectCategory }) => {
 
     // ================= 2. INMOBILIARIA =================
     if (industryId === 'inmobiliaria') {
-      const visibleUnits =
-        unitFilter === 'all' ? units : units.filter((u) => u.status === 'Disponible');
-
-      if (screen === 0) {
-        return (
-          <div className="sys-view">
-            <div className="sys-toolbar">
-              <span className="sys-title">Departamentos</span>
-              <div className="sys-mini-tabs">
-                <button
-                  type="button"
-                  className={unitFilter === 'all' ? 'mini-tab-on' : ''}
-                  onClick={() => {
-                    stopGuide();
-                    setUnitFilter('all');
-                  }}
-                >
-                  Todos
-                </button>
-                <button
-                  type="button"
-                  className={unitFilter === 'Disponible' ? 'mini-tab-on' : ''}
-                  onClick={() => {
-                    stopGuide();
-                    setUnitFilter('Disponible');
-                  }}
-                >
-                  Disponibles
-                </button>
-              </div>
-            </div>
-
-            <div ref={listAnimRef} className="sys-list">
-              {visibleUnits.map((u) => (
-                <div
-                  key={u.id}
-                  className={`sys-row ${selectedUnitId === u.id ? 'sys-row-selected' : ''}`}
-                  onClick={() => {
-                    stopGuide();
-                    setSelectedUnitId(u.id);
-                  }}
-                >
-                  <strong className="sys-mono">{u.label}</strong>
-                  <div className="sys-row-main">
-                    <strong>${u.price.toLocaleString('en-US')}</strong>
-                    <span>{u.spec}</span>
-                  </div>
-                  <button
-                    type="button"
-                    className={`sys-status-btn ${STATUS_TONE[u.status]}`}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      toggleUnitStatus(u.id);
-                    }}
-                  >
-                    {u.status}
-                  </button>
-                </div>
-              ))}
-            </div>
-
-            <div className="sys-footer-bar">
-              <span className="sys-hint">Elegido: <strong>{activeUnit.label}</strong></span>
-              <button type="button" className="sys-primary-btn" onClick={() => handleSwitchModule(1)}>
-                <span>Calcular cuota</span>
-                <ArrowRight size={13} />
-              </button>
-            </div>
-          </div>
-        );
-      }
-
-      if (screen === 1) {
-        const monthlyVal = calcMonthlyNumeric();
-        const pieData = [
-          { name: 'Inicial', value: downPct, color: '#10b981' },
-          { name: 'Financiado', value: 100 - downPct, color: '#3b82f6' }
-        ];
-
-        return (
-          <div className="sys-view">
-            <div className="sys-toolbar">
-              <span className="sys-title">{activeUnit.label} · ${activeUnit.price.toLocaleString('en-US')}</span>
-              <div className="sys-mini-tabs">
-                <button
-                  type="button"
-                  className={currency === 'USD' ? 'mini-tab-on' : ''}
-                  onClick={() => {
-                    stopGuide();
-                    setCurrency('USD');
-                  }}
-                >
-                  Dólares $
-                </button>
-                <button
-                  type="button"
-                  className={currency === 'PEN' ? 'mini-tab-on' : ''}
-                  onClick={() => {
-                    stopGuide();
-                    setCurrency('PEN');
-                  }}
-                >
-                  Soles S/
-                </button>
-              </div>
-            </div>
-
-            <div className="sys-finance-grid">
-              <div className="sys-sliders-col">
-                <div className="sys-slider-block">
-                  <div className="sys-slider-head">
-                    <span>Cuota inicial</span>
-                    <strong>{downPct}%</strong>
-                  </div>
-                  <Slider.Root
-                    className="radix-slider"
-                    value={[downPct]}
-                    min={10}
-                    max={50}
-                    step={5}
-                    aria-label="Cuota inicial"
-                    onValueChange={([v]) => {
-                      stopGuide();
-                      setDownPct(v);
-                    }}
-                  >
-                    <Slider.Track className="radix-slider-track">
-                      <Slider.Range className="radix-slider-range" />
-                    </Slider.Track>
-                    <Slider.Thumb className="radix-slider-thumb" />
-                  </Slider.Root>
-                </div>
-
-                <div className="sys-slider-block">
-                  <div className="sys-slider-head">
-                    <span>Plazo en años</span>
-                    <strong>{years} años</strong>
-                  </div>
-                  <Slider.Root
-                    className="radix-slider"
-                    value={[years]}
-                    min={5}
-                    max={25}
-                    step={5}
-                    aria-label="Plazo en años"
-                    onValueChange={([v]) => {
-                      stopGuide();
-                      setYears(v);
-                    }}
-                  >
-                    <Slider.Track className="radix-slider-track">
-                      <Slider.Range className="radix-slider-range" />
-                    </Slider.Track>
-                    <Slider.Thumb className="radix-slider-thumb" />
-                  </Slider.Root>
-                </div>
-              </div>
-
-              <div className="sys-donut-box">
-                <ResponsiveContainer width={94} height={94}>
-                  <PieChart>
-                    <Pie
-                      data={pieData}
-                      dataKey="value"
-                      innerRadius={28}
-                      outerRadius={42}
-                      paddingAngle={3}
-                      stroke="none"
-                      isAnimationActive={false}
-                    >
-                      {pieData.map((entry) => (
-                        <Cell key={entry.name} fill={entry.color} />
-                      ))}
-                    </Pie>
-                  </PieChart>
-                </ResponsiveContainer>
-                <div className="sys-donut-legend">
-                  <span><i style={{ background: '#10b981' }} />Inicial {downPct}%</span>
-                  <span><i style={{ background: '#3b82f6' }} />Banco {100 - downPct}%</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="sys-ledger">
-              <div className="sys-ledger-row">
-                <span>Cuota mensual estimada</span>
-                <strong className="sys-val-accent">
-                  <NumberFlow
-                    value={monthlyVal}
-                    prefix={currency === 'USD' ? '$ ' : 'S/ '}
-                    suffix=" / mes"
-                    format={{ useGrouping: true }}
-                  />
-                </strong>
-              </div>
-            </div>
-
-            <div className="sys-footer-bar">
-              <span className="sys-hint">Desliza para simular al instante</span>
-              <button
-                type="button"
-                className="sys-primary-btn"
-                onClick={() => {
-                  stopGuide();
-                  showNotice(`Cotización guardada para ${activeUnit.label}`);
-                  setScreen(2);
-                }}
-              >
-                <span>Ver interesados</span>
-                <ArrowRight size={13} />
-              </button>
-            </div>
-          </div>
-        );
-      }
-
       return (
-        <div className="sys-view">
-          <div className="sys-toolbar">
-            <span className="sys-title">Personas interesadas</span>
-            <span className="sys-hint">Toca el estado para avanzar</span>
-          </div>
-
-          <div className="sys-list">
-            {leads.map((lead) => (
-              <div key={lead.id} className="sys-row">
-                <span className="sys-mono">Dpto {lead.unit}</span>
-                <div className="sys-row-main">
-                  <strong>{lead.name}</strong>
-                  <span className="sys-lead-sub">Seguimiento de visita</span>
-                </div>
-                <button
-                  type="button"
-                  className={`sys-status-btn ${STATUS_TONE[lead.stage]}`}
-                  onClick={() => cycleLeadStage(lead.id)}
-                >
-                  {lead.stage}
-                </button>
-              </div>
-            ))}
-          </div>
-
-          <div className="sys-footer-bar">
-            <span className="sys-hint">Todo organizado en un solo lugar</span>
-            <button type="button" className="sys-primary-btn" onClick={() => handleSwitchModule(0)}>
-              <span>Ver departamentos</span>
-            </button>
-          </div>
-        </div>
+        <InmobiliariaSimulator
+          sim={inmobiliariaSim}
+          screen={screen}
+          onSwitchModule={handleSwitchModule}
+          stopGuide={stopGuide}
+          showNotice={showNotice}
+        />
       );
     }
 
