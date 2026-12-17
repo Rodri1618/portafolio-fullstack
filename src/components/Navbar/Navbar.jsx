@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
 import './Navbar.css';
 
@@ -25,6 +26,15 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen]);
+
   const toggleTheme = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
     setTheme(newTheme);
@@ -33,11 +43,11 @@ const Navbar = () => {
   };
 
   const navLinks = [
-    { name: 'Servicios', href: '#solutions' },
+    { name: 'Soluciones', href: '#solutions' },
     { name: 'Proyectos', href: '#projects' },
+    { name: 'Demos', href: '#demos' },
     { name: 'Proceso', href: '#workflow' },
     { name: 'Respaldo', href: '#certifications' },
-    { name: 'Contacto', href: '#contact' },
   ];
 
   return (
@@ -75,40 +85,49 @@ const Navbar = () => {
           <button
             className="mobile-toggle"
             onClick={() => setIsOpen(!isOpen)}
-            aria-label="Abrir menú"
+            aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={isOpen}
           >
             {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
 
-      {isOpen && (
-        <div className="mobile-nav">
-          <ul className="nav-links-mobile">
-            {navLinks.map((link) => (
-              <li key={link.name}>
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            className="mobile-nav"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <ul className="nav-links-mobile">
+              {navLinks.map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    className="nav-link-mobile"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+              <li className="mobile-cta-item">
                 <a
-                  href={link.href}
-                  className="nav-link-mobile"
+                  href="#contact"
+                  className="btn btn-primary mobile-cta-btn"
                   onClick={() => setIsOpen(false)}
                 >
-                  {link.name}
+                  <span>Cotizar proyecto</span>
+                  <ArrowUpRight size={15} />
                 </a>
               </li>
-            ))}
-            <li className="mobile-cta-item">
-              <a
-                href="#contact"
-                className="btn btn-primary mobile-cta-btn"
-                onClick={() => setIsOpen(false)}
-              >
-                <span>Cotizar proyecto</span>
-                <ArrowUpRight size={15} />
-              </a>
-            </li>
-          </ul>
-        </div>
-      )}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

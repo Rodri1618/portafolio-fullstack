@@ -10,12 +10,27 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@formkit/auto-animate": "^0.11.0",
+    "@number-flow/react": "^0.6.2",
+    "@radix-ui/react-slider": "^1.7.0",
+    "@radix-ui/react-switch": "^1.4.5",
+    "@radix-ui/react-tooltip": "^1.5.0",
+    "@tanstack/react-table": "^9.3.1",
     "@vercel/analytics": "^2.0.1",
+    "date-fns": "^4.4.0",
     "framer-motion": "^13.5.0",
+    "leaflet": "^1.9.4",
+    "lenis": "^1.3.31",
     "lucide-react": "^1.49.0",
+    "qrcode.react": "^4.2.0",
     "react": "^19.2.8",
+    "react-day-picker": "^10.0.3",
     "react-dom": "^19.2.8",
-    "react-icons": "^5.7.0"
+    "react-icons": "^5.7.0",
+    "recharts": "^3.11.3",
+    "signature_pad": "^5.1.9",
+    "simpleheat": "^1.0.0",
+    "sonner": "^2.0.8"
   },
   "devDependencies": {
     "@types/react": "^19.2.18",

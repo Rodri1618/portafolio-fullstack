@@ -1,99 +1,150 @@
 .workflow-section {
   position: relative;
   background-color: var(--bg-band-workflow);
-  background-image: radial-gradient(ellipse 65% 45% at 50% 100%, rgba(16, 185, 129, 0.06) 0%, transparent 70%);
 }
 
-[data-theme='light'] .workflow-section {
-  background-image: none;
+.workflow-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse 68% 44% at 50% 64%, rgba(16, 185, 129, 0.14) 0%, rgba(59, 130, 246, 0.1) 48%, transparent 74%);
+}
+
+[data-theme='light'] .workflow-section::after {
+  background: radial-gradient(ellipse 68% 44% at 50% 64%, rgba(5, 150, 105, 0.09) 0%, rgba(37, 99, 235, 0.09) 48%, transparent 74%);
+}
+
+/* Open Architectural Timeline (No Outer Box, Only Mirror Medallions on Illuminated Rail) */
+.workflow-track-container {
+  position: relative;
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.workflow-rail {
+  position: absolute;
+  top: 14px;
+  left: 16%;
+  right: 16%;
+  height: 1px;
+  background: var(--mirror-seam);
+  z-index: 0;
+  overflow: hidden;
+}
+
+.workflow-beam {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, var(--accent-primary) 0%, #06b6d4 52%, var(--accent-success) 100%);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
 }
 
 .workflow-timeline {
+  position: relative;
+  z-index: 1;
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2.5rem;
-  position: relative;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-.workflow-timeline::before {
-  content: '';
-  position: absolute;
-  top: 18px;
-  left: 16%;
-  right: 16%;
-  height: 1px;
-  background: var(--border-hairline);
-  z-index: 0;
 }
 
 .workflow-step {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.7rem;
+  gap: 0.75rem;
 }
 
 .workflow-node {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.4rem 0.85rem;
-  border-radius: 999px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-hairline);
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+  background: var(--bg-band-workflow);
   margin-bottom: 0.4rem;
 }
 
 .workflow-icon-badge {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   color: var(--accent-primary);
+  transition: color 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.workflow-step:hover .workflow-icon-badge {
+  color: var(--accent-success);
 }
 
 .workflow-num-tag {
-  font-family: var(--font-display);
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 0.84rem;
-  font-weight: 700;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   color: var(--accent-warm);
 }
 
 .workflow-title {
-  font-size: 1.18rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.25;
 }
 
 .workflow-desc {
-  font-size: 0.92rem;
+  font-size: 0.93rem;
   color: var(--text-secondary);
-  line-height: 1.6;
-  max-width: 30ch;
+  line-height: 1.62;
+  max-width: 31ch;
 }
 
 @media (max-width: 860px) {
-  .workflow-timeline {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    max-width: 460px;
+  .workflow-rail {
+    display: none;
   }
 
-  .workflow-timeline::before {
-    display: none;
+  .workflow-timeline {
+    grid-template-columns: 1fr;
+    gap: 1.85rem;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .workflow-node {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 0.15rem;
   }
 
   .workflow-step:not(:last-child)::after {
     content: '';
     width: 1px;
     height: 20px;
-    background: var(--border-hairline);
-    margin-top: 0.5rem;
+    background: var(--mirror-seam);
+    margin-top: 0.35rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .workflow-timeline {
+    gap: 1.35rem;
+  }
+
+  .workflow-step {
+    gap: 0.45rem;
+  }
+
+  .workflow-title {
+    font-size: 1.08rem;
+  }
+
+  .workflow-desc {
+    font-size: 0.85rem;
+    line-height: 1.48;
   }
 }

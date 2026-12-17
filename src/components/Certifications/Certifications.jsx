@@ -1,6 +1,9 @@
-import { GraduationCap, ArrowUpRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { GraduationCap, ArrowUpRight, BadgeCheck } from 'lucide-react';
 import { FaLinkedin } from 'react-icons/fa';
 import './Certifications.css';
+
+const easeEditorial = [0.22, 1, 0.36, 1];
 
 const Certifications = () => {
   const degree = {
@@ -13,19 +16,19 @@ const Certifications = () => {
     {
       id: 1,
       title: 'Desarrollo Web Full Stack',
-      issuer: 'Udemy',
+      issuer: 'Udemy · Certificación',
       image: '/UC-1fa52804-b92b-4b41-a2bc-f5c9501c12be.webp'
     },
     {
       id: 2,
       title: 'Arquitectura y Bases de Datos',
-      issuer: 'Udemy',
+      issuer: 'Udemy · Certificación',
       image: '/UC-211072b8-9973-4d30-bde0-c16e4ddfe290.webp'
     },
     {
       id: 3,
       title: 'Interfaces Modernas & React',
-      issuer: 'Udemy',
+      issuer: 'Udemy · Certificación',
       image: '/UC-6e468abe-c4ae-4325-ace2-bf5b402b4dd3.webp'
     }
   ];
@@ -33,20 +36,42 @@ const Certifications = () => {
   return (
     <section id="certifications" className="section section-certs cert-section">
       <div className="container">
-        <div className="section-header">
-          <span className="section-index">04 · Quién respalda tu proyecto</span>
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
+          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.55, ease: easeEditorial }}
+        >
+          <span className="section-index">05 · Respaldo</span>
           <h2 className="section-heading">Ingeniería formal aplicada a negocios reales</h2>
-          <p className="section-lead">
-            Combino formación técnica profesional en desarrollo de software con experiencia práctica desplegando plataformas seguras en la nube.
-          </p>
-        </div>
+        </motion.div>
 
-        <div className="cert-showcase">
-          <div className="cert-degree-banner">
+        <motion.div
+          className="cert-ledger"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.58, ease: easeEditorial }}
+        >
+          <div className="cert-degree-row">
             <div className="degree-left">
-              <GraduationCap size={22} className="degree-icon" />
+              <motion.div
+                className="degree-icon-motion"
+                animate={{ y: [0, -3, 0] }}
+                transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut' }}
+                aria-hidden="true"
+              >
+                <GraduationCap size={26} className="degree-icon" />
+              </motion.div>
               <div>
-                <h3>{degree.title}</h3>
+                <div className="degree-title-row">
+                  <h3>{degree.title}</h3>
+                  <span className="degree-verified-badge">
+                    <BadgeCheck size={14} />
+                    <span>Verificado</span>
+                  </span>
+                </div>
                 <p>{degree.issuer}</p>
               </div>
             </div>
@@ -63,8 +88,15 @@ const Certifications = () => {
           </div>
 
           <div className="cert-strip">
-            {certs.map((cert) => (
-              <div key={cert.id} className="cert-segment">
+            {certs.map((cert, idx) => (
+              <motion.div
+                key={cert.id}
+                className="cert-segment"
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.42, delay: 0.08 + idx * 0.08, ease: easeEditorial }}
+              >
                 <span className="segment-issuer">{cert.issuer}</span>
                 <h4>{cert.title}</h4>
                 <a
@@ -76,23 +108,30 @@ const Certifications = () => {
                   <span>Ver credencial</span>
                   <ArrowUpRight size={14} />
                 </a>
-              </div>
+              </motion.div>
             ))}
           </div>
-        </div>
+        </motion.div>
 
-        <div className="cert-linkedin-wrap">
-          <a
+        <motion.div
+          className="cert-linkedin-wrap"
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.45, delay: 0.15, ease: easeEditorial }}
+        >
+          <motion.a
             href="https://www.linkedin.com/in/rodrigo-arturo-dulanto-tejeda-1a99a5318/"
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-secondary"
+            whileTap={{ scale: 0.98 }}
           >
             <FaLinkedin size={17} color="#0a66c2" />
             <span>Conectar en LinkedIn</span>
             <ArrowUpRight size={15} />
-          </a>
-        </div>
+          </motion.a>
+        </motion.div>
       </div>
     </section>
   );

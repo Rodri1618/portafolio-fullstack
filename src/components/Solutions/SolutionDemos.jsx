@@ -1,10 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
+import NumberFlow from '@number-flow/react';
+import { QRCodeSVG } from 'qrcode.react';
+import { ResponsiveContainer, AreaChart, Area, XAxis, Tooltip } from 'recharts';
 import {
   Check,
   Bot,
   TrendingUp,
-  QrCode,
   ShieldCheck,
   ShieldAlert,
   Search,
@@ -18,46 +20,6 @@ import {
   Truck,
   CreditCard
 } from 'lucide-react';
-
-/**
- * Smoothly animates numeric KPI values on change.
- */
-function useAnimatedNumber(target, duration = 550) {
-  const prefersReduced = useReducedMotion();
-  const [display, setDisplay] = useState(target);
-  const prevRef = useRef(target);
-
-  useEffect(() => {
-    if (prefersReduced) {
-      prevRef.current = target;
-      return;
-    }
-
-    const startVal = prevRef.current;
-    const diff = target - startVal;
-    if (diff === 0) return;
-
-    let rafId;
-    const startTime = performance.now();
-
-    const tick = (now) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(Math.round(startVal + diff * eased));
-      if (progress < 1) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        prevRef.current = target;
-      }
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [target, duration, prefersReduced]);
-
-  return prefersReduced ? target : display;
-}
 
 const CHAT_SCENARIOS = [
   {
@@ -386,21 +348,14 @@ export function DashboardDemo() {
 
   const [period, setPeriod] = useState('semana');
   const [selectedBar, setSelectedBar] = useState(6);
-  const [userInteracted, setUserInteracted] = useState(false);
   const [feedIdx, setFeedIdx] = useState(0);
 
   const current = DASHBOARD_DATA[period];
-  const animatedSales = useAnimatedNumber(current.salesNum);
-  const animatedAvg = useAnimatedNumber(current.avgTicketNum);
-
-  // Subtle bar spotlight sweep when idle so visitors see bars are inspectable
-  useEffect(() => {
-    if (userInteracted || !isInView || prefersReduced) return;
-    const interval = setInterval(() => {
-      setSelectedBar((prev) => (prev + 1) % current.bars.length);
-    }, 2400);
-    return () => clearInterval(interval);
-  }, [userInteracted, isInView, prefersReduced, current.bars.length]);
+  const chartData = current.days.map((day, idx) => ({
+    dia: day,
+    ventas: current.bars[idx].value,
+    pedidos: current.bars[idx].orders
+  }));
 
   // Live operational feed ticker
   useEffect(() => {
@@ -422,7 +377,7 @@ export function DashboardDemo() {
             <span className="demo-live-dot" aria-hidden="true" />
             <span>Panel en tiempo real</span>
           </span>
-          <span className="demo-interactive-hint">Toca una barra para inspeccionar</span>
+          <span className="demo-interactive-hint">Pasa el cursor por el gráfico</span>
         </div>
 
         <div className="demo-pill-switch" role="tablist" aria-label="Período del dashboard">
@@ -435,7 +390,6 @@ export function DashboardDemo() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => {
-                  setUserInteracted(true);
                   setPeriod(key);
                   setSelectedBar(item.peakIdx);
                 }}
@@ -458,7 +412,9 @@ export function DashboardDemo() {
       <div className="dash-kpi-grid">
         <div className="dash-kpi-primary">
           <span className="dash-metric-label">Ingresos · {current.label.toLowerCase()}</span>
-          <strong className="dash-metric-value">S/ {animatedSales.toLocaleString('en-US')}</strong>
+          <strong className="dash-metric-value">
+            <NumberFlow value={current.salesNum} prefix="S/ " format={{ useGrouping: true }} />
+          </strong>
         </div>
 
         <div className="dash-kpi-secondary">
@@ -466,7 +422,9 @@ export function DashboardDemo() {
             <span className="dash-growth">
               <TrendingUp size={13} /> {current.growth}
             </span>
-            <span className="dash-orders">{current.orders} · Ticket S/ {animatedAvg}</span>
+            <span className="dash-orders">
+              {current.orders} · Ticket <NumberFlow value={current.avgTicketNum} prefix="S/ " />
+            </span>
           </div>
         </div>
       </div>
@@ -474,7 +432,7 @@ export function DashboardDemo() {
       <div className="dash-chart-card">
         <div className="dash-inspect-bar">
           <span className="dash-inspect-period">
-            <Clock size={12} /> Detalle {activeLabel}
+            <Clock size={12} /> Pico {activeLabel}
           </span>
           <div className="dash-inspect-metrics">
             <strong>S/ {activePoint.value.toLocaleString('en-US')}</strong>
@@ -482,46 +440,36 @@ export function DashboardDemo() {
           </div>
         </div>
 
-        <div className="dash-chart" aria-label="Gráfico interactivo de ventas">
-          <div className="dash-grid-lines" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </div>
-
-          {current.bars.map((bar, idx) => {
-            const isSelected = selectedBar === idx;
-            return (
-              <button
-                key={current.days[idx]}
-                type="button"
-                className={`chart-col ${isSelected ? 'chart-col-active' : ''}`}
-                onMouseEnter={() => {
-                  setUserInteracted(true);
-                  setSelectedBar(idx);
+        <div style={{ width: '100%', height: 140 }} aria-label="Gráfico interactivo de ventas">
+          <ResponsiveContainer width="100%" height={140}>
+            <AreaChart data={chartData} margin={{ top: 10, right: 8, left: 8, bottom: 0 }}>
+              <defs>
+                <linearGradient id="dashAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.38} />
+                  <stop offset="95%" stopColor="#3b82f6" stopOpacity={0.02} />
+                </linearGradient>
+              </defs>
+              <XAxis dataKey="dia" tick={{ fontSize: 11, fill: '#7f90ac' }} axisLine={false} tickLine={false} />
+              <Tooltip
+                cursor={{ stroke: 'rgba(59, 130, 246, 0.35)', strokeWidth: 1 }}
+                contentStyle={{
+                  background: 'var(--bg-glass-strong)',
+                  border: '1px solid var(--mirror-seam)',
+                  borderRadius: '8px',
+                  fontSize: '12px',
+                  color: 'var(--text-primary)'
                 }}
-                onClick={() => {
-                  setUserInteracted(true);
-                  setSelectedBar(idx);
-                }}
-                aria-label={`${current.days[idx]}: S/ ${bar.value}, ${bar.orders} ventas`}
-              >
-                <div className="chart-bar-track">
-                  <motion.div
-                    className="chart-bar-fill"
-                    initial={{ height: 0 }}
-                    animate={{ height: `${bar.pct}%` }}
-                    transition={{
-                      duration: 0.45,
-                      delay: idx * 0.035,
-                      ease: [0.22, 1, 0.36, 1]
-                    }}
-                  />
-                </div>
-                <span className="chart-day">{current.days[idx]}</span>
-              </button>
-            );
-          })}
+              />
+              <Area
+                type="monotone"
+                dataKey="ventas"
+                stroke="#3b82f6"
+                strokeWidth={2.2}
+                fill="url(#dashAreaGrad)"
+                isAnimationActive={false}
+              />
+            </AreaChart>
+          </ResponsiveContainer>
         </div>
       </div>
 
@@ -670,7 +618,9 @@ export function CorporateDemo() {
                 <span className="qr-corner qr-tr" />
                 <span className="qr-corner qr-bl" />
                 <span className="qr-corner qr-br" />
-                <QrCode size={50} strokeWidth={1.5} />
+                <div style={{ background: '#ffffff', padding: 4, borderRadius: 4, display: 'inline-flex' }}>
+                  <QRCodeSVG value={`ACCESO|${activeQr.code}|${activeQr.status}`} size={62} bgColor="#ffffff" fgColor="#0f172a" level="M" />
+                </div>
                 <span className="qr-scan-line" />
               </div>
 

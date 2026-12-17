@@ -1,7 +1,10 @@
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import './Projects.css';
+
+const easeEditorial = [0.22, 1, 0.36, 1];
 
 const ProjectVisual = ({ project, featured = false }) => {
   const [currentImg, setCurrentImg] = useState(0);
@@ -21,13 +24,23 @@ const ProjectVisual = ({ project, featured = false }) => {
   };
 
   return (
-    <div className={`project-visual-frame ${featured ? 'project-visual-featured' : ''}`}>
-      <img
-        src={currentImageSrc}
-        alt={`${project.title} - ${currentImg + 1}`}
-        className={`project-image ${project.imageClass || ''} ${isLogoImage ? 'project-image-logo' : ''}`}
-        loading="lazy"
-      />
+    <div
+      className={`project-visual-frame mirror-pane ${featured ? 'project-visual-featured' : ''}`}
+      data-mirror
+    >
+      <AnimatePresence mode="wait">
+        <motion.img
+          key={currentImageSrc}
+          src={currentImageSrc}
+          alt={`${project.title} - ${currentImg + 1}`}
+          className={`project-image ${project.imageClass || ''} ${isLogoImage ? 'project-image-logo' : ''}`}
+          loading="lazy"
+          initial={{ opacity: 0.45 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0.45 }}
+          transition={{ duration: 0.22 }}
+        />
+      </AnimatePresence>
 
       {project.images.length > 1 && (
         <div className="carousel-controls">
@@ -43,8 +56,10 @@ const ProjectVisual = ({ project, featured = false }) => {
   );
 };
 
-const Projects = () => {
-  const [filter, setFilter] = useState('all');
+const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) => {
+  const [localFilter, setLocalFilter] = useState('all');
+  const filter = controlledFilter ?? localFilter;
+  const setFilter = setControlledFilter ?? setLocalFilter;
 
   const allProjects = [
     {
@@ -54,7 +69,7 @@ const Projects = () => {
       tag: 'Bot WhatsApp IA',
       title: 'Mini Asistente Virtual',
       description:
-        'Asistente automatizado conectado a la base de datos de inventario. Responde precios, consulta stock real al instante y prepara pedidos por WhatsApp las 24 horas.',
+        'Asistente en WhatsApp conectado a tu stock real para cotizar y armar pedidos las 24 horas.',
       images: ['/mini-chatbot.webp'],
       imageClass: 'project-image-bot',
       tech: 'WhatsApp API · Node.js',
@@ -127,29 +142,57 @@ const Projects = () => {
   return (
     <section id="projects" className="section projects-section">
       <div className="container">
-        <div className="section-header">
-          <span className="section-index">02 · Negocios que ya operan con nosotros</span>
-          <h2 className="section-heading">Resultados reales en producción</h2>
-          <p className="section-lead">
-            No son conceptos: son asistentes de WhatsApp, tiendas virtuales y sistemas empresariales atendiendo clientes reales hoy.
-          </p>
-        </div>
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
+          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.55, ease: easeEditorial }}
+        >
+          <span className="section-index">02 · Portafolio</span>
+          <h2 className="section-heading">Proyectos reales en producción</h2>
+        </motion.div>
 
-        <div className="projects-filters" role="group" aria-label="Filtrar proyectos">
-          {filters.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              onClick={() => setFilter(f.id)}
-              className={`filter-pill ${filter === f.id ? 'filter-pill-active' : ''}`}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
+        <motion.div
+          id="projects-gallery-anchor"
+          className="projects-filters"
+          role="group"
+          aria-label="Filtrar proyectos"
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.45, delay: 0.08, ease: easeEditorial }}
+        >
+          {filters.map((f) => {
+            const isSelected = filter === f.id;
+            return (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => setFilter(f.id)}
+                className={`filter-pill ${isSelected ? 'filter-pill-active' : ''}`}
+              >
+                {isSelected && (
+                  <motion.span
+                    layoutId="activeProjectFilter"
+                    className="filter-pill-underline"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  />
+                )}
+                <span>{f.label}</span>
+              </button>
+            );
+          })}
+        </motion.div>
 
         {featuredProject && (
-          <article className="project-featured-row">
+          <motion.article
+            className="project-featured-row"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.58, ease: easeEditorial }}
+          >
             <a
               href={featuredProject.live}
               target="_blank"
@@ -161,27 +204,39 @@ const Projects = () => {
             </a>
 
             <div className="project-featured-body">
-              <span className="project-meta-text">{featuredProject.tag} · {featuredProject.tech}</span>
+              <span className="project-meta-text">
+                <span className="project-live-dot" aria-hidden="true" />
+                <span>En producción · {featuredProject.tag} · {featuredProject.tech}</span>
+              </span>
               <h3 className="project-featured-title">{featuredProject.title}</h3>
               <p className="project-featured-desc">{featuredProject.description}</p>
 
-              <a
+              <motion.a
                 href={featuredProject.live}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="project-action-btn project-action-wa"
+                whileTap={{ scale: 0.98 }}
               >
                 <FaWhatsapp size={17} />
                 <span>{featuredProject.ctaLabel}</span>
                 <ArrowUpRight size={15} />
-              </a>
+              </motion.a>
             </div>
-          </article>
+          </motion.article>
         )}
 
         <div className={`projects-gallery ${galleryProjects.length === 1 ? 'projects-gallery-single' : ''}`}>
-          {galleryProjects.map((project) => (
-            <article key={project.id} className="project-entry">
+          {galleryProjects.map((project, idx) => (
+            <motion.article
+              key={project.id}
+              layout
+              className="project-entry"
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: idx * 0.08, ease: easeEditorial }}
+            >
               <a
                 href={project.live}
                 target="_blank"
@@ -192,7 +247,10 @@ const Projects = () => {
               </a>
 
               <div className="project-entry-body">
-                <span className="project-meta-text">{project.tag} · {project.tech}</span>
+                <span className="project-meta-text">
+                  <span className="project-live-dot" aria-hidden="true" />
+                  <span>{project.tag} · {project.tech}</span>
+                </span>
                 <h3 className="project-entry-title">{project.title}</h3>
                 <p className="project-entry-desc">{project.description}</p>
 
@@ -207,7 +265,7 @@ const Projects = () => {
                   <ArrowUpRight size={15} />
                 </a>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>
