@@ -26,6 +26,7 @@ const CHAT_SCENARIOS = [
     id: 'stock',
     label: '1. Stock',
     time: '10:42 a. m.',
+    botTime: '10:42 a. m.',
     user: 'Hola, ¿tienen disponible Sauvage 10ml?',
     bot: 'Sí, contamos con 8 unidades disponibles para despacho inmediato.',
     card: {
@@ -42,6 +43,7 @@ const CHAT_SCENARIOS = [
     id: 'shipping',
     label: '2. Envío',
     time: '10:43 a. m.',
+    botTime: '10:43 a. m.',
     user: '¿Hacen envíos hoy a Miraflores?',
     bot: 'Confirmando tu pedido antes de las 4:00 p. m., llega hoy mismo por courier.',
     card: {
@@ -58,6 +60,7 @@ const CHAT_SCENARIOS = [
     id: 'confirm',
     label: '3. Pedido',
     time: '10:44 a. m.',
+    botTime: '10:44 a. m.',
     user: 'Listo, quiero 2 unidades por favor.',
     bot: 'Pedido #1048 registrado con éxito. Te envié el resumen y enlace de pago.',
     card: {
@@ -252,6 +255,7 @@ export function WhatsAppDemo() {
                     </div>
                     <span className="chat-action-badge">{scenario.card.badge}</span>
                   </div>
+                  <span className="chat-time chat-bot-time">{scenario.botTime}</span>
                 </motion.div>
               )}
             </motion.div>
