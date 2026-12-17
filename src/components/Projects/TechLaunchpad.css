@@ -1358,6 +1358,79 @@
   border-bottom: 1px solid var(--mirror-seam);
 }
 
+/* =========================================================
+   Clínicas Specialist Selector & QR Pass
+   ========================================================= */
+.cli-eps-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--accent-success);
+}
+
+.cli-doctor-tile {
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cli-doctor-photo {
+  object-position: center top;
+}
+
+.cli-doctor-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+.cli-doctor-meta strong {
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.cli-doctor-meta span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.cli-doctor-meta .cli-price-line {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: var(--accent-success);
+  margin-top: 0.08rem;
+}
+
+.cli-pass-doc-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.15rem;
+}
+
+.cli-pass-doc-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.04rem;
+}
+
+.cli-mini-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 1px solid var(--mirror-seam);
+  flex-shrink: 0;
+}
+
 /* Marquee del Stack */
 .stack-marquee-viewport {
   position: relative;
@@ -1775,6 +1848,23 @@
 
   .emp-ship-btn {
     font-size: 0.65rem;
+  }
+
+  .cli-doctor-tile {
+    grid-template-columns: 50px minmax(0, 1fr);
+    width: 100%;
+    padding: 0.48rem 0.45rem;
+    border-radius: 10px;
+  }
+
+  .cli-doctor-tile.emp-tile-active {
+    background: var(--badge-bg);
+    border-bottom-color: var(--accent-primary);
+  }
+
+  .cli-pass-doc-row {
+    justify-content: center;
+    text-align: left;
   }
 
   .sys-toolbar .sys-hint,

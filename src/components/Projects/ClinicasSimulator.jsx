@@ -1,0 +1,300 @@
+import { DayPicker } from 'react-day-picker';
+import { es as rdpEs } from 'react-day-picker/locale';
+import 'react-day-picker/style.css';
+import { QRCodeSVG } from 'qrcode.react';
+import NumberFlow from '@number-flow/react';
+import * as Switch from '@radix-ui/react-switch';
+import { ArrowRight, Send, ShieldCheck } from 'lucide-react';
+
+const CHECKIN_TONE = {
+  Confirmada: 'tone-green',
+  'En sala': 'tone-blue',
+  Atendida: 'tone-amber'
+};
+
+/**
+ * Clean, visual Peruvian Clinic & Specialist Booking simulator:
+ * 1. Visual specialist & specialty selector with real studio doctor portraits
+ * 2. Real react-day-picker calendar + time slot + Presencial/Teleconsulta + EPS toggle
+ * 3. Instant QR entry pass with clickable check-in status & WhatsApp reminder
+ */
+export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stopGuide, showNotice }) {
+  const {
+    doctors,
+    doctorId,
+    setDoctorId,
+    activeDoc,
+    selectedDate,
+    setSelectedDate,
+    selectedTime,
+    setSelectedTime,
+    modality,
+    setModality,
+    coverage,
+    setCoverage,
+    waReminder,
+    setWaReminder,
+    fee,
+    formattedDate,
+    bookingCode,
+    checkInStatus,
+    waSent,
+    setWaSent,
+    confirmBooking,
+    cycleCheckIn
+  } = agenda;
+
+  // ================= PANTALLA 0: ESPECIALIDAD & MÉDICO =================
+  if (screen === 0) {
+    return (
+      <div className="sys-view">
+        <div className="sys-toolbar">
+          <span className="sys-title">Reserva tu consulta</span>
+          <span className="cli-eps-pill">
+            <ShieldCheck size={12} aria-hidden="true" />
+            <span>EPS y Particular</span>
+          </span>
+        </div>
+
+        <div className="emp-store-grid cli-doctors-grid">
+          {doctors.map((doc) => {
+            const isSelected = doc.id === doctorId;
+            return (
+              <button
+                key={doc.id}
+                type="button"
+                className={`emp-product-tile cli-doctor-tile ${isSelected ? 'emp-tile-active' : ''}`}
+                onClick={() => {
+                  stopGuide();
+                  setDoctorId(doc.id);
+                }}
+              >
+                <div className="emp-product-photo-wrap cli-photo-wrap">
+                  <img src={doc.image} alt={doc.doctor} className="emp-product-photo cli-doctor-photo" loading="lazy" />
+                  <span className="emp-stock-badge">{doc.nextSlot}</span>
+                </div>
+
+                <div className="cli-doctor-meta">
+                  <strong>{doc.specialty}</strong>
+                  <span>{doc.doctor}</span>
+                  <span className="cli-price-line">Desde S/ {doc.epsPrice}</span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="sys-footer-bar">
+          <span className="sys-hint sys-hint-keep">
+            {activeDoc.doctor} ·{' '}
+            <strong className="sys-val-accent">
+              <NumberFlow value={fee} prefix="S/ " suffix=".00" />
+            </strong>
+          </span>
+          <button type="button" className="sys-primary-btn" onClick={() => onSwitchModule(1)}>
+            <span>Elegir horario</span>
+            <ArrowRight size={13} />
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // ================= PANTALLA 1: CALENDARIO & COBERTURA =================
+  if (screen === 1) {
+    return (
+      <div className="sys-view">
+        <div className="sys-toolbar">
+          <span className="sys-title">{activeDoc.specialty} · {activeDoc.doctor}</span>
+          <span className="sys-hint">{formattedDate} · {selectedTime}</span>
+        </div>
+
+        <div className="sys-calendar-layout">
+          <div className="sys-daypicker-wrap">
+            <DayPicker
+              mode="single"
+              locale={rdpEs}
+              selected={selectedDate}
+              onSelect={(day) => {
+                if (!day) return;
+                stopGuide();
+                setSelectedDate(day);
+              }}
+              defaultMonth={new Date(2026, 11, 1)}
+              showOutsideDays={false}
+            />
+          </div>
+
+          <div className="sys-calendar-side">
+            <div className="sys-field-block">
+              <span className="sys-micro-label">Hora</span>
+              <div className="sys-seg-group">
+                {['09:30', '11:00', '16:30'].map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    className={`sys-seg-btn ${selectedTime === t ? 'sys-seg-active' : ''}`}
+                    onClick={() => {
+                      stopGuide();
+                      setSelectedTime(t);
+                    }}
+                  >
+                    {t}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="sys-field-block">
+              <span className="sys-micro-label">Modalidad y tarifa</span>
+              <div className="sys-seg-group">
+                {['Presencial', 'Teleconsulta'].map((mod) => (
+                  <button
+                    key={mod}
+                    type="button"
+                    className={`sys-seg-btn ${modality === mod ? 'sys-seg-active' : ''}`}
+                    onClick={() => {
+                      stopGuide();
+                      setModality(mod);
+                    }}
+                  >
+                    {mod}
+                  </button>
+                ))}
+              </div>
+              <div className="sys-seg-group">
+                <button
+                  type="button"
+                  className={`sys-seg-btn ${coverage === 'eps' ? 'sys-seg-active' : ''}`}
+                  onClick={() => {
+                    stopGuide();
+                    setCoverage('eps');
+                  }}
+                >
+                  EPS S/ {activeDoc.epsPrice}
+                </button>
+                <button
+                  type="button"
+                  className={`sys-seg-btn ${coverage === 'particular' ? 'sys-seg-active' : ''}`}
+                  onClick={() => {
+                    stopGuide();
+                    setCoverage('particular');
+                  }}
+                >
+                  Particular S/ {activeDoc.regularPrice}
+                </button>
+              </div>
+            </div>
+
+            <div className="sys-switch-row">
+              <label htmlFor="wa-rem-switch" className="sys-micro-label">Aviso WhatsApp (-24h)</label>
+              <Switch.Root
+                id="wa-rem-switch"
+                className="radix-switch"
+                checked={waReminder}
+                onCheckedChange={(checked) => {
+                  stopGuide();
+                  setWaReminder(checked);
+                }}
+              >
+                <Switch.Thumb className="radix-switch-thumb" />
+              </Switch.Root>
+            </div>
+          </div>
+        </div>
+
+        <div className="sys-footer-bar">
+          <span className="sys-hint sys-hint-keep">
+            Consulta:{' '}
+            <strong className="sys-val-accent">
+              <NumberFlow value={fee} prefix="S/ " suffix=".00" />
+            </strong>
+          </span>
+          <button
+            type="button"
+            className="sys-primary-btn"
+            onClick={() => {
+              stopGuide();
+              const res = confirmBooking();
+              showNotice(`Cita ${res.code} confirmada · ${res.date} ${res.time}`);
+              onSwitchModule(2);
+            }}
+          >
+            <span>Confirmar cita</span>
+            <ArrowRight size={13} />
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // ================= PANTALLA 2: PASE QR & CHECK-IN =================
+  const clinicQrValue = `CITA|${bookingCode}|${activeDoc.specialty}|${formattedDate}|${selectedTime}|${modality}|S/${fee}`;
+
+  return (
+    <div className="sys-view">
+      <div className="sys-toolbar">
+        <span className="sys-title">Pase #{bookingCode}</span>
+        <button
+          type="button"
+          className={`sys-status-btn ${CHECKIN_TONE[checkInStatus] || 'tone-green'}`}
+          onClick={() => {
+            stopGuide();
+            const next = cycleCheckIn();
+            showNotice(`Cita #${bookingCode}: ${next}`);
+          }}
+        >
+          {checkInStatus}
+        </button>
+      </div>
+
+      <div className="sys-pass-panel">
+        <div className="sys-qr-frame">
+          <QRCodeSVG
+            value={clinicQrValue}
+            size={84}
+            bgColor="#ffffff"
+            fgColor="#0f172a"
+            level="M"
+          />
+        </div>
+        <div className="sys-pass-details">
+          <div className="cli-pass-doc-row">
+            <img src={activeDoc.image} alt={activeDoc.doctor} className="cli-mini-avatar" />
+            <div>
+              <strong>{activeDoc.specialty}</strong>
+              <span>{activeDoc.doctor} · {activeDoc.cmp}</span>
+            </div>
+          </div>
+          <span>
+            {formattedDate} · {selectedTime} · {modality}
+            {waReminder ? ' · Aviso WhatsApp -24h' : ''}
+          </span>
+          <span className="sys-amount-inline">
+            Total:{' '}
+            <NumberFlow value={fee} prefix="S/ " suffix=".00" className="sys-number-flow" />
+          </span>
+        </div>
+      </div>
+
+      <div className="sys-footer-bar">
+        <button
+          type="button"
+          className="sys-action-chip"
+          onClick={() => {
+            stopGuide();
+            setWaSent(true);
+            showNotice(`Pase #${bookingCode} enviado por WhatsApp`);
+          }}
+        >
+          <Send size={12} />
+          <span>{waSent ? 'Pase enviado ✓' : 'Enviar por WhatsApp'}</span>
+        </button>
+        <button type="button" className="sys-primary-btn" onClick={() => onSwitchModule(0)}>
+          <span>Nueva reserva</span>
+          <ArrowRight size={13} />
+        </button>
+      </div>
+    </div>
+  );
+}

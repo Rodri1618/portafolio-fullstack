@@ -1,10 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import { useAutoAnimate } from '@formkit/auto-animate/react';
-import { DayPicker } from 'react-day-picker';
-import { es as rdpEs } from 'react-day-picker/locale';
-import { format } from 'date-fns';
-import { es as dateFnsEs } from 'date-fns/locale';
 import { QRCodeSVG } from 'qrcode.react';
 import NumberFlow from '@number-flow/react';
 import * as Slider from '@radix-ui/react-slider';
@@ -19,7 +15,6 @@ import {
   XAxis,
   Tooltip
 } from 'recharts';
-import 'react-day-picker/style.css';
 import {
   Stethoscope,
   Building2,
@@ -32,7 +27,6 @@ import {
   Minus,
   Plus,
   QrCode,
-  Calendar,
   CalendarPlus,
   LayoutGrid,
   Calculator,
@@ -41,8 +35,6 @@ import {
   ShieldCheck,
   Receipt,
   ClipboardCheck,
-  Send,
-  Search,
   Info,
   Store,
   Wallet
@@ -67,6 +59,8 @@ import SignaturePadField from './SignaturePadField';
 import LimaGeoMap from '../Solutions/LimaGeoMap';
 import EmprendedoresSimulator from './EmprendedoresSimulator';
 import { useEmprendedoresPos } from './useEmprendedoresPos';
+import ClinicasSimulator from './ClinicasSimulator';
+import { useClinicasAgenda } from './useClinicasAgenda';
 import './TechLaunchpad.css';
 
 const easeEditorial = [0.22, 1, 0.36, 1];
@@ -92,13 +86,13 @@ const INDUSTRIES = [
     label: 'Clínicas',
     icon: Stethoscope,
     categoryFilter: 'saas',
-    url: 'Demo · Citas Médicas',
+    url: 'clinica.pe/reservas',
     photo: '/solutions/clinic-doctor.webp',
     photoAlt: 'Médico especialista en consultorio',
-    photoBadge: 'Consultorio · Sede Miraflores',
+    photoBadge: 'Clínica · Presencial y Teleconsulta',
     modules: [
-      { label: '1. Citas', icon: Calendar },
-      { label: '2. Agendar', icon: CalendarPlus },
+      { label: '1. Médicos', icon: Stethoscope },
+      { label: '2. Horario', icon: CalendarPlus },
       { label: '3. Pase QR', icon: QrCode }
     ]
   },
@@ -165,13 +159,6 @@ const MARQUEE_STACK = [
   { name: 'Docker', icon: SiDocker },
   { name: 'Google Cloud', icon: SiGooglecloud }
 ];
-
-const INITIAL_APPOINTMENTS = [
-  { id: 'c1', time: '09:00', patient: 'Lucía Paredes', area: 'Odontología', status: 'En consulta' },
-  { id: 'c2', time: '10:30', patient: 'Marco Talledo', area: 'Medicina General', status: 'Por llegar' },
-  { id: 'c3', time: '12:00', patient: 'Rosa Valdivia', area: 'Pediatría', status: 'Atendido' }
-];
-const CLINIC_STATUS_CYCLE = ['Por llegar', 'En consulta', 'Atendido'];
 
 const INITIAL_UNITS = [
   { id: '402', label: 'Dpto 402', spec: '3 dorm · 118 m²', price: 195000, status: 'Disponible' },
@@ -253,15 +240,8 @@ const TechLaunchpad = ({ onSelectCategory }) => {
     };
   }, []);
 
-  // 1. Clínicas (Search + DayPicker + QRCodeSVG + NumberFlow)
-  const [appointments, setAppointments] = useState(INITIAL_APPOINTMENTS);
-  const [patientQuery, setPatientQuery] = useState('');
-  const [selectedApptId, setSelectedApptId] = useState('c1');
-  const [selectedDate, setSelectedDate] = useState(() => new Date(2026, 11, 18));
-  const [selectedTime, setSelectedTime] = useState('09:30');
-  const [coverage, setCoverage] = useState('eps');
-  const [waReminder, setWaReminder] = useState(true);
-  const [waSent, setWaSent] = useState(false);
+  // 1. Clínicas (Especialistas + DayPicker + Pase QR)
+  const clinicasAgenda = useClinicasAgenda();
 
   // 2. Inmobiliaria (Radix Slider + Recharts PieChart + NumberFlow)
   const [units, setUnits] = useState(INITIAL_UNITS);
@@ -313,32 +293,6 @@ const TechLaunchpad = ({ onSelectCategory }) => {
     if (onSelectCategory) onSelectCategory(active.categoryFilter);
     const anchor = document.getElementById('projects-gallery-anchor');
     if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  // Helpers Clínicas
-  const activeAppt = appointments.find((a) => a.id === selectedApptId) || appointments[0];
-  const copay = coverage === 'eps' ? 25 : 90;
-  const formattedDate = selectedDate
-    ? format(selectedDate, "d 'de' MMM", { locale: dateFnsEs })
-    : '18 dic';
-
-  const cycleApptStatus = (id) => {
-    stopGuide();
-    let nextLabel = '';
-    setAppointments((prev) =>
-      prev.map((a) => {
-        if (a.id !== id) return a;
-        nextLabel = CLINIC_STATUS_CYCLE[(CLINIC_STATUS_CYCLE.indexOf(a.status) + 1) % CLINIC_STATUS_CYCLE.length];
-        return { ...a, status: nextLabel };
-      })
-    );
-    if (nextLabel) showNotice(`Estado actualizado: ${nextLabel}`);
-  };
-
-  const confirmClinicBooking = () => {
-    stopGuide();
-    showNotice(`Cita confirmada para ${activeAppt.patient} (${formattedDate} · ${selectedTime})`);
-    setScreen(2);
   };
 
   // Helpers Inmobiliaria
@@ -421,8 +375,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
       return emprendedoresPos.sidebarSummary;
     }
     if (industryId === 'clinicas') {
-      const done = appointments.filter((a) => a.status === 'Atendido').length;
-      return `${appointments.length} citas · ${done} atendidas`;
+      return clinicasAgenda.sidebarSummary;
     }
     if (industryId === 'inmobiliaria') {
       const free = units.filter((u) => u.status === 'Disponible').length;
@@ -451,222 +404,14 @@ const TechLaunchpad = ({ onSelectCategory }) => {
 
     // ================= 1. CLÍNICAS =================
     if (industryId === 'clinicas') {
-      const filteredAppts = appointments.filter((a) =>
-        `${a.patient} ${a.area}`.toLowerCase().includes(patientQuery.trim().toLowerCase())
-      );
-
-      if (screen === 0) {
-        return (
-          <div className="sys-view">
-            <div className="sys-toolbar">
-              <span className="sys-title">Citas de hoy</span>
-              <div className="sys-search-box">
-                <Search size={12} aria-hidden="true" />
-                <input
-                  type="text"
-                  value={patientQuery}
-                  onChange={(e) => {
-                    stopGuide();
-                    setPatientQuery(e.target.value);
-                  }}
-                  placeholder="Buscar paciente..."
-                  aria-label="Buscar paciente"
-                />
-              </div>
-            </div>
-
-            <div ref={listAnimRef} className="sys-list">
-              {filteredAppts.map((appt) => {
-                const isSel = appt.id === selectedApptId;
-                return (
-                  <div
-                    key={appt.id}
-                    className={`sys-row ${isSel ? 'sys-row-selected' : ''}`}
-                    onClick={() => {
-                      stopGuide();
-                      setSelectedApptId(appt.id);
-                    }}
-                  >
-                    <span className="sys-mono">{appt.time}</span>
-                    <div className="sys-row-main">
-                      <strong>{appt.patient}</strong>
-                      <span>{appt.area}</span>
-                    </div>
-                    <button
-                      type="button"
-                      className={`sys-status-btn ${STATUS_TONE[appt.status]}`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        cycleApptStatus(appt.id);
-                      }}
-                    >
-                      {appt.status}
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="sys-footer-bar">
-              <span className="sys-hint">Seleccionado: <strong>{activeAppt.patient}</strong></span>
-              <button type="button" className="sys-primary-btn" onClick={() => handleSwitchModule(1)}>
-                <span>Elegir nueva fecha</span>
-                <ArrowRight size={13} />
-              </button>
-            </div>
-          </div>
-        );
-      }
-
-      if (screen === 1) {
-        return (
-          <div className="sys-view">
-            <div className="sys-toolbar">
-              <span className="sys-title">Reserva para {activeAppt.patient}</span>
-              <span className="sys-hint">{formattedDate} · {selectedTime}</span>
-            </div>
-
-            <div className="sys-calendar-layout">
-              <div className="sys-daypicker-wrap">
-                <DayPicker
-                  mode="single"
-                  locale={rdpEs}
-                  selected={selectedDate}
-                  onSelect={(day) => {
-                    if (!day) return;
-                    stopGuide();
-                    setSelectedDate(day);
-                  }}
-                  defaultMonth={new Date(2026, 11, 1)}
-                  showOutsideDays={false}
-                />
-              </div>
-
-              <div className="sys-calendar-side">
-                <div className="sys-field-block">
-                  <span className="sys-micro-label">Hora</span>
-                  <div className="sys-seg-group">
-                    {['09:30', '11:00', '16:30'].map((t) => (
-                      <button
-                        key={t}
-                        type="button"
-                        className={`sys-seg-btn ${selectedTime === t ? 'sys-seg-active' : ''}`}
-                        onClick={() => {
-                          stopGuide();
-                          setSelectedTime(t);
-                        }}
-                      >
-                        {t}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="sys-field-block">
-                  <span className="sys-micro-label">Tipo de atención</span>
-                  <div className="sys-seg-group">
-                    <button
-                      type="button"
-                      className={`sys-seg-btn ${coverage === 'eps' ? 'sys-seg-active' : ''}`}
-                      onClick={() => {
-                        stopGuide();
-                        setCoverage('eps');
-                      }}
-                    >
-                      Seguro S/ 25
-                    </button>
-                    <button
-                      type="button"
-                      className={`sys-seg-btn ${coverage === 'particular' ? 'sys-seg-active' : ''}`}
-                      onClick={() => {
-                        stopGuide();
-                        setCoverage('particular');
-                      }}
-                    >
-                      Normal S/ 90
-                    </button>
-                  </div>
-                </div>
-
-                <div className="sys-switch-row">
-                  <label htmlFor="wa-rem-switch" className="sys-micro-label">Recordatorio WhatsApp (-24h)</label>
-                  <Switch.Root
-                    id="wa-rem-switch"
-                    className="radix-switch"
-                    checked={waReminder}
-                    onCheckedChange={(checked) => {
-                      stopGuide();
-                      setWaReminder(checked);
-                    }}
-                  >
-                    <Switch.Thumb className="radix-switch-thumb" />
-                  </Switch.Root>
-                </div>
-              </div>
-            </div>
-
-            <div className="sys-footer-bar">
-              <span className="sys-hint">Monto: <strong>S/ {copay}.00</strong></span>
-              <button type="button" className="sys-primary-btn" onClick={confirmClinicBooking}>
-                <span>Confirmar cita</span>
-                <ArrowRight size={13} />
-              </button>
-            </div>
-          </div>
-        );
-      }
-
-      const clinicQrValue = `CITA|${activeAppt.patient}|${formattedDate}|${selectedTime}|S/${copay}`;
       return (
-        <div className="sys-view">
-          <div className="sys-toolbar">
-            <span className="sys-title">Comprobante de cita</span>
-            <span className="sys-status-btn tone-green">Confirmada</span>
-          </div>
-
-          <div className="sys-pass-panel">
-            <div className="sys-qr-frame">
-              <QRCodeSVG
-                value={clinicQrValue}
-                size={84}
-                bgColor="#ffffff"
-                fgColor="#0f172a"
-                level="M"
-              />
-            </div>
-            <div className="sys-pass-details">
-              <strong>{activeAppt.patient}</strong>
-              <span>{formattedDate} · {selectedTime} · {waReminder ? 'Aviso WhatsApp -24h' : activeAppt.area}</span>
-              <span className="sys-amount-inline">
-                Total:{' '}
-                <NumberFlow
-                  value={copay}
-                  prefix="S/ "
-                  suffix=".00"
-                  className="sys-number-flow"
-                />
-              </span>
-            </div>
-          </div>
-
-          <div className="sys-footer-bar">
-            <button
-              type="button"
-              className="sys-action-chip"
-              onClick={() => {
-                stopGuide();
-                setWaSent(true);
-                showNotice(`Pase enviado por WhatsApp a ${activeAppt.patient}`);
-              }}
-            >
-              <Send size={12} />
-              <span>{waSent ? 'Enviado por WhatsApp ✓' : 'Enviar por WhatsApp'}</span>
-            </button>
-            <button type="button" className="sys-primary-btn" onClick={() => handleSwitchModule(0)}>
-              <span>Ver citas de hoy</span>
-            </button>
-          </div>
-        </div>
+        <ClinicasSimulator
+          agenda={clinicasAgenda}
+          screen={screen}
+          onSwitchModule={handleSwitchModule}
+          stopGuide={stopGuide}
+          showNotice={showNotice}
+        />
       );
     }
 
