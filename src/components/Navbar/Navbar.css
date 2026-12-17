@@ -337,3 +337,18 @@
     transform: translateX(-50%);
   }
 }
+
+@media (max-width: 640px) {
+  .fairy-bulb:nth-child(even) {
+    display: none;
+  }
+
+  .navbar-bf-ticker {
+    height: 18px;
+  }
+
+  .bf-ticker-track {
+    font-size: 0.6rem;
+    gap: 1.8rem;
+  }
+}

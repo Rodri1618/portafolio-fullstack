@@ -2,14 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import './AmbientBackground.css';
 
 function createParticles(mode, width, height) {
-  const count = mode === 'navidad' ? 38 : mode === 'sanvalentin' ? 22 : 24;
+  const isCompact = width < 640;
+  const baseCount = mode === 'navidad' ? 38 : mode === 'sanvalentin' ? 22 : 24;
+  const count = isCompact ? Math.max(10, Math.round(baseCount * 0.45)) : baseCount;
   return Array.from({ length: count }, (_, i) => ({
     x: Math.random() * width,
     y: Math.random() * height,
-    r: mode === 'navidad' ? 1.4 + Math.random() * 2.4 : mode === 'sanvalentin' ? 3.5 + Math.random() * 3.5 : 1.5 + Math.random() * 2.4,
-    vx: (Math.random() - 0.5) * 0.36,
+    r: mode === 'navidad' ? 1.4 + Math.random() * 2.2 : mode === 'sanvalentin' ? 3.5 + Math.random() * 3.2 : 1.5 + Math.random() * 2.2,
+    vx: (Math.random() - 0.5) * 0.34,
     vy: mode === 'navidad' ? 0.45 + Math.random() * 0.75 : -(0.28 + Math.random() * 0.46),
-    alpha: mode === 'sanvalentin' ? 0.16 + Math.random() * 0.28 : 0.22 + Math.random() * 0.38,
+    alpha: (mode === 'sanvalentin' ? 0.16 + Math.random() * 0.26 : 0.2 + Math.random() * 0.36) * (isCompact ? 0.75 : 1),
     phase: i * 0.7
   }));
 }
