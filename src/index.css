@@ -311,8 +311,8 @@
 }
 
 [data-style='blackfriday'] {
-  --font-display: 'Bebas Neue', Impact, sans-serif;
-  --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   --bg-primary: #030305;
@@ -444,32 +444,19 @@
 
 [data-style='blackfriday'] h1,
 [data-style='blackfriday'] h2,
+[data-style='blackfriday'] h3,
 [data-style='blackfriday'] .brand-name {
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-[data-style='blackfriday'] .hero-title {
-  font-size: clamp(2.65rem, 5.4vw, 4.45rem);
-  line-height: 0.98;
-}
-
-[data-style='blackfriday'] .section-heading {
-  font-size: clamp(2.25rem, 4.5vw, 3.35rem);
-  line-height: 1.02;
+  letter-spacing: -0.025em;
 }
 
 [data-style='blackfriday'] .btn,
-[data-style='blackfriday'] .whatsapp-btn,
 [data-style='blackfriday'] .stage-preview,
 [data-style='blackfriday'] .mini-browser-frame {
-  border-radius: 2px;
+  border-radius: 10px;
 }
 
 [data-style='blackfriday'] .btn-primary {
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 [data-theme='light'][data-style='blackfriday'] .btn-primary:hover {

@@ -162,6 +162,58 @@
     0 16px 32px -8px rgba(22, 163, 74, 0.6);
 }
 
+[data-style='navidad'] .whatsapp-btn {
+  background: linear-gradient(180deg, #16a34a 0%, #14532d 100%);
+  border-color: rgba(212, 175, 55, 0.56);
+  border-top-color: rgba(254, 240, 138, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(254, 240, 138, 0.36),
+    0 12px 26px -8px rgba(212, 175, 55, 0.32);
+}
+
+[data-style='navidad'] .whatsapp-btn::after {
+  background: linear-gradient(105deg, transparent 0%, rgba(254, 240, 138, 0.32) 50%, transparent 100%);
+}
+
+[data-style='sanvalentin'] .whatsapp-btn {
+  background: linear-gradient(180deg, rgba(34, 197, 94, 0.88) 0%, rgba(6, 95, 70, 0.96) 100%);
+  border-color: rgba(253, 164, 175, 0.58);
+  border-top-color: rgba(255, 228, 230, 0.76);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 228, 230, 0.4),
+    0 12px 28px -8px rgba(244, 63, 94, 0.34);
+}
+
+[data-style='blackfriday'] .whatsapp-btn {
+  border-radius: 10px;
+  background: linear-gradient(135deg, #25d366 0%, #16a34a 58%, #15803d 100%);
+  border: 1.5px solid #facc15;
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 12px 26px -6px rgba(34, 197, 94, 0.52);
+}
+
+[data-style='blackfriday'] .whatsapp-btn::after {
+  background: linear-gradient(105deg, transparent 0%, rgba(254, 240, 138, 0.38) 50%, transparent 100%);
+}
+
+[data-style='blackfriday'] .whatsapp-btn svg:first-child {
+  color: #ffffff;
+}
+
+[data-style='blackfriday'] .whatsapp-btn:hover {
+  background: linear-gradient(135deg, #2ee473 0%, #16a34a 55%, #166534 100%);
+  color: #ffffff;
+  border-color: #fde047;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 14px 30px -6px rgba(250, 204, 21, 0.38),
+    0 10px 26px -6px rgba(34, 197, 94, 0.55);
+}
+
 .contact-guarantees {
   display: flex;
   align-items: center;

@@ -802,10 +802,6 @@
     font-size: clamp(1.85rem, 7.2vw, 2.25rem);
   }
 
-  [data-style='blackfriday'] .hero-title {
-    font-size: clamp(2.15rem, 8.2vw, 2.75rem);
-  }
-
   .hero-actions {
     flex-direction: column;
     max-width: 340px;
