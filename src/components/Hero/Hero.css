@@ -397,10 +397,10 @@
 }
 
 .hero-santa-hat {
-  top: -24%;
-  left: 56%;
+  top: -20%;
+  left: 70%;
   width: 41%;
-  transform: translateX(-44%) rotate(11deg);
+  transform: translateX(-44%) rotate(21deg);
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.3));
 }
 

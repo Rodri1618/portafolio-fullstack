@@ -230,8 +230,7 @@
   }
 
   .contact-sub {
-    font-size: 0.9rem;
-    max-width: 30ch;
+    display: none;
   }
 
   .whatsapp-btn {

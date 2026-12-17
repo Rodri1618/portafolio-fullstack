@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { GraduationCap, ArrowUpRight, BadgeCheck } from 'lucide-react';
+import { GraduationCap, ArrowUpRight } from 'lucide-react';
 import { FaLinkedin } from 'react-icons/fa';
 import './Certifications.css';
 
@@ -8,7 +8,7 @@ const easeEditorial = [0.22, 1, 0.36, 1];
 const Certifications = () => {
   const degree = {
     title: 'Bachiller en Desarrollo de Software',
-    issuer: 'Grado Académico · Formación Técnica Profesional',
+    issuer: 'Grado Académico Verificado',
     image: '/titulobachiller.webp'
   };
 
@@ -16,19 +16,19 @@ const Certifications = () => {
     {
       id: 1,
       title: 'Desarrollo Web Full Stack',
-      issuer: 'Udemy · Certificación',
+      issuer: 'Udemy',
       image: '/UC-1fa52804-b92b-4b41-a2bc-f5c9501c12be.webp'
     },
     {
       id: 2,
       title: 'Arquitectura y Bases de Datos',
-      issuer: 'Udemy · Certificación',
+      issuer: 'Udemy',
       image: '/UC-211072b8-9973-4d30-bde0-c16e4ddfe290.webp'
     },
     {
       id: 3,
       title: 'Interfaces Modernas & React',
-      issuer: 'Udemy · Certificación',
+      issuer: 'Udemy',
       image: '/UC-6e468abe-c4ae-4325-ace2-bf5b402b4dd3.webp'
     }
   ];
@@ -67,10 +67,6 @@ const Certifications = () => {
               <div>
                 <div className="degree-title-row">
                   <h3>{degree.title}</h3>
-                  <span className="degree-verified-badge">
-                    <BadgeCheck size={14} />
-                    <span>Verificado</span>
-                  </span>
                 </div>
                 <p>{degree.issuer}</p>
               </div>

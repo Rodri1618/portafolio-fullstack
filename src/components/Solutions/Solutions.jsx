@@ -23,7 +23,6 @@ const SOLUTIONS = [
     tabLabel: 'Vender 24/7',
     icon: <ShoppingBag size={16} />,
     title: 'Tiendas Online y Catálogos con IA',
-    beforeAfter: { before: 'Mensajes sin responder', after: 'Pedidos listos 24/7' },
     points: [
       'Pedidos armados directo a WhatsApp',
       'Respuestas de precio y stock 24/7',
@@ -37,7 +36,6 @@ const SOLUTIONS = [
     tabLabel: 'Ordenar negocio',
     icon: <Layers size={16} />,
     title: 'Sistemas Web a Medida en la Nube',
-    beforeAfter: { before: 'Excel disperso', after: 'Control al instante' },
     points: [
       'Ventas, caja e inventario al día',
       'Accesos por trabajador o rol',
@@ -51,10 +49,9 @@ const SOLUTIONS = [
     tabLabel: 'Web y QR',
     icon: <Globe size={16} />,
     title: 'Webs Corporativas y Entradas QR',
-    beforeAfter: { before: 'Baja visibilidad', after: 'Presencia sólida' },
     points: [
       'Diseño rápido adaptado a celular',
-      'Optimizado para Google local',
+      'Posicionamiento en Google local',
       'Validación de entradas QR única'
     ],
     whatsappText: 'Hola Rodrigo, me interesa cotizar una Página Web o Sistema QR.'
@@ -65,11 +62,10 @@ const SOLUTIONS = [
     tabLabel: 'Analítica & IA',
     icon: <Sparkles size={16} />,
     title: 'Analíticas, Mapas de Calor y GPT de Clientes',
-    beforeAfter: { before: 'Sin métricas ni filtros', after: 'Decisiones con datos e IA' },
     points: [
-      'Mapas de calor para ver dónde hacen clic',
-      'GPT comercial que califica clientes potenciales',
-      'Métricas en vivo de visitas, consultas y ventas'
+      'Mapas de calor de clics en tu web',
+      'GPT que califica clientes potenciales',
+      'Zonas GPS y métricas en tiempo real'
     ],
     whatsappText: 'Hola Rodrigo, me interesa implementar Analíticas, Mapas de Calor o GPT de Clientes.'
   }
@@ -158,12 +154,6 @@ const Solutions = () => {
               transition={{ duration: 0.24, ease: easeEditorial }}
             >
               <div className="stage-content">
-                <div className="transformation-line">
-                  <span className="trans-before">{active.beforeAfter.before}</span>
-                  <ArrowRight size={14} className="trans-arrow" />
-                  <span className="trans-after">{active.beforeAfter.after}</span>
-                </div>
-
                 <h3 className="stage-title">{active.title}</h3>
 
                 <ul className="stage-points">

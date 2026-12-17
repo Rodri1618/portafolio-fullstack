@@ -143,10 +143,21 @@
   transform: scale(1.03);
 }
 
+.project-visual-frame-bot {
+  background: radial-gradient(circle at 50% 45%, #fffafc 0%, #f5e5eb 100%);
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .project-image-bot {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
   object-fit: contain;
-  padding: 1rem;
-  background-color: #fff6f9;
+  border-radius: 14px;
+  box-shadow: 0 14px 32px -12px rgba(159, 18, 57, 0.2);
 }
 
 .project-image-logo {
@@ -394,15 +405,23 @@
   }
 
   .projects-gallery {
-    gap: 2rem;
+    gap: 1.75rem;
   }
 
-  .project-entry .project-meta-text {
+  .project-entry .project-meta-text,
+  .project-entry-desc {
     display: none;
   }
 
-  .project-featured-desc,
-  .project-entry-desc {
+  .project-entry {
+    gap: 0.75rem;
+  }
+
+  .project-entry-title {
+    font-size: 1.08rem;
+  }
+
+  .project-featured-desc {
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;

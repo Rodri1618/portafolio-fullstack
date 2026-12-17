@@ -110,18 +110,11 @@ export default function IntelligenceDemo() {
             <span className="demo-live-dot" aria-hidden="true" />
             <span>
               {mode === 'webheat'
-                ? 'Mapa de calor térmico web'
+                ? 'Mapa térmico web'
                 : mode === 'geomap'
-                ? 'Mapa GPS de demanda en Lima'
-                : 'GPT calificador de clientes'}
+                ? 'Zonas GPS en Lima'
+                : 'GPT clientes potenciales'}
             </span>
-          </span>
-          <span className="demo-interactive-hint">
-            {mode === 'webheat'
-              ? 'Clic sobre la página para probar'
-              : mode === 'geomap'
-              ? 'Explora las zonas con más pedidos'
-              : 'Ordena por interés de compra'}
           </span>
         </div>
 
@@ -164,9 +157,6 @@ export default function IntelligenceDemo() {
             transition={{ duration: 0.22 }}
             className="intel-panel"
           >
-            <p className="intel-explain">
-              Visualiza exactamente dónde miran y hacen clic tus visitantes antes de contactarte.
-            </p>
             <WebClickHeatmap />
           </motion.div>
         )}
@@ -180,9 +170,6 @@ export default function IntelligenceDemo() {
             transition={{ duration: 0.22 }}
             className="intel-panel"
           >
-            <p className="intel-explain">
-              Mapa GPS interactivo para ubicar distritos con mayor concentración de pedidos y entregas.
-            </p>
             <LimaGeoMap mode="heatmap" height={230} />
           </motion.div>
         )}
@@ -196,10 +183,6 @@ export default function IntelligenceDemo() {
             transition={{ duration: 0.22 }}
             className="intel-panel"
           >
-            <p className="intel-explain">
-              El asistente analiza cada mensaje y ordena primero a los clientes listos para comprar.
-            </p>
-
             <div className="gpt-table-wrap">
               <table className="gpt-table">
                 <thead>

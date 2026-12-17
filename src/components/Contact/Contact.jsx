@@ -19,12 +19,12 @@ const Contact = () => {
 
         <div className="contact-availability">
           <span className="availability-dot" aria-hidden="true" />
-          <span>Agenda abierta · Diagnóstico sin costo</span>
+          <span>Agenda abierta · Diagnóstico gratuito</span>
         </div>
 
         <h2 className="contact-heading">¿Listo para digitalizar tu negocio?</h2>
         <p className="contact-sub">
-          Cuéntame cómo trabajas hoy por WhatsApp y definimos la mejor solución.
+          Escríbeme por WhatsApp y revisamos tu proyecto hoy.
         </p>
 
         <motion.a
@@ -41,7 +41,6 @@ const Contact = () => {
 
         <div className="contact-guarantees">
           <span><CheckCircle2 size={14} className="contact-check" /> Respuesta en el día</span>
-          <span><CheckCircle2 size={14} className="contact-check" /> Diagnóstico gratuito</span>
           <span><CheckCircle2 size={14} className="contact-check" /> Presupuesto cerrado</span>
         </div>
 

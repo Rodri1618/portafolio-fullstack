@@ -10,19 +10,19 @@ const Workflow = () => {
       num: '01',
       icon: <MessageSquare size={17} />,
       title: 'Cotización en el día',
-      detail: 'Definimos alcance, plazos y presupuesto fijo por WhatsApp.'
+      detail: 'Alcance, plazos y precio fijo por WhatsApp.'
     },
     {
       num: '02',
       icon: <Smartphone size={17} />,
-      title: 'Avances verificables en vivo',
-      detail: 'Revisas el progreso en enlaces reales durante cada etapa.'
+      title: 'Avances en vivo',
+      detail: 'Pruebas reales en enlaces durante cada etapa.'
     },
     {
       num: '03',
       icon: <ShieldCheck size={17} />,
-      title: 'Entrega y garantía',
-      detail: 'Publicamos tu sistema con capacitación y soporte directo.'
+      title: 'Entrega y respaldo',
+      detail: 'Publicación en la nube con soporte directo.'
     }
   ];
 

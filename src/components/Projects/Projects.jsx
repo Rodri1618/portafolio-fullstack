@@ -25,7 +25,7 @@ const ProjectVisual = ({ project, featured = false }) => {
 
   return (
     <div
-      className={`project-visual-frame mirror-pane ${featured ? 'project-visual-featured' : ''}`}
+      className={`project-visual-frame mirror-pane ${featured ? 'project-visual-featured' : ''} ${project.frameClass || ''}`}
       data-mirror
     >
       <AnimatePresence mode="wait">
@@ -69,12 +69,12 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
       tag: 'Bot WhatsApp IA',
       title: 'Mini Asistente Virtual',
       description:
-        'Asistente en WhatsApp conectado a tu stock real para cotizar y armar pedidos las 24 horas.',
+        'Cotiza y arma pedidos en WhatsApp con tu stock real las 24 horas.',
       images: ['/mini-chatbot.webp'],
       imageClass: 'project-image-bot',
-      tech: 'WhatsApp API · Node.js',
+      frameClass: 'project-visual-frame-bot',
       live: 'https://wa.me/51944228935?text=Hola%20Mini,%20quiero%20consultar%20sobre%20sus%20perfumes%20y%20decants.',
-      ctaLabel: 'Probar asistente en WhatsApp',
+      ctaLabel: 'Probar asistente',
       isWhatsapp: true
     },
     {
@@ -82,9 +82,8 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
       category: 'ecommerce',
       tag: 'E-Commerce',
       title: 'Mini Fragancias',
-      description: 'Catálogo online con carrito conectado a WhatsApp y panel de gestión de productos.',
+      description: 'Catálogo online conectado a WhatsApp con gestión de stock.',
       images: ['/image-minifragancia.webp'],
-      tech: 'React · Supabase',
       live: 'https://www.minifragancia.com/',
       ctaLabel: 'Visitar sitio'
     },
@@ -93,10 +92,9 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
       category: 'qr',
       tag: 'App Eventos QR',
       title: 'Vibe Pass',
-      description: 'Emisión de entradas digitales y validación QR en puerta desde cualquier celular.',
+      description: 'Entradas digitales con validación QR al instante desde el celular.',
       images: ['/image-vibepass.webp'],
       imageClass: 'project-image-vibepass',
-      tech: 'React · Node.js · Supabase',
       live: 'https://vibepass-one.vercel.app/',
       ctaLabel: 'Ver plataforma'
     },
@@ -105,10 +103,9 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
       category: 'saas',
       tag: 'Sistema Gestión',
       title: 'Control y Reportes HSE',
-      description: 'Digitalización de inspecciones, seguimiento de tareas y reportes empresariales.',
+      description: 'Inspecciones, seguimiento de tareas y reportes en la nube.',
       images: ['/image-hse.webp'],
       imageClass: 'project-image-hse',
-      tech: 'React · PostgreSQL',
       live: 'https://app.riskpreventionperu.com/',
       ctaLabel: 'Ver sistema'
     },
@@ -117,10 +114,9 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
       category: 'saas',
       tag: 'Software SaaS',
       title: 'RPP Bowtie SaaS',
-      description: 'Plataforma corporativa multi-empresa para análisis de riesgos y control por roles.',
+      description: 'Plataforma multi-empresa para gestión de riesgos y roles.',
       images: ['/image-bowtie.webp'],
       imageClass: 'project-image-hse',
-      tech: 'React · TypeScript · PostgreSQL',
       live: 'https://bowtie.riskpreventionperu.com/',
       ctaLabel: 'Ver plataforma'
     }
@@ -206,7 +202,7 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
             <div className="project-featured-body">
               <span className="project-meta-text">
                 <span className="project-live-dot" aria-hidden="true" />
-                <span>En producción · {featuredProject.tag} · {featuredProject.tech}</span>
+                <span>{featuredProject.tag}</span>
               </span>
               <h3 className="project-featured-title">{featuredProject.title}</h3>
               <p className="project-featured-desc">{featuredProject.description}</p>
@@ -249,7 +245,7 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
               <div className="project-entry-body">
                 <span className="project-meta-text">
                   <span className="project-live-dot" aria-hidden="true" />
-                  <span>{project.tag} · {project.tech}</span>
+                  <span>{project.tag}</span>
                 </span>
                 <h3 className="project-entry-title">{project.title}</h3>
                 <p className="project-entry-desc">{project.description}</p>
