@@ -1426,9 +1426,9 @@
   width: 13px;
   height: 13px;
   border-radius: 50%;
-  border: 1.8px solid rgba(255, 255, 255, 0.28);
-  border-top-color: #ffffff;
-  animation: txSpin 0.9s linear infinite;
+  border: 1.8px solid color-mix(in srgb, currentColor 26%, transparent);
+  border-top-color: currentColor;
+  animation: txSpin 0.85s linear infinite;
   flex-shrink: 0;
 }
 
@@ -1438,8 +1438,9 @@
   right: 0;
   bottom: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
-  animation: txProgressSlide 1.2s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  opacity: 0.45;
+  animation: txProgressSlide 1.15s ease-in-out infinite;
   pointer-events: none;
   z-index: 2;
 }
@@ -1453,30 +1454,36 @@
   z-index: 0;
 }
 
-/* Override colors cleanly during live transaction execution while preserving finish geometry */
-.tx-btn.tx-phase-processing,
-[data-btn-fx] .tx-btn.tx-phase-processing {
-  border-color: rgba(var(--accent-rgb), 0.52) !important;
-  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%) !important;
-  color: #ffffff !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.26),
-    0 10px 22px -10px rgba(37, 99, 235, 0.52) !important;
+/* Preserve the button's active finish during processing without flashing abrupt blue */
+.tx-btn.tx-phase-processing {
+  cursor: wait;
+  opacity: 0.92;
 }
 
-.tx-btn.tx-phase-processing svg,
-.tx-btn.tx-phase-success svg {
-  color: #ffffff !important;
-}
-
-.tx-btn.tx-phase-success,
-[data-btn-fx] .tx-btn.tx-phase-success {
+.sys-primary-btn.tx-phase-success,
+[data-btn-fx] .sys-primary-btn.tx-phase-success {
   border-color: rgba(16, 185, 129, 0.65) !important;
   background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
   color: #ffffff !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.32),
-    0 10px 24px -10px rgba(16, 185, 129, 0.56) !important;
+    0 10px 24px -10px rgba(16, 185, 129, 0.52) !important;
+}
+
+.sys-primary-btn.tx-phase-success svg {
+  color: #ffffff !important;
+}
+
+.sys-action-chip.tx-phase-success,
+[data-btn-fx] .sys-action-chip.tx-phase-success {
+  border-color: rgba(16, 185, 129, 0.48) !important;
+  background: rgba(16, 185, 129, 0.14) !important;
+  color: var(--accent-success) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+.sys-action-chip.tx-phase-success svg {
+  color: var(--accent-success) !important;
 }
 
 /* =========================================================

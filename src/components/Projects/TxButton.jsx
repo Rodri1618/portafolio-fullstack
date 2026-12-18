@@ -149,7 +149,8 @@ export function TxButton({
                 cx="9"
                 cy="9"
                 r="7.4"
-                stroke="rgba(255, 255, 255, 0.52)"
+                stroke="currentColor"
+                strokeOpacity={0.44}
                 strokeWidth="1.4"
                 initial={prefersReduced ? { pathLength: 1 } : { pathLength: 0 }}
                 animate={{ pathLength: 1 }}
