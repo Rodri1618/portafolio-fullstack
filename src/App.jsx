@@ -99,7 +99,7 @@ function App() {
       const target = document.querySelector(hash);
       if (target && lenis) {
         e.preventDefault();
-        lenis.scrollTo(target, { offset: -72, duration: 1.15 });
+        lenis.scrollTo(target, { offset: -72, duration: 1.38 });
       }
     };
 
@@ -107,8 +107,8 @@ function App() {
       const { default: Lenis } = await import('lenis');
       if (cancelled) return;
       lenis = new Lenis({
-        lerp: 0.085,
-        wheelMultiplier: 0.92,
+        lerp: 0.072,
+        wheelMultiplier: 0.88,
         smoothWheel: true
       });
       const raf = (time) => {

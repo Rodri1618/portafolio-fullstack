@@ -306,7 +306,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
   return (
     <AppleSection id="demos" className="section section-demos demos-section">
       <div className="container">
-        <AppleSequence className="section-header" stagger={0.09} amount={0.3}>
+        <AppleSequence className="section-header" stagger={0.14} amount={0.28}>
           <AppleItem as="span" className="section-index">03 · Demos en vivo</AppleItem>
           <AppleItem as="h2" className="section-heading">Simulador por rubro</AppleItem>
         </AppleSequence>
@@ -314,10 +314,10 @@ const TechLaunchpad = ({ onSelectCategory }) => {
         <motion.div
           ref={containerRef}
           className="tech-launchpad"
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.12 }}
-          transition={{ duration: 0.6, ease: APPLE_EASE }}
+          viewport={{ once: true, amount: 0.14 }}
+          transition={{ duration: 0.82, ease: APPLE_EASE }}
         >
           <div className="launchpad-top-bar">
             <div className="launchpad-tabs" role="tablist" aria-label="Ejemplos por rubro">

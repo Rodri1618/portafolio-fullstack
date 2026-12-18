@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'fr
 import { ArrowRight } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { AppleSequence, AppleItem } from '../Motion/AppleMotion';
-import { APPLE_EASE, APPLE_SCROLL_SPRING } from '../../utils/appleMotion';
+import { APPLE_EASE, APPLE_SCROLL_SPRING, easeInOutCubic } from '../../utils/appleMotion';
 import './Hero.css';
 
 const HeroThemeProp = lazy(() =>
@@ -43,18 +43,23 @@ const Hero = () => {
   });
   const smoothScroll = useSpring(scrollYProgress, APPLE_SCROLL_SPRING);
 
-  const layoutOpacity = useTransform(smoothScroll, [0, 0.72], [1, 0.2]);
-  const layoutScale = useTransform(smoothScroll, [0, 0.85], [1, 0.968]);
-  const layoutY = useTransform(smoothScroll, [0, 1], [0, -36]);
-  const cueOpacity = useTransform(smoothScroll, [0, 0.22], [0.7, 0]);
+  const contentOpacity = useTransform(smoothScroll, (v) => 1 - 0.96 * easeInOutCubic(v / 0.88));
+  const contentScale = useTransform(smoothScroll, (v) => 1 - 0.044 * easeInOutCubic(v / 0.94));
+  const contentY = useTransform(smoothScroll, (v) => 32 * easeInOutCubic(v));
+
+  const portraitOpacity = useTransform(smoothScroll, (v) => 1 - 0.95 * easeInOutCubic((v - 0.08) / 0.88));
+  const portraitScale = useTransform(smoothScroll, (v) => 1 - 0.068 * easeInOutCubic(v / 0.96));
+  const portraitY = useTransform(smoothScroll, (v) => -22 * easeInOutCubic(v));
+
+  const cueOpacity = useTransform(smoothScroll, [0, 0.2], [0.7, 0]);
 
   return (
     <section ref={heroRef} id="home" className="hero-section">
-      <motion.div
-        className="container hero-layout"
-        style={prefersReduced ? undefined : { opacity: layoutOpacity, scale: layoutScale, y: layoutY }}
-      >
-        <AppleSequence className="hero-content" stagger={0.09} delay={0.04} mountImmediately>
+      <div className="container hero-layout">
+        <motion.div
+          style={prefersReduced ? undefined : { opacity: contentOpacity, scale: contentScale, y: contentY }}
+        >
+          <AppleSequence className="hero-content" stagger={0.14} delay={0.08} mountImmediately>
           <AppleItem as="p" className="hero-eyebrow">
             <span className="hero-eyebrow-dot" aria-hidden="true" />
             <span>Ingeniería de Software · Lima, Perú</span>
@@ -94,14 +99,18 @@ const Hero = () => {
             ))}
           </AppleItem>
         </AppleSequence>
+        </motion.div>
 
         <motion.div
           className="hero-portrait-col"
-          initial={prefersReduced ? false : { opacity: 0, scale: 0.96, y: 16 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.78, delay: 0.16, ease: APPLE_EASE }}
+          style={prefersReduced ? undefined : { opacity: portraitOpacity, scale: portraitScale, y: portraitY }}
         >
-          <div className="hero-sculpt-stage">
+          <motion.div
+            className="hero-sculpt-stage"
+            initial={prefersReduced ? false : { opacity: 0, scale: 0.95, y: 22 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 1.05, delay: 0.24, ease: APPLE_EASE }}
+          >
             <div className="prism-aurora-glow" aria-hidden="true" />
 
             <div className="hero-portrait-anchor">
@@ -128,9 +137,9 @@ const Hero = () => {
               <p className="portrait-name">Rodrigo Dulanto</p>
               <p className="portrait-role">Ingeniería de Software &amp; Sistemas Cloud</p>
             </div>
-          </div>
+          </motion.div>
         </motion.div>
-      </motion.div>
+      </div>
 
       <motion.a
         href="#solutions"

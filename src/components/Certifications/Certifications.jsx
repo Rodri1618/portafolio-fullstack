@@ -61,7 +61,7 @@ const Certifications = () => {
   return (
     <AppleSection id="certifications" className="section section-certs cert-section">
       <div className="container">
-        <AppleSequence className="section-header" stagger={0.09} amount={0.3}>
+        <AppleSequence className="section-header" stagger={0.14} amount={0.28}>
           <AppleItem as="span" className="section-index">05 · Respaldo</AppleItem>
           <AppleItem as="h2" className="section-heading">Formación técnica verificada</AppleItem>
         </AppleSequence>
@@ -69,10 +69,10 @@ const Certifications = () => {
         <div className="cert-showcase">
           <motion.div
             className="cert-degree-band"
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55, ease: APPLE_EASE }}
+            transition={{ duration: 0.78, delay: 0.08, ease: APPLE_EASE }}
           >
             <div className="cert-degree-copy">
               <span className="cert-meta-label">{DEGREE.meta}</span>
@@ -93,10 +93,10 @@ const Certifications = () => {
               <motion.div
                 key={cert.id}
                 className="cert-col-item"
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.5, delay: 0.08 + idx * 0.1, ease: APPLE_EASE }}
+                transition={{ duration: 0.72, delay: 0.16 + idx * 0.14, ease: APPLE_EASE }}
               >
                 <span className="cert-meta-label">{cert.meta}</span>
                 <h4>{cert.title}</h4>
@@ -115,10 +115,10 @@ const Certifications = () => {
 
         <motion.div
           className="cert-linkedin-wrap"
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.5, delay: 0.2, ease: APPLE_EASE }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.68, delay: 0.28, ease: APPLE_EASE }}
         >
           <a
             href="https://www.linkedin.com/in/rodrigo-arturo-dulanto-tejeda-1a99a5318/"

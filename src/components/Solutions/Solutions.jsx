@@ -91,7 +91,7 @@ const Solutions = () => {
   return (
     <AppleSection id="solutions" className="section section-muted solutions-section">
       <div className="container">
-        <AppleSequence className="section-header" stagger={0.09} amount={0.3}>
+        <AppleSequence className="section-header" stagger={0.14} amount={0.28}>
           <AppleItem as="span" className="section-index">01 · Soluciones</AppleItem>
           <AppleItem as="h2" className="section-heading">Sistemas y webs a medida</AppleItem>
         </AppleSequence>
@@ -100,10 +100,10 @@ const Solutions = () => {
           className="solutions-tabs"
           role="tablist"
           aria-label="Tipos de soluciones"
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.55, delay: 0.1, ease: APPLE_EASE }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.78, delay: 0.14, ease: APPLE_EASE }}
         >
           {SOLUTIONS.map((item) => {
             const isSelected = item.id === activeId;
@@ -135,17 +135,17 @@ const Solutions = () => {
           <motion.div
             key={active.id}
             className="solution-stage"
-            initial={{ opacity: 0, y: 14, scale: 0.99 }}
+            initial={{ opacity: 0, y: 18, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.99 }}
-            transition={{ duration: 0.34, ease: APPLE_EASE }}
+            exit={{ opacity: 0, y: -12, scale: 0.988 }}
+            transition={{ duration: 0.48, ease: APPLE_EASE }}
           >
             <div className="stage-content">
               <motion.h3
                 className="stage-title"
-                initial={{ opacity: 0, y: 8 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: 0.04, ease: APPLE_EASE }}
+                transition={{ duration: 0.48, delay: 0.06, ease: APPLE_EASE }}
               >
                 {active.title}
               </motion.h3>
@@ -154,9 +154,9 @@ const Solutions = () => {
                 {active.points.map((pt, i) => (
                   <motion.li
                     key={`${active.id}-${i}`}
-                    initial={{ opacity: 0, y: 8 }}
+                    initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.36, delay: 0.1 + i * 0.08, ease: APPLE_EASE }}
+                    transition={{ duration: 0.48, delay: 0.14 + i * 0.11, ease: APPLE_EASE }}
                   >
                     <Check size={15} className="point-check" />
                     <span>{pt}</span>
@@ -167,9 +167,9 @@ const Solutions = () => {
 
             <motion.div
               className="stage-preview"
-              initial={{ opacity: 0, scale: 0.985 }}
+              initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.42, delay: 0.08, ease: APPLE_EASE }}
+              transition={{ duration: 0.58, delay: 0.12, ease: APPLE_EASE }}
             >
               {renderInteractiveStage()}
             </motion.div>

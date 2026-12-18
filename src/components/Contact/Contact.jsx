@@ -5,9 +5,9 @@ import './Contact.css';
 
 const Contact = () => {
   return (
-    <AppleSection id="contact" className="section contact-closing-band">
+    <AppleSection id="contact" className="section contact-closing-band" isClosing>
       <div className="container">
-        <AppleSequence className="contact-centered" stagger={0.09} amount={0.22}>
+        <AppleSequence className="contact-centered" stagger={0.14} delay={0.08} amount={0.22}>
           <AppleItem as="span" className="closing-index">06 · Contacto</AppleItem>
 
           <AppleItem className="contact-availability">

@@ -2,6 +2,8 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion';
 import {
   APPLE_SCROLL_SPRING,
+  easeOutCubic,
+  easeInOutCubic,
   appleSequenceVariants,
   appleItemVariants,
   simSequenceVariants,
@@ -10,34 +12,43 @@ import {
 
 /**
  * Apple-style scroll-linked section wrapper:
- * Smoothly emerges on enter and softly recedes as the next section takes focus.
+ * Emerges with crisp cubic deceleration and recedes cleanly into Z-depth
+ * with gentle downward counter-parallax as the next band takes focus.
  */
-export function AppleSection({ id, className = '', ariaLabel, children }) {
+export function AppleSection({ id, className = '', ariaLabel, isClosing = false, children }) {
   const sectionRef = useRef(null);
   const prefersReduced = useReducedMotion();
 
   const { scrollYProgress: enterRaw } = useScroll({
     target: sectionRef,
-    offset: ['start 96%', 'start 58%']
+    offset: isClosing ? ['start 98%', 'start 68%'] : ['start 98%', 'start 46%']
   });
 
   const { scrollYProgress: exitRaw } = useScroll({
     target: sectionRef,
-    offset: ['end 34%', 'end 0%']
+    offset: ['end 54%', 'end -8%']
   });
 
   const smoothEnter = useSpring(enterRaw, APPLE_SCROLL_SPRING);
   const smoothExit = useSpring(exitRaw, APPLE_SCROLL_SPRING);
 
-  const opacity = useTransform([smoothEnter, smoothExit], ([enter, exit]) =>
-    Math.max(0.26, (0.22 + 0.78 * enter) * (1 - 0.68 * exit))
-  );
-  const scale = useTransform([smoothEnter, smoothExit], ([enter, exit]) =>
-    (0.982 + 0.018 * enter) * (1 - 0.016 * exit)
-  );
-  const y = useTransform([smoothEnter, smoothExit], ([enter, exit]) =>
-    24 * (1 - enter) - 18 * exit
-  );
+  const opacity = useTransform([smoothEnter, smoothExit], ([rawEnter, rawExit]) => {
+    const enter = easeOutCubic(rawEnter);
+    const exit = isClosing ? 0 : easeInOutCubic(rawExit);
+    return Math.max(0.025, (0.03 + 0.97 * enter) * (1 - 0.97 * exit));
+  });
+
+  const scale = useTransform([smoothEnter, smoothExit], ([rawEnter, rawExit]) => {
+    const enter = easeOutCubic(rawEnter);
+    const exit = isClosing ? 0 : easeInOutCubic(rawExit);
+    return (0.964 + 0.036 * enter) * (1 - 0.054 * exit);
+  });
+
+  const y = useTransform([smoothEnter, smoothExit], ([rawEnter, rawExit]) => {
+    const enter = easeOutCubic(rawEnter);
+    const exit = isClosing ? 0 : easeInOutCubic(rawExit);
+    return 40 * (1 - enter) + 34 * exit;
+  });
 
   return (
     <section ref={sectionRef} id={id} className={className} aria-label={ariaLabel}>
@@ -57,10 +68,10 @@ export function AppleSection({ id, className = '', ariaLabel, children }) {
 export function AppleSequence({
   children,
   className = '',
-  stagger = 0.11,
-  delay = 0.04,
+  stagger = 0.15,
+  delay = 0.08,
   mountImmediately = false,
-  amount = 0.18
+  amount = 0.2
 }) {
   const prefersReduced = useReducedMotion();
 
@@ -102,8 +113,8 @@ export function AppleItem({ children, className = '', as = 'div' }) {
 export function SimSequence({
   children,
   className = '',
-  stagger = 0.08,
-  delay = 0.02,
+  stagger = 0.11,
+  delay = 0.06,
   role,
   ariaLabel
 }) {
@@ -175,12 +186,12 @@ export function AppleProductStage({ children, className = '', index = 0 }) {
 
   const { scrollYProgress: enterRaw } = useScroll({
     target: rowRef,
-    offset: ['start 96%', 'start 68%']
+    offset: ['start 96%', 'start 54%']
   });
 
   const { scrollYProgress: exitRaw } = useScroll({
     target: rowRef,
-    offset: ['end 16%', 'end -6%']
+    offset: ['end 32%', 'end -8%']
   });
 
   const { scrollYProgress: glideRaw } = useScroll({
@@ -192,16 +203,22 @@ export function AppleProductStage({ children, className = '', index = 0 }) {
   const smoothExit = useSpring(exitRaw, APPLE_SCROLL_SPRING);
   const smoothGlide = useSpring(glideRaw, APPLE_SCROLL_SPRING);
 
-  const opacity = useTransform([smoothEnter, smoothExit], ([enter, exit]) =>
-    Math.max(0.4, (0.18 + 0.82 * enter) * (1 - 0.56 * exit))
-  );
-  const scale = useTransform([smoothEnter, smoothExit], ([enter, exit]) =>
-    (0.976 + 0.024 * enter) * (1 - 0.016 * exit)
-  );
-  const y = useTransform([smoothEnter, smoothExit], ([enter, exit]) =>
-    22 * (1 - enter) - 14 * exit
-  );
-  const mediaY = useTransform(smoothGlide, [0, 1], [14, -14]);
+  const opacity = useTransform([smoothEnter, smoothExit], ([rawEnter, rawExit]) => {
+    const enter = easeOutCubic(rawEnter);
+    const exit = easeInOutCubic(rawExit);
+    return Math.max(0.06, (0.04 + 0.96 * enter) * (1 - 0.92 * exit));
+  });
+  const scale = useTransform([smoothEnter, smoothExit], ([rawEnter, rawExit]) => {
+    const enter = easeOutCubic(rawEnter);
+    const exit = easeInOutCubic(rawExit);
+    return (0.964 + 0.036 * enter) * (1 - 0.046 * exit);
+  });
+  const y = useTransform([smoothEnter, smoothExit], ([rawEnter, rawExit]) => {
+    const enter = easeOutCubic(rawEnter);
+    const exit = easeInOutCubic(rawExit);
+    return 34 * (1 - enter) + 24 * exit;
+  });
+  const mediaY = useTransform(smoothGlide, [0, 1], [22, -22]);
 
   return (
     <motion.article

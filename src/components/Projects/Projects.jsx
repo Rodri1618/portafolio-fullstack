@@ -153,7 +153,7 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
   return (
     <AppleSection id="projects" className="section projects-section">
       <div className="container">
-        <AppleSequence className="section-header" stagger={0.09} amount={0.3}>
+        <AppleSequence className="section-header" stagger={0.14} amount={0.28}>
           <AppleItem as="span" className="section-index">02 · Portafolio</AppleItem>
           <AppleItem as="h2" className="section-heading">Proyectos en producción</AppleItem>
           <AppleItem as="p" className="section-lead">
@@ -166,10 +166,10 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
           className="projects-filters"
           role="group"
           aria-label="Filtrar proyectos"
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.5, delay: 0.08, ease: APPLE_EASE }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.72, delay: 0.12, ease: APPLE_EASE }}
         >
           {FILTERS.map((f) => {
             const isSelected = filter === f.id;
@@ -197,10 +197,10 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
           <motion.div
             key={filter}
             className="projects-sequence"
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.28, ease: APPLE_EASE }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.38, ease: APPLE_EASE }}
           >
             {visibleProjects.map((project, idx) => {
               const isReversed = idx % 2 === 1;
@@ -224,9 +224,9 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
 
                       <AppleSequence
                         className="project-showcase-body"
-                        stagger={0.085}
-                        delay={0.05}
-                        amount={0.25}
+                        stagger={0.12}
+                        delay={0.08}
+                        amount={0.22}
                       >
                         <AppleItem as="span" className="project-meta-text">
                           <span className="project-live-dot" aria-hidden="true" />
