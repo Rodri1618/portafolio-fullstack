@@ -267,7 +267,7 @@
   padding: 0.32rem 0.1rem;
   border: none;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-family: var(--font-sans);
   font-size: 0.73rem;
   font-weight: 600;
@@ -578,6 +578,11 @@
   white-space: nowrap;
 }
 
+[data-theme='light'] .chat-action-badge {
+  background: rgba(16, 185, 129, 0.16);
+  color: #065f46;
+}
+
 .chat-bottom-bar {
   display: flex;
   align-items: center;
@@ -597,6 +602,10 @@
   color: var(--accent-success);
   white-space: nowrap;
   min-width: 0;
+}
+
+[data-theme='light'] .chat-footer-status {
+  color: #065f46;
 }
 
 .chat-quick-reply-btn {

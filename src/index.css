@@ -106,16 +106,16 @@
 
   --text-primary: #1d1d1f;
   --text-secondary: #515154;
-  --text-muted: #6e6e73;
+  --text-muted: #59595e;
 
   --accent-primary: #0071e3;
   --accent-primary-hover: #0077ed;
   --accent-secondary: #0284c7;
   --accent-rgb: 0, 113, 227;
   --accent-secondary-rgb: 2, 132, 199;
-  --accent-warm: #6e6e73;
+  --accent-warm: #59595e;
   --accent-warm-soft: rgba(0, 0, 0, 0.05);
-  --accent-success: #16a34a;
+  --accent-success: #15803d;
   --hero-highlight-gradient: linear-gradient(125deg, #1d1d1f 0%, #0071e3 58%, #0284c7 100%);
   --progress-gradient: linear-gradient(90deg, #0071e3 0%, #0284c7 60%, #16a34a 100%);
 

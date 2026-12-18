@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, lazy, Suspense } from 'react';
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
-import { AppleSequence, AppleItem } from '../Motion/AppleMotion';
 import { APPLE_EASE, APPLE_SCROLL_SPRING, easeInOutCubic } from '../../utils/appleMotion';
 import './Hero.css';
 
@@ -59,46 +58,56 @@ const Hero = () => {
         <motion.div
           style={prefersReduced ? undefined : { opacity: contentOpacity, scale: contentScale, y: contentY }}
         >
-          <AppleSequence className="hero-content" stagger={0.14} delay={0.08} mountImmediately>
-          <AppleItem as="p" className="hero-eyebrow">
-            <span className="hero-eyebrow-dot" aria-hidden="true" />
-            <span>Ingeniería de Software · Lima, Perú</span>
-          </AppleItem>
+          <div className="hero-content">
+            <p className="hero-eyebrow">
+              <span className="hero-eyebrow-dot" aria-hidden="true" />
+              <span>Ingeniería de Software · Lima, Perú</span>
+            </p>
 
-          <AppleItem as="h1" className="hero-title">
-            Software y webs{' '}
-            <span className="hero-highlight">con respaldo real</span>
-          </AppleItem>
+            <h1 className="hero-title">
+              Software y webs{' '}
+              <span className="hero-highlight">con respaldo real</span>
+            </h1>
 
-          <AppleItem as="p" className="hero-description">
-            Diseño soluciones digitales sólidas para ordenar tu operación, fortalecer tu atención comercial y escalar con seguridad.
-          </AppleItem>
+            <p className="hero-description">
+              Diseño soluciones digitales sólidas para ordenar tu operación, fortalecer tu atención comercial y escalar con seguridad.
+            </p>
 
-          <AppleItem className="hero-actions">
-            <a
-              href="https://wa.me/51984207998?text=Hola%20Rodrigo,%20vengo%20de%20tu%20web%20y%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary"
+            <motion.div
+              className="hero-actions"
+              initial={prefersReduced ? false : { y: 12 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.72, delay: 0.06, ease: APPLE_EASE }}
             >
-              <FaWhatsapp size={17} aria-hidden="true" />
-              <span>Consultar por WhatsApp</span>
-            </a>
-            <a href="#projects" className="btn btn-secondary">
-              <span>Explorar casos reales</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </a>
-          </AppleItem>
+              <a
+                href="https://wa.me/51984207998?text=Hola%20Rodrigo,%20vengo%20de%20tu%20web%20y%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+              >
+                <FaWhatsapp size={17} aria-hidden="true" />
+                <span>Consultar por WhatsApp</span>
+              </a>
+              <a href="#projects" className="btn btn-secondary">
+                <span>Explorar casos reales</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+            </motion.div>
 
-          <AppleItem className="hero-metrics-row">
-            {HERO_METRICS.map((item) => (
-              <div key={item.value} className="hero-metric-item">
-                <strong className="hero-metric-value">{item.value}</strong>
-                <span className="hero-metric-label">{item.label}</span>
-              </div>
-            ))}
-          </AppleItem>
-        </AppleSequence>
+            <motion.div
+              className="hero-metrics-row"
+              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.16, ease: APPLE_EASE }}
+            >
+              {HERO_METRICS.map((item) => (
+                <div key={item.value} className="hero-metric-item">
+                  <strong className="hero-metric-value">{item.value}</strong>
+                  <span className="hero-metric-label">{item.label}</span>
+                </div>
+              ))}
+            </motion.div>
+          </div>
         </motion.div>
 
         <motion.div
@@ -107,9 +116,9 @@ const Hero = () => {
         >
           <motion.div
             className="hero-sculpt-stage"
-            initial={prefersReduced ? false : { opacity: 0, scale: 0.95, y: 22 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 1.05, delay: 0.24, ease: APPLE_EASE }}
+            initial={prefersReduced ? false : { scale: 0.97, y: 14 }}
+            animate={{ scale: 1, y: 0 }}
+            transition={{ duration: 0.85, ease: APPLE_EASE }}
           >
             <div className="prism-aurora-glow" aria-hidden="true" />
 
@@ -117,6 +126,8 @@ const Hero = () => {
               <div className="hero-portrait-mask">
                 <img
                   src="/profile.webp"
+                  srcSet="/profile-sm.webp 200w, /profile.webp 400w"
+                  sizes="(max-width: 640px) 168px, 224px"
                   alt="Rodrigo Dulanto - Ingeniero de Software"
                   className="hero-portrait-img"
                   width="220"

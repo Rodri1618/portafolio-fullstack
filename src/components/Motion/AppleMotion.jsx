@@ -35,7 +35,8 @@ export function AppleSection({ id, className = '', ariaLabel, isClosing = false,
   const opacity = useTransform([smoothEnter, smoothExit], ([rawEnter, rawExit]) => {
     const enter = easeOutCubic(rawEnter);
     const exit = isClosing ? 0 : easeInOutCubic(rawExit);
-    return Math.max(0.025, (0.03 + 0.97 * enter) * (1 - 0.97 * exit));
+    if (enter <= 0.005 || exit >= 0.995) return 0;
+    return Math.max(0, enter * (1 - exit));
   });
 
   const scale = useTransform([smoothEnter, smoothExit], ([rawEnter, rawExit]) => {

@@ -4,15 +4,15 @@ import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar/Navbar';
 import AmbientBackground from './components/Background/AmbientBackground';
 import Hero from './components/Hero/Hero';
-import Solutions from './components/Solutions/Solutions';
-import Projects from './components/Projects/Projects';
-import Workflow from './components/Workflow/Workflow';
-import Certifications from './components/Certifications/Certifications';
-import Contact from './components/Contact/Contact';
-import FloatingAdvisor from './components/FloatingAdvisor/FloatingAdvisor';
 import './App.css';
 
+const Solutions = lazy(() => import('./components/Solutions/Solutions'));
+const Projects = lazy(() => import('./components/Projects/Projects'));
 const TechLaunchpad = lazy(() => import('./components/Projects/TechLaunchpad'));
+const Workflow = lazy(() => import('./components/Workflow/Workflow'));
+const Certifications = lazy(() => import('./components/Certifications/Certifications'));
+const Contact = lazy(() => import('./components/Contact/Contact'));
+const FloatingAdvisor = lazy(() => import('./components/FloatingAdvisor/FloatingAdvisor'));
 const StyleMascot = lazy(() => import('./components/Background/StyleMascot'));
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -145,8 +145,12 @@ function App() {
         <Navbar />
         <main style={{ position: 'relative', zIndex: 1 }}>
           <Hero />
-          <Solutions />
-          <Projects filter={projectFilter} setFilter={setProjectFilter} />
+          <Suspense fallback={<section id="solutions" className="section section-muted solutions-section" style={{ minHeight: '620px' }} aria-label="Soluciones" />}>
+            <Solutions />
+          </Suspense>
+          <Suspense fallback={<section id="projects" className="section projects-section" style={{ minHeight: '1100px' }} aria-label="Proyectos" />}>
+            <Projects filter={projectFilter} setFilter={setProjectFilter} />
+          </Suspense>
           {showLaunchpad ? (
             <Suspense fallback={<div style={{ minHeight: '520px' }} aria-hidden="true" />}>
               <TechLaunchpad onSelectCategory={setProjectFilter} />
@@ -160,9 +164,15 @@ function App() {
               aria-label="Simulador por rubro"
             />
           )}
-          <Workflow />
-          <Certifications />
-          <Contact />
+          <Suspense fallback={<section id="workflow" className="section section-workflow workflow-section" style={{ minHeight: '420px' }} aria-label="Proceso" />}>
+            <Workflow />
+          </Suspense>
+          <Suspense fallback={<section id="certifications" className="section section-certs cert-section" style={{ minHeight: '460px' }} aria-label="Formación técnica" />}>
+            <Certifications />
+          </Suspense>
+          <Suspense fallback={<section id="contact" className="section contact-closing-band" style={{ minHeight: '440px' }} aria-label="Contacto" />}>
+            <Contact />
+          </Suspense>
         </main>
         <footer
           className="site-footer"
@@ -193,7 +203,9 @@ function App() {
             <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>· Lima, Perú</span>
           </div>
         </footer>
-        <FloatingAdvisor />
+        <Suspense fallback={null}>
+          <FloatingAdvisor />
+        </Suspense>
         {hasCustomStyle && (
           <Suspense fallback={null}>
             <StyleMascot />

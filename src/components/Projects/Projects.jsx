@@ -30,6 +30,8 @@ const ProjectVisual = ({ project, featured = false, mediaY = 0 }) => {
           <motion.img
             key={currentImageSrc}
             src={currentImageSrc}
+            srcSet={project.srcSet}
+            sizes="(max-width: 640px) 390px, 520px"
             alt={`${project.title} - ${currentImg + 1}`}
             className={`project-image ${project.imageClass || ''}`}
             width={project.imgWidth}
@@ -68,8 +70,9 @@ const ALL_PROJECTS = [
     description:
       'Asistente comercial 24/7 que cotiza fragancias, consulta stock en tiempo real y arma pedidos directo a WhatsApp.',
     images: ['/mini-chatbot.webp'],
-    imgWidth: 923,
-    imgHeight: 882,
+    srcSet: '/mini-chatbot-sm.webp 420w, /mini-chatbot.webp 760w',
+    imgWidth: 760,
+    imgHeight: 726,
     imageClass: 'project-img-light',
     frameClass: 'project-frame-light',
     live: 'https://wa.me/51944228935?text=Hola%20Mini,%20quiero%20consultar%20sobre%20sus%20perfumes%20y%20decants.',
@@ -82,8 +85,9 @@ const ALL_PROJECTS = [
     title: 'Mini Fragancias',
     description: 'Tienda y catálogo online conectado a WhatsApp con gestión de inventario en vivo.',
     images: ['/image-minifragancia.webp'],
-    imgWidth: 1272,
-    imgHeight: 1237,
+    srcSet: '/image-minifragancia-sm.webp 400w, /image-minifragancia.webp 740w',
+    imgWidth: 740,
+    imgHeight: 720,
     imageClass: 'project-img-light project-img-logo',
     frameClass: 'project-frame-light',
     live: 'https://www.minifragancia.com/',
@@ -96,8 +100,9 @@ const ALL_PROJECTS = [
     title: 'Vibe Pass',
     description: 'Emisión de entradas digitales con validación QR al instante y bloqueo de duplicados desde el celular.',
     images: ['/image-vibepass.webp'],
-    imgWidth: 1367,
-    imgHeight: 1150,
+    srcSet: '/image-vibepass-sm.webp 440w, /image-vibepass.webp 760w',
+    imgWidth: 760,
+    imgHeight: 639,
     imageClass: 'project-img-contain',
     frameClass: 'project-frame-vibepass',
     live: 'https://vibepass-one.vercel.app/',
@@ -110,8 +115,9 @@ const ALL_PROJECTS = [
     title: 'Control y Reportes HSE',
     description: 'Inspecciones operativas, seguimiento de hallazgos y reportes automáticos en la nube.',
     images: ['/image-hse.webp'],
-    imgWidth: 1536,
-    imgHeight: 1024,
+    srcSet: '/image-hse-sm.webp 480w, /image-hse.webp 840w',
+    imgWidth: 840,
+    imgHeight: 560,
     imageClass: 'project-img-contain',
     frameClass: 'project-frame-obsidian',
     live: 'https://app.riskpreventionperu.com/',
@@ -124,8 +130,9 @@ const ALL_PROJECTS = [
     title: 'RPP Bowtie SaaS',
     description: 'Plataforma multi-empresa para análisis de riesgos críticos, controles y permisos por rol.',
     images: ['/image-bowtie.webp'],
-    imgWidth: 1536,
-    imgHeight: 1024,
+    srcSet: '/image-bowtie-sm.webp 480w, /image-bowtie.webp 840w',
+    imgWidth: 840,
+    imgHeight: 560,
     imageClass: 'project-img-contain',
     frameClass: 'project-frame-obsidian',
     live: 'https://bowtie.riskpreventionperu.com/',

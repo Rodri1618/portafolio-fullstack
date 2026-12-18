@@ -21,7 +21,14 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       />
     </noscript>
-    <link rel="preload" as="image" href="/profile.webp" fetchpriority="high" />
+    <link
+      rel="preload"
+      as="image"
+      href="/profile.webp"
+      imagesrcset="/profile-sm.webp 200w, /profile.webp 400w"
+      imagesizes="(max-width: 640px) 168px, 224px"
+      fetchpriority="high"
+    />
     <script>
       (function () {
         try {
