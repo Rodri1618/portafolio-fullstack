@@ -8,7 +8,6 @@ import './Projects.css';
 const ProjectVisual = ({ project, featured = false, mediaY = 0 }) => {
   const [currentImg, setCurrentImg] = useState(0);
   const currentImageSrc = project.images[currentImg];
-  const isLogoImage = currentImageSrc === '/image-minifragancia.webp';
 
   const nextImg = (e) => {
     e.preventDefault();
@@ -32,7 +31,7 @@ const ProjectVisual = ({ project, featured = false, mediaY = 0 }) => {
             key={currentImageSrc}
             src={currentImageSrc}
             alt={`${project.title} - ${currentImg + 1}`}
-            className={`project-image ${project.imageClass || ''} ${isLogoImage ? 'project-image-logo' : ''}`}
+            className={`project-image ${project.imageClass || ''}`}
             width={project.imgWidth}
             height={project.imgHeight}
             loading="lazy"
@@ -71,8 +70,8 @@ const ALL_PROJECTS = [
     images: ['/mini-chatbot.webp'],
     imgWidth: 923,
     imgHeight: 882,
-    imageClass: 'project-image-bot',
-    frameClass: 'project-visual-frame-bot',
+    imageClass: 'project-img-light',
+    frameClass: 'project-frame-light',
     live: 'https://wa.me/51944228935?text=Hola%20Mini,%20quiero%20consultar%20sobre%20sus%20perfumes%20y%20decants.',
     ctaLabel: 'Ver demo de cliente'
   },
@@ -85,6 +84,8 @@ const ALL_PROJECTS = [
     images: ['/image-minifragancia.webp'],
     imgWidth: 1272,
     imgHeight: 1237,
+    imageClass: 'project-img-light project-img-logo',
+    frameClass: 'project-frame-light',
     live: 'https://www.minifragancia.com/',
     ctaLabel: 'Visitar sitio'
   },
@@ -97,7 +98,8 @@ const ALL_PROJECTS = [
     images: ['/image-vibepass.webp'],
     imgWidth: 1367,
     imgHeight: 1150,
-    imageClass: 'project-image-vibepass',
+    imageClass: 'project-img-contain',
+    frameClass: 'project-frame-vibepass',
     live: 'https://vibepass-one.vercel.app/',
     ctaLabel: 'Ver app QR'
   },
@@ -110,7 +112,8 @@ const ALL_PROJECTS = [
     images: ['/image-hse.webp'],
     imgWidth: 1536,
     imgHeight: 1024,
-    imageClass: 'project-image-hse',
+    imageClass: 'project-img-contain',
+    frameClass: 'project-frame-obsidian',
     live: 'https://app.riskpreventionperu.com/',
     ctaLabel: 'Ver sistema'
   },
@@ -123,7 +126,8 @@ const ALL_PROJECTS = [
     images: ['/image-bowtie.webp'],
     imgWidth: 1536,
     imgHeight: 1024,
-    imageClass: 'project-image-hse',
+    imageClass: 'project-img-contain',
+    frameClass: 'project-frame-obsidian',
     live: 'https://bowtie.riskpreventionperu.com/',
     ctaLabel: 'Ver plataforma SaaS'
   }

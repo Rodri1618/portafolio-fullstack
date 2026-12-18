@@ -101,6 +101,9 @@
   border: 1px solid var(--border-hairline);
   background: var(--bg-elevated);
   box-shadow: var(--mirror-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transition: border-color 0.35s ease, box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -116,6 +119,9 @@
 .project-visual-parallax {
   width: 100%;
   height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   will-change: transform;
 }
 
@@ -128,46 +134,46 @@
 }
 
 .project-showcase-row:hover .project-image {
-  transform: scale(1.025);
+  transform: scale(1.022);
 }
 
-.project-visual-frame-bot {
+/* Pure Neutral Gallery Frames (Apple Hardware & Brand Restraint) */
+.project-frame-light {
   background: #ffffff;
-  padding: 0.65rem 1.15rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 0.9rem 1.35rem;
 }
 
-.project-visual-frame-bot .project-visual-parallax {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.project-image-bot {
+.project-img-light {
   width: auto;
   max-width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.project-image-logo {
-  object-fit: contain;
-  padding: 1.75rem;
-  background-color: #ffffff;
+.project-img-logo {
+  padding: 0.55rem;
 }
 
-.project-image-vibepass {
-  object-fit: contain;
-  padding: 0.9rem;
-  background-color: #07051c;
+.project-frame-vibepass {
+  background: #07051c;
+  padding: 0.75rem;
 }
 
-.project-image-hse {
+.project-frame-obsidian {
+  background: #000000;
+  border-color: rgba(255, 255, 255, 0.11);
+  padding: 0.75rem;
+}
+
+[data-theme='light'] .project-frame-obsidian {
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.project-img-contain {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
   object-fit: contain;
-  padding: 0.9rem;
-  background-color: #05070a;
 }
 
 .project-showcase-body {
@@ -323,27 +329,22 @@
 
   .project-visual-frame,
   .project-visual-featured {
-    aspect-ratio: 16 / 9;
-    border-radius: 14px;
-    box-shadow: none;
+    aspect-ratio: 16 / 10;
+    border-radius: 18px;
+    box-shadow: var(--mirror-shadow);
   }
 
-  [data-theme='light'] .project-visual-frame,
-  [data-theme='light'] .project-visual-featured {
-    box-shadow: none;
+  .project-frame-light {
+    padding: 0.65rem 0.95rem;
   }
 
-  .project-visual-frame-bot {
-    padding: 0.45rem 0.75rem;
+  .project-img-logo {
+    padding: 0.35rem;
   }
 
-  .project-image-logo {
-    padding: 1rem;
-  }
-
-  .project-image-vibepass,
-  .project-image-hse {
-    padding: 0.45rem;
+  .project-frame-vibepass,
+  .project-frame-obsidian {
+    padding: 0.55rem;
   }
 
   .project-showcase-body {

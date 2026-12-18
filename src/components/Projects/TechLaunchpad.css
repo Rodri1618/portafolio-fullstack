@@ -102,8 +102,9 @@
   flex-direction: column;
   background: var(--test-surface-bg);
   border: 1px solid var(--border-hairline);
-  border-radius: 20px;
+  border-radius: 22px;
   overflow: hidden;
+  box-shadow: var(--test-surface-shadow);
 }
 
 .mini-browser-bar {
@@ -2099,11 +2100,11 @@
 
 @media (max-width: 640px) {
   .mini-browser-frame {
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-    margin-bottom: 0.25rem;
+    background: var(--test-surface-bg);
+    border: 1px solid var(--border-hairline);
+    border-radius: 18px;
+    box-shadow: var(--test-surface-shadow);
+    margin-bottom: 0.5rem;
   }
 
   .mini-browser-bar,
@@ -2112,7 +2113,7 @@
   }
 
   .sys-sidebar {
-    padding: 0;
+    padding: 0 0.85rem;
     border-bottom: 1px solid var(--border-hairline);
   }
 
@@ -2126,7 +2127,7 @@
   }
 
   .sys-workspace {
-    padding: 0.9rem 0 0.25rem;
+    padding: 0.95rem 0.95rem 1.05rem;
   }
 
   .sys-view {
