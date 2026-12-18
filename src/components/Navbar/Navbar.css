@@ -16,6 +16,7 @@
   backdrop-filter: var(--glass-blur-strong);
   -webkit-backdrop-filter: var(--glass-blur-strong);
   border-bottom: 1px solid var(--border-hairline);
+  box-shadow: var(--glass-highlight), 0 10px 30px -22px rgba(0, 0, 0, 0.45);
 }
 
 .navbar-container {

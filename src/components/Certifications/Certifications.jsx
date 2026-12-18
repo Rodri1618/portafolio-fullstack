@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, X } from 'lucide-react';
+import { ArrowUpRight, ShieldCheck, X } from 'lucide-react';
 import { FaLinkedin } from 'react-icons/fa';
 import { AppleSection, AppleSequence, AppleItem } from '../Motion/AppleMotion';
 import { APPLE_EASE } from '../../utils/appleMotion';
@@ -75,7 +75,10 @@ const Certifications = () => {
             transition={{ duration: 0.78, delay: 0.08, ease: APPLE_EASE }}
           >
             <div className="cert-degree-copy">
-              <span className="cert-meta-label">{DEGREE.meta}</span>
+              <span className="cert-meta-label cert-meta-verified">
+                <ShieldCheck size={13} aria-hidden="true" />
+                <span>{DEGREE.meta}</span>
+              </span>
               <h3>{DEGREE.title}</h3>
             </div>
             <button

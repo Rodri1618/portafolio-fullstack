@@ -34,6 +34,17 @@
   color: var(--text-muted);
 }
 
+.cert-meta-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.cert-meta-verified svg {
+  color: var(--accent-success);
+  flex-shrink: 0;
+}
+
 .cert-degree-copy h3 {
   font-size: clamp(1.15rem, 2vw, 1.38rem);
   font-weight: 700;

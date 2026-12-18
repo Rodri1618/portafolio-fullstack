@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import NumberFlow from '@number-flow/react';
 import { QRCodeSVG } from 'qrcode.react';
-import { ResponsiveContainer, BarChart, Bar, Cell, XAxis, Tooltip } from 'recharts';
 import { Minus, Plus, ArrowRight, CheckCircle2, Send, ShoppingBag } from 'lucide-react';
 import { SimSequence, SimItem } from '../Motion/AppleMotion';
 import { APPLE_EASE } from '../../utils/appleMotion';
@@ -11,8 +10,8 @@ import { PaymentSuccessCheck } from './PaymentSuccessCheck';
 
 const PAY_COLORS = {
   Yape: '#8b5cf6',
-  Plin: '#06b6d4',
-  Efectivo: '#10b981'
+  Plin: '#0ea5e9',
+  Efectivo: '#30d158'
 };
 
 const DISPATCH_TONE = {
@@ -29,6 +28,7 @@ const DISPATCH_TONE = {
  */
 export default function EmprendedoresSimulator({ pos, screen, onSwitchModule, stopGuide, showNotice }) {
   const [verifiedPay, setVerifiedPay] = useState(null);
+  const [focusedMethod, setFocusedMethod] = useState(null);
   const activeVerifiedPay = screen === 1 ? verifiedPay : null;
 
   const {
@@ -289,11 +289,16 @@ export default function EmprendedoresSimulator({ pos, screen, onSwitchModule, st
   // ================= PANTALLA 2: PEDIDOS Y CAJA DEL DÍA =================
   const latestSale = sales[0];
   const dailyTotal = sales.reduce((sum, r) => sum + r.total, 0);
-  const cashData = ['Yape', 'Plin', 'Efectivo'].map((method) => ({
-    metodo: method,
-    color: PAY_COLORS[method],
-    monto: sales.filter((s) => s.method === method).reduce((sum, s) => sum + s.total, 0)
-  }));
+  const cashData = ['Yape', 'Plin', 'Efectivo'].map((method) => {
+    const monto = sales.filter((s) => s.method === method).reduce((sum, s) => sum + s.total, 0);
+    const pct = dailyTotal > 0 ? Math.round((monto / dailyTotal) * 100) : 0;
+    return {
+      metodo: method,
+      color: PAY_COLORS[method],
+      monto,
+      pct
+    };
+  });
 
   return (
     <div className="sys-view">
@@ -325,29 +330,57 @@ export default function EmprendedoresSimulator({ pos, screen, onSwitchModule, st
           </SimItem>
         )}
 
-        <SimItem className="sys-chart-strip">
-          <div className="sys-micro-label">Ingresos por medio de cobro (S/)</div>
-          <ResponsiveContainer width="100%" height={104}>
-            <BarChart data={cashData} margin={{ top: 6, right: 6, left: 6, bottom: 0 }}>
-              <XAxis dataKey="metodo" tick={{ fontSize: 11, fill: '#7f90ac' }} axisLine={false} tickLine={false} />
-              <Tooltip
-                cursor={{ fill: 'rgba(16, 185, 129, 0.08)' }}
-                formatter={(value) => [`S/ ${value}`, 'Cobrado']}
-                contentStyle={{
-                  background: 'var(--bg-glass-strong)',
-                  border: '1px solid var(--mirror-seam)',
-                  borderRadius: '8px',
-                  fontSize: '11px',
-                  color: 'var(--text-primary)'
-                }}
-              />
-              <Bar dataKey="monto" radius={[6, 6, 0, 0]} animationDuration={560}>
-                {cashData.map((entry) => (
-                  <Cell key={entry.metodo} fill={entry.color} />
-                ))}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
+        <SimItem className="emp-pay-breakdown">
+          <div className="emp-pay-header">
+            <span className="sys-micro-label">Ingresos por medio de cobro</span>
+            <span className="emp-pay-count">{sales.length} cobros</span>
+          </div>
+
+          <div className="emp-pay-track" role="img" aria-label="Distribución proporcional de cobros">
+            {cashData
+              .filter((entry) => entry.monto > 0)
+              .map((entry) => {
+                const isDimmed = focusedMethod && focusedMethod !== entry.metodo;
+                return (
+                  <motion.span
+                    key={entry.metodo}
+                    className="emp-pay-segment"
+                    style={{
+                      backgroundColor: entry.color,
+                      opacity: isDimmed ? 0.34 : 1
+                    }}
+                    initial={{ width: '0%' }}
+                    animate={{ width: `${Math.max(4, (entry.monto / Math.max(1, dailyTotal)) * 100)}%` }}
+                    transition={{ duration: 0.65, ease: APPLE_EASE }}
+                  />
+                );
+              })}
+          </div>
+
+          <div className="emp-pay-rows">
+            {cashData.map((entry) => {
+              const isFocused = focusedMethod === entry.metodo;
+              return (
+                <div
+                  key={entry.metodo}
+                  className={`emp-pay-row ${isFocused ? 'emp-pay-row-active' : ''}`}
+                  onMouseEnter={() => setFocusedMethod(entry.metodo)}
+                  onMouseLeave={() => setFocusedMethod(null)}
+                >
+                  <div className="emp-pay-method">
+                    <span className="emp-pay-dot" style={{ backgroundColor: entry.color }} aria-hidden="true" />
+                    <span className="emp-pay-name">{entry.metodo}</span>
+                  </div>
+                  <div className="emp-pay-figures">
+                    <span className="emp-pay-pct">{entry.pct}%</span>
+                    <strong className="emp-pay-amount">
+                      <NumberFlow value={entry.monto} prefix="S/ " suffix=".00" format={{ useGrouping: true }} />
+                    </strong>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </SimItem>
       </SimSequence>
 

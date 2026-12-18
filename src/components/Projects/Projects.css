@@ -100,7 +100,7 @@
   overflow: hidden;
   border: 1px solid var(--border-hairline);
   background: var(--bg-elevated);
-  box-shadow: var(--mirror-shadow);
+  box-shadow: var(--glass-highlight), var(--mirror-shadow);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -113,7 +113,7 @@
 
 .project-showcase-media:hover .project-visual-frame {
   border-color: var(--border-strong);
-  box-shadow: var(--mirror-shadow-hover);
+  box-shadow: var(--glass-highlight), var(--mirror-shadow-hover);
 }
 
 .project-visual-parallax {
@@ -202,6 +202,7 @@
   border-radius: 50%;
   background: var(--accent-success);
   flex-shrink: 0;
+  animation: appleStatusPulse 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .project-showcase-title {

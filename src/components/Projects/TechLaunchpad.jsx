@@ -342,9 +342,11 @@ const TechLaunchpad = ({ onSelectCategory }) => {
                   >
                     {isSelected && (
                       <motion.span
-                        layoutId="activeIndustryTab"
                         className="launchpad-tab-line"
-                        transition={{ type: 'spring', stiffness: 300, damping: 32 }}
+                        initial={{ opacity: 0, scaleX: 0.35 }}
+                        animate={{ opacity: 1, scaleX: 1 }}
+                        transition={{ duration: 0.26, ease: APPLE_EASE }}
+                        style={{ originX: 0.5 }}
                       />
                     )}
                     <Icon size={15} aria-hidden="true" />
@@ -460,9 +462,9 @@ const TechLaunchpad = ({ onSelectCategory }) => {
                     >
                       {isCurrent && (
                         <motion.span
-                          layoutId="activeSysNavIndicator"
+                          layoutId={`activeSysNav-${active.id}`}
                           className="sys-nav-indicator"
-                          transition={{ type: 'spring', stiffness: 300, damping: 32 }}
+                          transition={{ duration: 0.28, ease: APPLE_EASE }}
                         />
                       )}
                       <ModIcon size={14} aria-hidden="true" />

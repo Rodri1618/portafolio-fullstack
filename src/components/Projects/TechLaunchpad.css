@@ -544,6 +544,8 @@
   font-weight: 600;
   color: var(--text-secondary);
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition:
     transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.22s ease,
@@ -558,16 +560,18 @@
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.sys-action-chip:hover:not(:disabled) {
-  transform: translateY(-1px);
-  border-color: rgba(var(--accent-rgb), 0.44);
-  background: var(--badge-bg);
-  color: var(--accent-primary);
-  box-shadow: 0 6px 14px -8px rgba(var(--accent-rgb), 0.34);
-}
+@media (hover: hover) and (pointer: fine) {
+  .sys-action-chip:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: rgba(var(--accent-rgb), 0.44);
+    background: var(--badge-bg);
+    color: var(--accent-primary);
+    box-shadow: 0 6px 14px -8px rgba(var(--accent-rgb), 0.34);
+  }
 
-.sys-action-chip:hover:not(:disabled) svg {
-  transform: scale(1.1);
+  .sys-action-chip:hover:not(:disabled) svg {
+    transform: scale(1.1);
+  }
 }
 
 .sys-action-chip:disabled {
@@ -1352,21 +1356,24 @@
   font-weight: 600;
   letter-spacing: -0.01em;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   margin-left: auto;
   transition:
-    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.34s ease,
-    border-color 0.3s ease,
-    box-shadow 0.32s ease,
-    opacity 0.28s ease;
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    opacity 0.24s ease;
 }
 
-.sys-primary-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    0 12px 24px -10px rgba(var(--accent-rgb), 0.58);
+@media (hover: hover) and (pointer: fine) {
+  .sys-primary-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.38),
+      0 12px 24px -10px rgba(var(--accent-rgb), 0.58);
+  }
 }
 
 .sys-primary-btn:disabled {
@@ -1390,8 +1397,14 @@
   z-index: 1;
 }
 
-.tx-btn:hover:not(:disabled) .tx-spotlight {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .tx-btn:hover:not(:disabled) .tx-spotlight {
+    opacity: 1;
+  }
+
+  .sys-primary-btn:hover:not(:disabled):not([data-tx-phase='processing']):not([data-tx-phase='success']) .tx-content svg {
+    transform: translateX(2.5px);
+  }
 }
 
 .tx-content {
@@ -1407,10 +1420,6 @@
 .tx-content svg {
   flex-shrink: 0;
   transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.sys-primary-btn:hover:not(:disabled):not([data-tx-phase='processing']):not([data-tx-phase='success']) .tx-content svg {
-  transform: translateX(2.5px);
 }
 
 .tx-spinner-ring {
@@ -1444,10 +1453,9 @@
   z-index: 0;
 }
 
-/* Override colors cleanly during live transaction execution regardless of finish */
+/* Override colors cleanly during live transaction execution while preserving finish geometry */
 .tx-btn.tx-phase-processing,
 [data-btn-fx] .tx-btn.tx-phase-processing {
-  border-radius: 999px !important;
   border-color: rgba(var(--accent-rgb), 0.52) !important;
   background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%) !important;
   color: #ffffff !important;
@@ -1463,7 +1471,6 @@
 
 .tx-btn.tx-phase-success,
 [data-btn-fx] .tx-btn.tx-phase-success {
-  border-radius: 999px !important;
   border-color: rgba(16, 185, 129, 0.65) !important;
   background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
   color: #ffffff !important;
@@ -1825,6 +1832,109 @@
   gap: 0.75rem;
   padding: 0.55rem 0.2rem;
   border-bottom: 1px solid var(--mirror-seam);
+}
+
+/* Ingresos por medio de cobro: barra segmentada + libro tabular estilo Apple Wallet */
+.emp-pay-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+  padding: 0.75rem 0.2rem 0.15rem;
+}
+
+.emp-pay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.emp-pay-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.emp-pay-track {
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  overflow: hidden;
+}
+
+.emp-pay-segment {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: opacity 0.24s ease;
+}
+
+.emp-pay-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.emp-pay-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.42rem 0.25rem;
+  border-bottom: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  transition: background-color 0.22s ease;
+}
+
+.emp-pay-row:last-child {
+  border-bottom: none;
+}
+
+.emp-pay-row-active {
+  background: var(--surface-subtle);
+}
+
+.emp-pay-method {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.emp-pay-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.emp-pay-name {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.emp-pay-figures {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.emp-pay-pct {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.emp-pay-amount {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 /* =========================================================
@@ -2656,6 +2766,8 @@
     border: none;
     background: transparent;
     font-size: 0.84rem;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .launchpad-tab svg {
@@ -2680,6 +2792,8 @@
     padding: 0.62rem 0.2rem;
     font-size: 0.75rem;
     border-bottom: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .sys-nav-active {
@@ -2902,10 +3016,11 @@
 
   .sys-footer-bar {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     text-align: left;
-    gap: 0.65rem;
+    gap: 0.55rem;
     padding-top: 0.55rem;
   }
 

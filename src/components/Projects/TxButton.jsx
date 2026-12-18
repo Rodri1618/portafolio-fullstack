@@ -37,6 +37,7 @@ export function TxButton({
   }, []);
 
   const handlePointerMove = (e) => {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
     const el = btnRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -86,28 +87,27 @@ export function TxButton({
     <motion.button
       ref={btnRef}
       type="button"
-      layout={!prefersReduced}
       data-tx-phase={phase}
       disabled={disabled}
       onClick={handleClick}
       onPointerMove={handlePointerMove}
       whileTap={prefersReduced || disabled ? undefined : { scale: 0.97 }}
-      transition={{ layout: { type: 'spring', stiffness: 250, damping: 28, mass: 1 }, duration: 0.34 }}
+      transition={{ duration: 0.2, ease: APPLE_EASE }}
       className={`${baseClass} tx-btn ${phaseClass} ${className}`.trim()}
     >
       <span className="tx-spotlight" aria-hidden="true" />
       {phase === 'success' && <span className="tx-ripple" aria-hidden="true" />}
       {phase === 'processing' && <span className="tx-progress-track" aria-hidden="true" />}
 
-      <AnimatePresence mode="popLayout" initial={false}>
+      <AnimatePresence mode="wait" initial={false}>
         {phase === 'idle' && (
           <motion.span
             key="idle"
             className="tx-content"
-            initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+            initial={prefersReduced ? false : { opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.28, ease: APPLE_EASE }}
+            exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.18, ease: APPLE_EASE }}
           >
             <span>{label}</span>
             {icon}
@@ -118,10 +118,10 @@ export function TxButton({
           <motion.span
             key="processing"
             className="tx-content"
-            initial={prefersReduced ? false : { opacity: 0, y: 6, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={prefersReduced ? undefined : { opacity: 0, y: -6, scale: 0.96 }}
-            transition={{ duration: 0.3, ease: APPLE_EASE }}
+            initial={prefersReduced ? false : { opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.18, ease: APPLE_EASE }}
           >
             <span className="tx-spinner-ring" aria-hidden="true" />
             <span>{processingLabel}</span>
@@ -132,10 +132,10 @@ export function TxButton({
           <motion.span
             key="success"
             className="tx-content"
-            initial={prefersReduced ? false : { opacity: 0, scale: 0.9 }}
+            initial={prefersReduced ? false : { opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={prefersReduced ? undefined : { opacity: 0, scale: 0.94 }}
-            transition={{ duration: 0.36, ease: APPLE_EASE }}
+            exit={prefersReduced ? undefined : { opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.22, ease: APPLE_EASE }}
           >
             <svg
               className="tx-check-svg"
