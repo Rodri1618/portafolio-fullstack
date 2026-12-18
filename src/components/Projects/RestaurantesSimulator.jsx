@@ -5,6 +5,8 @@ import NumberFlow from '@number-flow/react';
 import { ArrowRight, CheckCircle2, Clock, BellRing, Minus, Plus } from 'lucide-react';
 import { SimSequence, SimItem } from '../Motion/AppleMotion';
 import { APPLE_EASE } from '../../utils/appleMotion';
+import { TxButton } from './TxButton';
+import { PaymentSuccessCheck } from './PaymentSuccessCheck';
 
 /**
  * Unique Peruvian Restaurant simulator:
@@ -65,7 +67,7 @@ export default function RestaurantesSimulator({ sim, screen, onSwitchModule, sto
           </div>
         </div>
 
-        <SimSequence className="emp-store-grid" stagger={0.085}>
+        <SimSequence className="emp-store-grid" stagger={0.12}>
           {menu.map((dish) => {
             const qty = orderMap[dish.id] || 0;
             return (
@@ -116,11 +118,13 @@ export default function RestaurantesSimulator({ sim, screen, onSwitchModule, sto
               <NumberFlow value={subtotal} prefix="S/ " suffix=".00" />
             </strong>
           </span>
-          <button
-            type="button"
-            className="sys-primary-btn"
+          <TxButton
+            label="Enviar a cocina"
+            processingLabel="Enviando comanda..."
+            successLabel="¡En cocina!"
+            icon={<ArrowRight size={13} />}
             disabled={totalItems === 0}
-            onClick={() => {
+            onAction={() => {
               stopGuide();
               const sent = sendToKitchen();
               if (sent) {
@@ -128,10 +132,7 @@ export default function RestaurantesSimulator({ sim, screen, onSwitchModule, sto
                 onSwitchModule(1);
               }
             }}
-          >
-            <span>Enviar a cocina</span>
-            <ArrowRight size={13} />
-          </button>
+          />
         </div>
       </div>
     );
@@ -149,7 +150,7 @@ export default function RestaurantesSimulator({ sim, screen, onSwitchModule, sto
           </span>
         </div>
 
-        <SimSequence className="rest-kds-stages" role="tablist" ariaLabel="Estado en cocina" stagger={0.07}>
+        <SimSequence className="rest-kds-stages" role="tablist" ariaLabel="Estado en cocina" stagger={0.1}>
           {stages.map((label, idx) => {
             const isCurrent = idx === kitchenStep;
             const isDone = idx < kitchenStep;
@@ -172,7 +173,7 @@ export default function RestaurantesSimulator({ sim, screen, onSwitchModule, sto
           })}
         </SimSequence>
 
-        <SimSequence className="sys-list" stagger={0.08} delay={0.08}>
+        <SimSequence className="sys-list" stagger={0.11} delay={0.08}>
           {activeDishes.map((dish) => {
             const qty = orderMap[dish.id] || 0;
             const isPlated = Boolean(platedMap[dish.id]) || kitchenStep === 2;
@@ -197,21 +198,22 @@ export default function RestaurantesSimulator({ sim, screen, onSwitchModule, sto
         </SimSequence>
 
         <div className="sys-footer-bar">
-          <button
-            type="button"
-            className="sys-action-chip"
-            onClick={() => {
+          <TxButton
+            variant="chip"
+            label="Avanzar estado"
+            transact={false}
+            onAction={() => {
               stopGuide();
               const next = advanceKitchen();
               showNotice(`Cocina · ${activeTable}: ${next}`);
             }}
-          >
-            <span>Avanzar estado</span>
-          </button>
-          <button type="button" className="sys-primary-btn" onClick={() => onSwitchModule(2)}>
-            <span>Dividir cuenta</span>
-            <ArrowRight size={13} />
-          </button>
+          />
+          <TxButton
+            label="Dividir cuenta"
+            icon={<ArrowRight size={13} />}
+            transact={false}
+            onAction={() => onSwitchModule(2)}
+          />
         </div>
       </div>
     );
@@ -238,15 +240,35 @@ export default function RestaurantesSimulator({ sim, screen, onSwitchModule, sto
         </AnimatePresence>
       </div>
 
-      <SimSequence className="sys-pass-panel" stagger={0.09}>
-        <SimItem className="sys-qr-frame">
-          <QRCodeSVG
-            value={restQrValue}
-            size={84}
-            bgColor="#ffffff"
-            fgColor="#0f172a"
-            level="M"
-          />
+      <SimSequence className="sys-pass-panel" stagger={0.12}>
+        <SimItem>
+          <AnimatePresence mode="wait">
+            {paid ? (
+              <PaymentSuccessCheck
+                key="rest-paid"
+                compact
+                caption="Pago verificado"
+                amount={`S/ ${grandTotal}.00`}
+              />
+            ) : (
+              <motion.div
+                key="rest-qr"
+                className="sys-qr-frame"
+                initial={{ opacity: 0.9, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.34, ease: APPLE_EASE }}
+              >
+                <QRCodeSVG
+                  value={restQrValue}
+                  size={84}
+                  bgColor="#ffffff"
+                  fgColor="#0f172a"
+                  level="M"
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </SimItem>
 
         <SimItem className="sys-pass-details">
@@ -314,21 +336,26 @@ export default function RestaurantesSimulator({ sim, screen, onSwitchModule, sto
       </SimSequence>
 
       <div className="sys-footer-bar">
-        <button
-          type="button"
-          className="sys-action-chip"
-          onClick={() => {
+        <TxButton
+          variant="chip"
+          label="Llamar mozo"
+          processingLabel="Avisando..."
+          successLabel="Mozo en camino"
+          holdSuccess
+          icon={<BellRing size={12} />}
+          onAction={() => {
             stopGuide();
             showNotice(`Mozo en camino a ${activeTable}`, 'info');
           }}
-        >
-          <BellRing size={12} />
-          <span>Llamar mozo</span>
-        </button>
-        <button
-          type="button"
-          className="sys-primary-btn"
-          onClick={() => {
+        />
+        <TxButton
+          label={paid ? 'Nueva ronda' : 'Confirmar pago'}
+          processingLabel="Cobrando..."
+          successLabel="¡Cuenta pagada!"
+          transact={!paid}
+          holdSuccess
+          icon={paid ? <ArrowRight size={13} /> : <CheckCircle2 size={13} />}
+          onAction={() => {
             stopGuide();
             if (!paid) {
               setPaid(true);
@@ -337,10 +364,7 @@ export default function RestaurantesSimulator({ sim, screen, onSwitchModule, sto
               onSwitchModule(0);
             }
           }}
-        >
-          <span>{paid ? 'Nueva ronda' : 'Confirmar pago'}</span>
-          {paid ? <ArrowRight size={13} /> : <CheckCircle2 size={13} />}
-        </button>
+        />
       </div>
     </div>
   );

@@ -46,6 +46,12 @@ import { useRestauranteSim } from './useRestauranteSim';
 import { useLogisticaSim } from './useLogisticaSim';
 import './TechLaunchpad.css';
 
+const BTN_PRESETS = [
+  { id: 'capsula', label: 'Cápsula' },
+  { id: 'cristal', label: 'Cristal' },
+  { id: 'sobrio', label: 'Sobrio' }
+];
+
 const ClinicasSimulator = lazy(() => import('./ClinicasSimulator'));
 const InmobiliariaSimulator = lazy(() => import('./InmobiliariaSimulator'));
 const RestaurantesSimulator = lazy(() => import('./RestaurantesSimulator'));
@@ -154,6 +160,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
   const [industryId, setIndustryId] = useState('emprendedores');
   const [screen, setScreen] = useState(0);
   const [autoGuide, setAutoGuide] = useState(true);
+  const [btnPreset, setBtnPreset] = useState('capsula');
   const [notice, setNotice] = useState(null);
   const noticeTimerRef = useRef(null);
 
@@ -162,7 +169,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
     setNotice((prev) => ({ id: (prev?.id || 0) + 1, text, tone }));
     noticeTimerRef.current = setTimeout(() => {
       setNotice(null);
-    }, 2600);
+    }, 3400);
   };
 
   useEffect(() => {
@@ -192,7 +199,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
     if (!autoGuide || !isInView || prefersReduced) return;
     const timer = setInterval(() => {
       setScreen((prev) => (prev + 1) % 3);
-    }, 4400);
+    }, 6400);
     return () => clearInterval(timer);
   }, [autoGuide, isInView, prefersReduced, industryId]);
 
@@ -337,7 +344,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
                       <motion.span
                         layoutId="activeIndustryTab"
                         className="launchpad-tab-line"
-                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        transition={{ type: 'spring', stiffness: 300, damping: 32 }}
                       />
                     )}
                     <Icon size={15} aria-hidden="true" />
@@ -354,11 +361,41 @@ const TechLaunchpad = ({ onSelectCategory }) => {
           </div>
 
           {/* Workbench Abierto sin Marco de Tarjeta */}
-          <div className="mini-browser-frame">
+          <div className="mini-browser-frame" data-btn-fx={btnPreset}>
             <div className="mini-browser-bar">
               <div className="browser-url-pill">
                 <Lock size={11} className="url-lock-icon" aria-hidden="true" />
                 <span>{active.url}</span>
+              </div>
+
+              <div className="btn-fx-bar" role="group" aria-label="Acabado de botones">
+                <span className="btn-fx-caption">Acabado:</span>
+                <div className="btn-fx-tabs">
+                  {BTN_PRESETS.map((preset) => {
+                    const isOn = btnPreset === preset.id;
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        aria-pressed={isOn}
+                        onClick={() => {
+                          setBtnPreset(preset.id);
+                          showNotice(`Acabado ${preset.label}`, 'info');
+                        }}
+                        className={`btn-fx-tab ${isOn ? 'btn-fx-active' : ''}`}
+                      >
+                        {isOn && (
+                          <motion.span
+                            layoutId="activeBtnFxLine"
+                            className="btn-fx-line"
+                            transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+                          />
+                        )}
+                        <span>{preset.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               <label className="radix-switch-label">
@@ -377,7 +414,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
         <div className="browser-test-progress" aria-hidden="true">
           <motion.span
             animate={{ width: `${((screen + 1) / 3) * 100}%` }}
-            transition={{ duration: 0.45, ease: APPLE_EASE }}
+            transition={{ duration: 0.68, ease: APPLE_EASE }}
           />
         </div>
 
@@ -385,10 +422,10 @@ const TechLaunchpad = ({ onSelectCategory }) => {
           <motion.div
             key={active.id}
             className="mini-system-shell"
-            initial={{ opacity: 0, scale: 0.99 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.99 }}
-            transition={{ duration: 0.28, ease: APPLE_EASE }}
+            initial={{ opacity: 0, y: 10, scale: 0.992 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.992 }}
+            transition={{ duration: 0.46, ease: APPLE_EASE }}
           >
             {/* Columna izquierda: Foto limpia + Pasos 1-2-3 */}
             <aside className="sys-sidebar">
@@ -396,7 +433,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
                 className="sys-photo-box"
                 initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.42, ease: APPLE_EASE }}
+                transition={{ duration: 0.62, ease: APPLE_EASE }}
               >
                 <img
                   src={active.photo}
@@ -425,7 +462,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
                         <motion.span
                           layoutId="activeSysNavIndicator"
                           className="sys-nav-indicator"
-                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                          transition={{ type: 'spring', stiffness: 300, damping: 32 }}
                         />
                       )}
                       <ModIcon size={14} aria-hidden="true" />
@@ -451,10 +488,10 @@ const TechLaunchpad = ({ onSelectCategory }) => {
                     role="status"
                     aria-live="polite"
                     onClick={() => setNotice(null)}
-                    initial={{ opacity: 0, y: -6, scale: 0.97 }}
+                    initial={{ opacity: 0, y: -8, scale: 0.96 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -4, scale: 0.97 }}
-                    transition={{ duration: 0.22, ease: APPLE_EASE }}
+                    exit={{ opacity: 0, y: -6, scale: 0.96 }}
+                    transition={{ duration: 0.34, ease: APPLE_EASE }}
                   >
                     {notice.tone === 'info' ? (
                       <Info size={14} className="sys-toast-icon" />
@@ -469,10 +506,10 @@ const TechLaunchpad = ({ onSelectCategory }) => {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`${active.id}-${screen}`}
-                  initial={{ opacity: 0, y: 12, scale: 0.988 }}
+                  initial={{ opacity: 0, y: 16, scale: 0.988 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -8, scale: 0.99 }}
-                  transition={{ duration: 0.34, ease: APPLE_EASE }}
+                  exit={{ opacity: 0, y: -10, scale: 0.99 }}
+                  transition={{ duration: 0.48, ease: APPLE_EASE }}
                   className="sys-workspace-inner"
                 >
                   {renderWorkspace()}

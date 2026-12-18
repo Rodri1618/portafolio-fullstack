@@ -7,6 +7,7 @@ import { ArrowRight, Send, Building2 } from 'lucide-react';
 import { VISIT_SLOTS } from './useInmobiliariaSim';
 import { SimSequence, SimItem } from '../Motion/AppleMotion';
 import { APPLE_EASE } from '../../utils/appleMotion';
+import { TxButton } from './TxButton';
 
 /**
  * Clean, buyer-first Peruvian Real Estate simulator:
@@ -46,7 +47,7 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
           </span>
         </div>
 
-        <SimSequence className="emp-store-grid" stagger={0.085}>
+        <SimSequence className="emp-store-grid" stagger={0.12}>
           {units.map((unit) => {
             const isSelected = unit.id === unitId;
             return (
@@ -88,10 +89,12 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
               <NumberFlow value={activeUnit.price} prefix="$" format={{ useGrouping: true }} />
             </strong>
           </span>
-          <button type="button" className="sys-primary-btn" onClick={() => onSwitchModule(1)}>
-            <span>Simular cuota</span>
-            <ArrowRight size={13} />
-          </button>
+          <TxButton
+            label="Simular cuota"
+            icon={<ArrowRight size={13} />}
+            transact={false}
+            onAction={() => onSwitchModule(1)}
+          />
         </div>
       </div>
     );
@@ -136,7 +139,7 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
           </div>
         </div>
 
-        <SimSequence className="sys-finance-grid" stagger={0.09}>
+        <SimSequence className="sys-finance-grid" stagger={0.12}>
           <SimItem className="sys-sliders-col">
             <div className="sys-slider-block">
               <div className="sys-slider-head">
@@ -228,18 +231,17 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
 
         <div className="sys-footer-bar">
           <span className="sys-hint">Desliza para simular al instante</span>
-          <button
-            type="button"
-            className="sys-primary-btn"
-            onClick={() => {
+          <TxButton
+            label="Agendar visita"
+            processingLabel="Generando pase..."
+            successLabel="¡Visita agendada!"
+            icon={<ArrowRight size={13} />}
+            onAction={() => {
               stopGuide();
               showNotice(`Evaluación guardada · ${activeUnit.shortLabel}`);
               onSwitchModule(2);
             }}
-          >
-            <span>Agendar visita</span>
-            <ArrowRight size={13} />
-          </button>
+          />
         </div>
       </div>
     );
@@ -271,7 +273,7 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
         </div>
       </div>
 
-      <SimSequence className="sys-pass-panel" stagger={0.09}>
+      <SimSequence className="sys-pass-panel" stagger={0.12}>
         <SimItem>
           <AnimatePresence mode="wait">
             <motion.div
@@ -315,22 +317,25 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
       </SimSequence>
 
       <div className="sys-footer-bar">
-        <button
-          type="button"
-          className="sys-action-chip"
-          onClick={() => {
+        <TxButton
+          variant="chip"
+          label={waSent ? 'Pase enviado ✓' : 'Enviar pase WhatsApp'}
+          processingLabel="Enviando..."
+          successLabel="Pase enviado"
+          holdSuccess
+          icon={<Send size={12} />}
+          onAction={() => {
             stopGuide();
             setWaSent(true);
             showNotice(`Pase de visita (${activeUnit.shortLabel}) enviado por WhatsApp`);
           }}
-        >
-          <Send size={12} />
-          <span>{waSent ? 'Pase enviado ✓' : 'Enviar pase WhatsApp'}</span>
-        </button>
-        <button type="button" className="sys-primary-btn" onClick={() => onSwitchModule(0)}>
-          <span>Ver departamentos</span>
-          <ArrowRight size={13} />
-        </button>
+        />
+        <TxButton
+          label="Ver departamentos"
+          icon={<ArrowRight size={13} />}
+          transact={false}
+          onAction={() => onSwitchModule(0)}
+        />
       </div>
     </div>
   );

@@ -4,6 +4,7 @@ import NumberFlow from '@number-flow/react';
 import { ArrowRight, CheckCircle2, Send, Truck, MapPin } from 'lucide-react';
 import { SimSequence, SimItem } from '../Motion/AppleMotion';
 import { APPLE_EASE } from '../../utils/appleMotion';
+import { TxButton } from './TxButton';
 
 const SignaturePadField = lazy(() => import('./SignaturePadField'));
 const LimaGeoMap = lazy(() => import('../Solutions/LimaGeoMap'));
@@ -45,7 +46,7 @@ export default function LogisticaSimulator({ sim, screen, onSwitchModule, stopGu
           </span>
         </div>
 
-        <SimSequence className="log-fleet-grid" stagger={0.085}>
+        <SimSequence className="log-fleet-grid" stagger={0.12}>
           {shipments.map((s) => {
             const isSel = s.id === selectedShipId;
             return (
@@ -110,10 +111,12 @@ export default function LogisticaSimulator({ sim, screen, onSwitchModule, stopGu
           <span className="sys-hint sys-hint-keep">
             Elegido: <strong>#{activeShip.id} · {activeShip.route}</strong>
           </span>
-          <button type="button" className="sys-primary-btn" onClick={() => onSwitchModule(1)}>
-            <span>Seguir GPS</span>
-            <ArrowRight size={13} />
-          </button>
+          <TxButton
+            label="Seguir GPS"
+            icon={<ArrowRight size={13} />}
+            transact={false}
+            onAction={() => onSwitchModule(1)}
+          />
         </div>
       </div>
     );
@@ -130,7 +133,7 @@ export default function LogisticaSimulator({ sim, screen, onSwitchModule, stopGu
           </span>
         </div>
 
-        <SimSequence stagger={0.09}>
+        <SimSequence stagger={0.12}>
           <SimItem className="app-gps-nodes">
             <span className="gps-stop gps-stop-done">Almacén</span>
             <span className={`gps-stop ${activeShip.progress < 100 ? 'gps-stop-active' : 'gps-stop-done'}`}>
@@ -152,22 +155,23 @@ export default function LogisticaSimulator({ sim, screen, onSwitchModule, stopGu
         </SimSequence>
 
         <div className="sys-footer-bar">
-          <button
-            type="button"
-            className="sys-action-chip"
-            onClick={() => {
+          <TxButton
+            variant="chip"
+            label="Avanzar tramo"
+            transact={false}
+            icon={<MapPin size={12} />}
+            onAction={() => {
               stopGuide();
               const pct = advanceRoute();
               showNotice(`Envío #${activeShip.id}: avance al ${pct}%`);
             }}
-          >
-            <MapPin size={12} />
-            <span>Avanzar tramo</span>
-          </button>
-          <button type="button" className="sys-primary-btn" onClick={() => onSwitchModule(2)}>
-            <span>Capturar firma</span>
-            <ArrowRight size={13} />
-          </button>
+          />
+          <TxButton
+            label="Capturar firma"
+            icon={<ArrowRight size={13} />}
+            transact={false}
+            onAction={() => onSwitchModule(2)}
+          />
         </div>
       </div>
     );
@@ -197,35 +201,38 @@ export default function LogisticaSimulator({ sim, screen, onSwitchModule, stopGu
       </motion.div>
 
       <div className="sys-footer-bar">
-        <button
-          type="button"
-          className="sys-action-chip"
-          onClick={() => {
+        <TxButton
+          variant="chip"
+          label="Enviar constancia"
+          processingLabel="Enviando..."
+          successLabel="Constancia lista"
+          holdSuccess
+          icon={<Send size={12} />}
+          onAction={() => {
             stopGuide();
             showNotice(`Constancia ${activeShip.guide} lista para WhatsApp`, 'info');
           }}
-        >
-          <Send size={12} />
-          <span>Enviar constancia</span>
-        </button>
+        />
 
-        <button
-          type="button"
-          className="sys-primary-btn"
-          onClick={() => {
+        <TxButton
+          label="Confirmar entrega"
+          processingLabel="Registrando POD..."
+          successLabel="¡Entregado!"
+          icon={<CheckCircle2 size={13} />}
+          beforeAction={() => {
             stopGuide();
             if (!hasSignature) {
               showNotice('Dibuja una firma rápida en el recuadro blanco', 'info');
-              return;
+              return false;
             }
+            return true;
+          }}
+          onAction={() => {
             markDelivered();
             showNotice(`Envío #${selectedShipId} entregado con firma registrada`);
             onSwitchModule(0);
           }}
-        >
-          <CheckCircle2 size={13} />
-          <span>Confirmar entrega</span>
-        </button>
+        />
       </div>
     </div>
   );

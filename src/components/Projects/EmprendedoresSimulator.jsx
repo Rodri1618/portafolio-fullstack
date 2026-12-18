@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import NumberFlow from '@number-flow/react';
 import { QRCodeSVG } from 'qrcode.react';
@@ -5,6 +6,8 @@ import { ResponsiveContainer, BarChart, Bar, Cell, XAxis, Tooltip } from 'rechar
 import { Minus, Plus, ArrowRight, CheckCircle2, Send, ShoppingBag } from 'lucide-react';
 import { SimSequence, SimItem } from '../Motion/AppleMotion';
 import { APPLE_EASE } from '../../utils/appleMotion';
+import { TxButton } from './TxButton';
+import { PaymentSuccessCheck } from './PaymentSuccessCheck';
 
 const PAY_COLORS = {
   Yape: '#8b5cf6',
@@ -25,6 +28,9 @@ const DISPATCH_TONE = {
  * 3. Live order tracking + Recharts daily register summary
  */
 export default function EmprendedoresSimulator({ pos, screen, onSwitchModule, stopGuide, showNotice }) {
+  const [verifiedPay, setVerifiedPay] = useState(null);
+  const activeVerifiedPay = screen === 1 ? verifiedPay : null;
+
   const {
     products,
     cart,
@@ -57,7 +63,7 @@ export default function EmprendedoresSimulator({ pos, screen, onSwitchModule, st
           </span>
         </div>
 
-        <SimSequence className="emp-store-grid" stagger={0.085}>
+        <SimSequence className="emp-store-grid" stagger={0.12}>
           {products.map((prod) => {
             const qty = cart[prod.id] || 0;
             const remaining = Math.max(0, prod.stock - qty);
@@ -110,15 +116,13 @@ export default function EmprendedoresSimulator({ pos, screen, onSwitchModule, st
               <NumberFlow value={subtotal} prefix="S/ " suffix=".00" />
             </strong>
           </span>
-          <button
-            type="button"
-            className="sys-primary-btn"
+          <TxButton
+            label="Ir a Yape / Plin"
+            icon={<ArrowRight size={13} />}
+            transact={false}
             disabled={itemsCount === 0}
-            onClick={() => onSwitchModule(1)}
-          >
-            <span>Ir a Yape / Plin</span>
-            <ArrowRight size={13} />
-          </button>
+            onAction={() => onSwitchModule(1)}
+          />
         </div>
       </div>
     );
@@ -152,24 +156,41 @@ export default function EmprendedoresSimulator({ pos, screen, onSwitchModule, st
           </div>
         </div>
 
-        <SimSequence className="emp-checkout-grid" stagger={0.09}>
+        <SimSequence className="emp-checkout-grid" stagger={0.12}>
           <SimItem className="emp-pay-visual">
             <AnimatePresence mode="wait">
-              <motion.div
-                key={payMethod}
-                className={`emp-wallet-frame ${payMethod === 'Plin' ? 'wallet-plin' : 'wallet-yape'}`}
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.24, ease: APPLE_EASE }}
-              >
-                <div className="sys-qr-frame">
-                  <QRCodeSVG value={qrPayload} size={82} bgColor="#ffffff" fgColor="#0f172a" level="M" />
-                </div>
-                <span className="emp-wallet-tag">
-                  {payMethod} · S/ {total}.00
-                </span>
-              </motion.div>
+              {activeVerifiedPay ? (
+                <motion.div
+                  key="emp-paid"
+                  className="emp-wallet-frame wallet-verified"
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.94 }}
+                  transition={{ duration: 0.36, ease: APPLE_EASE }}
+                >
+                  <PaymentSuccessCheck
+                    compact
+                    caption={`${activeVerifiedPay.method} verificado`}
+                    amount={`S/ ${activeVerifiedPay.total}.00`}
+                  />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key={payMethod}
+                  className={`emp-wallet-frame ${payMethod === 'Plin' ? 'wallet-plin' : 'wallet-yape'}`}
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.34, ease: APPLE_EASE }}
+                >
+                  <div className="sys-qr-frame">
+                    <QRCodeSVG value={qrPayload} size={82} bgColor="#ffffff" fgColor="#0f172a" level="M" />
+                  </div>
+                  <span className="emp-wallet-tag">
+                    {payMethod} · S/ {total}.00
+                  </span>
+                </motion.div>
+              )}
             </AnimatePresence>
           </SimItem>
 
@@ -218,40 +239,47 @@ export default function EmprendedoresSimulator({ pos, screen, onSwitchModule, st
         </SimSequence>
 
         <div className="sys-footer-bar">
-          <button
-            type="button"
-            className="sys-action-chip"
+          <TxButton
+            variant="chip"
+            label="Enviar por WhatsApp"
+            processingLabel="Preparando..."
+            successLabel="Listo ✓"
+            holdSuccess
+            icon={<Send size={12} />}
             disabled={!hasBag}
-            onClick={() => {
+            onAction={() => {
               stopGuide();
               showNotice(`Pedido #${orderSeq} (${shippingLabel}) listo para WhatsApp`, 'info');
             }}
-          >
-            <Send size={12} />
-            <span>Enviar por WhatsApp</span>
-          </button>
+          />
 
           {hasBag ? (
-            <button
-              type="button"
-              className="sys-primary-btn"
-              onClick={() => {
+            <TxButton
+              label={`Confirmar ${payMethod}`}
+              processingLabel={`Validando ${payMethod}...`}
+              successLabel="¡Pagado!"
+              successMs={1750}
+              icon={<CheckCircle2 size={13} />}
+              onSuccess={() => {
                 stopGuide();
+                setVerifiedPay({ method: payMethod, total });
+              }}
+              onAction={() => {
+                setVerifiedPay(null);
                 const res = confirmSale();
                 if (res) {
                   showNotice(`${res.method} de S/ ${res.total}.00 confirmado · Stock descontado`);
                   onSwitchModule(2);
                 }
               }}
-            >
-              <CheckCircle2 size={13} />
-              <span>Confirmar {payMethod}</span>
-            </button>
+            />
           ) : (
-            <button type="button" className="sys-primary-btn" onClick={() => onSwitchModule(0)}>
-              <span>Elegir productos</span>
-              <ArrowRight size={13} />
-            </button>
+            <TxButton
+              label="Elegir productos"
+              icon={<ArrowRight size={13} />}
+              transact={false}
+              onAction={() => onSwitchModule(0)}
+            />
           )}
         </div>
       </div>
@@ -276,7 +304,7 @@ export default function EmprendedoresSimulator({ pos, screen, onSwitchModule, st
         </strong>
       </div>
 
-      <SimSequence stagger={0.09}>
+      <SimSequence stagger={0.12}>
         {latestSale && (
           <SimItem className="emp-latest-order">
             <div className="sys-row-main">
@@ -325,10 +353,12 @@ export default function EmprendedoresSimulator({ pos, screen, onSwitchModule, st
 
       <div className="sys-footer-bar">
         <span className="sys-hint">Stock y caja sincronizados</span>
-        <button type="button" className="sys-primary-btn" onClick={() => onSwitchModule(0)}>
-          <span>Nueva venta</span>
-          <ArrowRight size={13} />
-        </button>
+        <TxButton
+          label="Nueva venta"
+          icon={<ArrowRight size={13} />}
+          transact={false}
+          onAction={() => onSwitchModule(0)}
+        />
       </div>
     </div>
   );

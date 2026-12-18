@@ -8,6 +8,7 @@ import * as Switch from '@radix-ui/react-switch';
 import { ArrowRight, Clock, MessageCircle, Send, ShieldCheck } from 'lucide-react';
 import { SimSequence, SimItem } from '../Motion/AppleMotion';
 import { APPLE_EASE } from '../../utils/appleMotion';
+import { TxButton } from './TxButton';
 
 const CHECKIN_TONE = {
   Confirmada: 'tone-green',
@@ -59,7 +60,7 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
           </span>
         </div>
 
-        <SimSequence className="emp-store-grid cli-doctors-grid" stagger={0.085}>
+        <SimSequence className="emp-store-grid cli-doctors-grid" stagger={0.12}>
           {doctors.map((doc) => {
             const isSelected = doc.id === doctorId;
             return (
@@ -95,10 +96,12 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
               <NumberFlow value={fee} prefix="S/ " suffix=".00" />
             </strong>
           </span>
-          <button type="button" className="sys-primary-btn" onClick={() => onSwitchModule(1)}>
-            <span>Elegir horario</span>
-            <ArrowRight size={13} />
-          </button>
+          <TxButton
+            label="Elegir horario"
+            icon={<ArrowRight size={13} />}
+            transact={false}
+            onAction={() => onSwitchModule(1)}
+          />
         </div>
       </div>
     );
@@ -113,7 +116,7 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
           <span className="sys-hint">{formattedDate} · {selectedTime}</span>
         </div>
 
-        <SimSequence className="sys-calendar-layout" stagger={0.09}>
+        <SimSequence className="sys-calendar-layout" stagger={0.12}>
           <SimItem className="sys-daypicker-wrap">
             <DayPicker
               mode="single"
@@ -228,19 +231,18 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
               <NumberFlow value={fee} prefix="S/ " suffix=".00" />
             </strong>
           </span>
-          <button
-            type="button"
-            className="sys-primary-btn"
-            onClick={() => {
+          <TxButton
+            label="Confirmar cita"
+            processingLabel="Reservando horario..."
+            successLabel="¡Cita confirmada!"
+            icon={<ArrowRight size={13} />}
+            onAction={() => {
               stopGuide();
               const res = confirmBooking();
               showNotice(`Cita ${res.code} confirmada · ${res.date} ${res.time}`);
               onSwitchModule(2);
             }}
-          >
-            <span>Confirmar cita</span>
-            <ArrowRight size={13} />
-          </button>
+          />
         </div>
       </div>
     );
@@ -273,7 +275,7 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
         </AnimatePresence>
       </div>
 
-      <SimSequence className="cli-pass-board" stagger={0.09}>
+      <SimSequence className="cli-pass-board" stagger={0.12}>
         <SimItem className="cli-pass-qr-col">
           <div className="sys-qr-frame">
             <QRCodeSVG
@@ -328,22 +330,25 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
       </SimSequence>
 
       <div className="sys-footer-bar">
-        <button
-          type="button"
-          className="sys-action-chip"
-          onClick={() => {
+        <TxButton
+          variant="chip"
+          label={waSent ? 'Pase enviado ✓' : 'Enviar por WhatsApp'}
+          processingLabel="Enviando pase..."
+          successLabel="Pase enviado"
+          holdSuccess
+          icon={<Send size={12} />}
+          onAction={() => {
             stopGuide();
             setWaSent(true);
             showNotice(`Pase #${bookingCode} enviado por WhatsApp`);
           }}
-        >
-          <Send size={12} />
-          <span>{waSent ? 'Pase enviado ✓' : 'Enviar por WhatsApp'}</span>
-        </button>
-        <button type="button" className="sys-primary-btn" onClick={() => onSwitchModule(0)}>
-          <span>Nueva reserva</span>
-          <ArrowRight size={13} />
-        </button>
+        />
+        <TxButton
+          label="Nueva reserva"
+          icon={<ArrowRight size={13} />}
+          transact={false}
+          onAction={() => onSwitchModule(0)}
+        />
       </div>
     </div>
   );

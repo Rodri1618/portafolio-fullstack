@@ -43,7 +43,7 @@ export const appleItemVariants = {
   }
 };
 
-export const simSequenceVariants = (stagger = 0.11, delay = 0.06) => ({
+export const simSequenceVariants = (stagger = 0.13, delay = 0.08) => ({
   hidden: {},
   visible: {
     transition: {
@@ -56,15 +56,15 @@ export const simSequenceVariants = (stagger = 0.11, delay = 0.06) => ({
 export const simItemVariants = {
   hidden: {
     opacity: 0,
-    y: 16,
-    scale: 0.975
+    y: 18,
+    scale: 0.984
   },
   visible: {
     opacity: 1,
     y: 0,
     scale: 1,
     transition: {
-      duration: 0.62,
+      duration: 0.78,
       ease: APPLE_EASE
     }
   }
