@@ -84,10 +84,11 @@ const Certifications = () => {
             <button
               type="button"
               className="cert-text-action"
+              aria-label={`Ver título: ${DEGREE.title}`}
               onClick={() => setActiveDoc(DEGREE)}
             >
-              <span>Ver título</span>
-              <ArrowUpRight size={14} aria-hidden="true" />
+              <span className="cert-action-label">Ver título</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
             </button>
           </motion.div>
 
@@ -105,11 +106,12 @@ const Certifications = () => {
                 <h4>{cert.title}</h4>
                 <button
                   type="button"
-                  className="cert-text-action"
+                  className="cert-text-action cert-col-action"
+                  aria-label={`Ver credencial: ${cert.title}`}
                   onClick={() => setActiveDoc(cert)}
                 >
-                  <span>Ver credencial</span>
-                  <ArrowUpRight size={14} aria-hidden="true" />
+                  <span className="cert-action-label">Ver credencial</span>
+                  <ArrowUpRight size={15} aria-hidden="true" />
                 </button>
               </motion.div>
             ))}
