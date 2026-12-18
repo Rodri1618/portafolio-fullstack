@@ -41,7 +41,7 @@ export default function LogisticaSimulator({ sim, screen, onSwitchModule, stopGu
           <span className="sys-title">Repartos en Lima</span>
           <span className="cli-eps-pill">
             <Truck size={12} aria-hidden="true" />
-            <span>{onRouteCount} en ruta</span>
+            <span><NumberFlow value={onRouteCount} /> en ruta</span>
           </span>
         </div>
 
@@ -99,7 +99,7 @@ export default function LogisticaSimulator({ sim, screen, onSwitchModule, stopGu
                   >
                     {s.vehicle}
                   </button>
-                  <span className="log-pct-label">{s.progress}%</span>
+                  <span className="log-pct-label"><NumberFlow value={s.progress} suffix="%" /></span>
                 </div>
               </SimItem>
             );

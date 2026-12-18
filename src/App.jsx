@@ -13,12 +13,17 @@ import FloatingAdvisor from './components/FloatingAdvisor/FloatingAdvisor';
 import './App.css';
 
 const TechLaunchpad = lazy(() => import('./components/Projects/TechLaunchpad'));
+const StyleMascot = lazy(() => import('./components/Background/StyleMascot'));
 const CURRENT_YEAR = new Date().getFullYear();
 
 function App() {
   const [projectFilter, setProjectFilter] = useState('all');
   const [showLaunchpad, setShowLaunchpad] = useState(() =>
     typeof window !== 'undefined' && window.location.hash === '#demos'
+  );
+  const [hasCustomStyle, setHasCustomStyle] = useState(() =>
+    typeof document !== 'undefined' &&
+    (document.documentElement.getAttribute('data-style') || 'editorial') !== 'editorial'
   );
   const demosRef = useRef(null);
 
@@ -28,6 +33,17 @@ function App() {
     damping: 30,
     restDelta: 0.001
   });
+
+  // Track active custom style so StyleMascot only downloads for secondary themes
+  useEffect(() => {
+    if (typeof document === 'undefined') return undefined;
+    const obs = new MutationObserver(() => {
+      const style = document.documentElement.getAttribute('data-style') || 'editorial';
+      setHasCustomStyle(style !== 'editorial');
+    });
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-style'] });
+    return () => obs.disconnect();
+  }, []);
 
   // Defer TechLaunchpad chunk until user approaches #demos or clicks a #demos link
   useEffect(() => {
@@ -178,6 +194,11 @@ function App() {
           </div>
         </footer>
         <FloatingAdvisor />
+        {hasCustomStyle && (
+          <Suspense fallback={null}>
+            <StyleMascot />
+          </Suspense>
+        )}
         <Analytics />
       </div>
     </MotionConfig>

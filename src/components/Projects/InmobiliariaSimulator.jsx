@@ -84,7 +84,9 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
         <div className="sys-footer-bar">
           <span className="sys-hint sys-hint-keep">
             {activeUnit.shortLabel} ·{' '}
-            <strong className="sys-val-accent">${activeUnit.price.toLocaleString('en-US')}</strong>
+            <strong className="sys-val-accent">
+              <NumberFlow value={activeUnit.price} prefix="$" format={{ useGrouping: true }} />
+            </strong>
           </span>
           <button type="button" className="sys-primary-btn" onClick={() => onSwitchModule(1)}>
             <span>Simular cuota</span>
@@ -139,7 +141,7 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
             <div className="sys-slider-block">
               <div className="sys-slider-head">
                 <span>Cuota inicial</span>
-                <strong>{downPct}%</strong>
+                <strong><NumberFlow value={downPct} suffix="%" /></strong>
               </div>
               <Slider.Root
                 className="radix-slider"
@@ -163,7 +165,7 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
             <div className="sys-slider-block">
               <div className="sys-slider-head">
                 <span>Plazo crédito</span>
-                <strong>{years} años</strong>
+                <strong><NumberFlow value={years} suffix=" años" /></strong>
               </div>
               <Slider.Root
                 className="radix-slider"

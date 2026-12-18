@@ -4,203 +4,194 @@ import './StyleMascot.css';
 
 const MASCOT_META = {
   navidad: {
-    label: 'Muñeco de Nieve · Toca para nieve',
-    bubble: '¡Campaña Navidad! Carmesí & Oro',
-    colors: ['#b91c1c', '#d4af37', '#ffffff']
+    label: 'Compañero de invierno · Toca para ver detalle',
+    bubble: 'Edición Invierno · Pino & Oro'
   },
   sanvalentin: {
-    label: 'Osito Cupido · Toca para corazones',
-    bubble: '¡San Valentín! Filigrana & Osito',
-    colors: ['#be123c', '#fda4af', '#ffffff']
+    label: 'Compañero San Valentín · Toca para ver detalle',
+    bubble: 'Edición San Valentín · Rosa Editorial'
   },
   blackfriday: {
-    label: 'Bomba Oferta Black Friday · Toca para explosión',
-    bubble: '¡BLACK FRIDAY! -60% OFERTA FLASH ⚡',
-    colors: ['#facc15', '#ff1e42', '#ffffff', '#09090b']
+    label: 'Compañero Monocromo · Toca para ver detalle',
+    bubble: 'Edición Monocromo · Carbon & Volt'
   }
 };
 
-const SnowmanCharacter = () => (
-  <svg viewBox="0 0 88 96" className="mascot-svg" aria-hidden="true">
-    <ellipse cx="44" cy="89" rx="22" ry="4.5" fill="rgba(0,0,0,0.28)" />
+const MinimalSnowman = () => (
+  <svg viewBox="0 0 72 80" className="mascot-svg" aria-hidden="true">
+    <ellipse cx="36" cy="74" rx="16" ry="3" fill="rgba(0,0,0,0.2)" />
 
-    <motion.g
-      style={{ originX: '24px', originY: '56px' }}
-      animate={{ rotate: [0, -18, 4, -14, 0] }}
-      transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
-    >
-      <path d="M24 56 L9 44 M14 48 L11 40" stroke="#78350f" strokeWidth="2.8" strokeLinecap="round" />
-    </motion.g>
-
-    <path d="M62 57 L74 50" stroke="#78350f" strokeWidth="2.8" strokeLinecap="round" />
-    <g transform="translate(68, 46)">
-      <rect x="0" y="0" width="13" height="12" rx="2" fill="#dc2626" />
-      <rect x="5" y="0" width="3" height="12" fill="#fbbf24" />
-      <rect x="0" y="4.5" width="13" height="3" fill="#fbbf24" />
-    </g>
-
-    <circle cx="44" cy="67" r="20" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="1.5" />
-    <circle cx="44" cy="61" r="2.2" fill="#1e293b" />
-    <circle cx="44" cy="70" r="2.2" fill="#1e293b" />
-
-    <circle cx="44" cy="39" r="14.5" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.4" />
-    <circle cx="35.5" cy="41.5" r="2.4" fill="#fca5a5" opacity="0.7" />
-    <circle cx="52.5" cy="41.5" r="2.4" fill="#fca5a5" opacity="0.7" />
-
-    <motion.g
-      style={{ originY: '36px' }}
-      animate={{ scaleY: [1, 1, 0.1, 1, 1] }}
-      transition={{ duration: 4, times: [0, 0.88, 0.92, 0.96, 1], repeat: Infinity }}
-    >
-      <circle cx="39" cy="36" r="1.9" fill="#0f172a" />
-      <circle cx="49" cy="36" r="1.9" fill="#0f172a" />
-    </motion.g>
-
-    <polygon points="44,38.5 53,40.5 44,42.2" fill="#f97316" />
-    <path d="M39 45 Q44 48.5 49 45" fill="none" stroke="#334155" strokeWidth="1.6" strokeLinecap="round" />
-
-    <path d="M31 49 Q44 54 57 49 L56 54 Q44 58 32 54 Z" fill="#dc2626" />
+    {/* Subtle Waving Twig */}
     <motion.path
-      d="M49 52 L53 66 L46 65 Z"
-      fill="#b91c1c"
-      style={{ originX: '49px', originY: '52px' }}
-      animate={{ rotate: [-4, 7, -4] }}
+      d="M21 47 L11 39"
+      stroke="#94a3b8"
+      strokeWidth="2.1"
+      strokeLinecap="round"
+      style={{ originX: '21px', originY: '47px' }}
+      animate={{ rotate: [0, -10, 2, -8, 0] }}
+      transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
+    />
+    <path d="M51 47 L60 41" stroke="#94a3b8" strokeWidth="2.1" strokeLinecap="round" />
+
+    {/* Clean Porcelain Body */}
+    <circle cx="36" cy="56" r="15.5" fill="#f8fafc" stroke="rgba(148,163,184,0.45)" strokeWidth="1.2" />
+    <circle cx="36" cy="52" r="1.4" fill="#334155" opacity="0.7" />
+    <circle cx="36" cy="59" r="1.4" fill="#334155" opacity="0.7" />
+
+    {/* Head */}
+    <circle cx="36" cy="33" r="11.5" fill="#ffffff" stroke="rgba(148,163,184,0.45)" strokeWidth="1.2" />
+
+    {/* Soft Blinking Eyes */}
+    <motion.g
+      style={{ originY: '31px' }}
+      animate={{ scaleY: [1, 1, 0.1, 1, 1] }}
+      transition={{ duration: 4.6, times: [0, 0.88, 0.92, 0.96, 1], repeat: Infinity }}
+    >
+      <circle cx="32" cy="31" r="1.5" fill="#0f172a" />
+      <circle cx="40" cy="31" r="1.5" fill="#0f172a" />
+    </motion.g>
+
+    {/* Minimal Nose & Smile */}
+    <polygon points="36,33 42,34.5 36,36" fill="#d97706" />
+    <path d="M32.5 38 Q36 40.5 39.5 38" fill="none" stroke="#475569" strokeWidth="1.3" strokeLinecap="round" />
+
+    {/* Muted Crimson & Gold Scarf */}
+    <path d="M26 41.5 Q36 45 46 41.5 L45 45 Q36 48 27 45 Z" fill="#991b1b" />
+    <motion.path
+      d="M40 43.5 L43 53 L38 52.5 Z"
+      fill="#7f1d1d"
+      style={{ originX: '40px', originY: '43.5px' }}
+      animate={{ rotate: [-2, 4, -2] }}
+      transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+    />
+    <path d="M27 43.2 Q36 46 45 43.2" fill="none" stroke="#d4af37" strokeWidth="0.9" opacity="0.85" />
+
+    {/* Minimalist Top Hat */}
+    <motion.g
+      style={{ originX: '36px', originY: '23px' }}
+      animate={{ rotate: [-1.5, 1.5, -1.5] }}
+      transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+    >
+      <rect x="24" y="21" width="24" height="3" rx="1.5" fill="#18181b" />
+      <rect x="28" y="10" width="16" height="12" rx="2" fill="#27272a" />
+      <rect x="28" y="18.5" width="16" height="2.4" fill="#991b1b" />
+      <circle cx="41.5" cy="19.5" r="1.4" fill="#d4af37" />
+    </motion.g>
+  </svg>
+);
+
+const MinimalValentineBear = () => (
+  <svg viewBox="0 0 72 80" className="mascot-svg" aria-hidden="true">
+    <ellipse cx="36" cy="74" rx="15" ry="3" fill="rgba(190, 18, 60, 0.16)" />
+
+    {/* Delicate Wings */}
+    <motion.path
+      d="M22 47 Q11 38 14 49 Q16 55 23 53 Z"
+      fill="#fff1f2"
+      stroke="#fda4af"
+      strokeWidth="1.1"
+      style={{ originX: '22px', originY: '50px' }}
+      animate={{ rotate: [-5, 7, -5] }}
       transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
     />
-    <path d="M32 51.5 Q44 55.5 56 51.5" fill="none" stroke="#fbbf24" strokeWidth="1.2" strokeDasharray="3 3" />
-
-    <motion.g
-      style={{ originX: '44px', originY: '26px' }}
-      animate={{ rotate: [-2.5, 2, -2.5] }}
-      transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
-    >
-      <rect x="29" y="24" width="30" height="4" rx="2" fill="#0f172a" />
-      <rect x="34" y="10" width="20" height="15" rx="2.5" fill="#1e293b" />
-      <rect x="34" y="21" width="20" height="3.2" fill="#991b1b" />
-      <circle cx="51" cy="21" r="2.2" fill="#d4af37" />
-      <circle cx="53.5" cy="22.5" r="1.6" fill="#991b1b" />
-    </motion.g>
-  </svg>
-);
-
-const ValentineBearCharacter = () => (
-  <svg viewBox="0 0 88 96" className="mascot-svg" aria-hidden="true">
-    <ellipse cx="44" cy="89" rx="20" ry="4.5" fill="rgba(225, 29, 72, 0.24)" />
-
-    {/* Little Fluttering Cupid Wings */}
     <motion.path
-      d="M25 56 Q10 43 13 59 Q16 67 27 64 Z"
+      d="M50 47 Q61 38 58 49 Q56 55 49 53 Z"
       fill="#fff1f2"
       stroke="#fda4af"
-      strokeWidth="1.3"
-      style={{ originX: '26px', originY: '60px' }}
-      animate={{ rotate: [-8, 12, -8] }}
-      transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
-    />
-    <motion.path
-      d="M63 56 Q78 43 75 59 Q72 67 61 64 Z"
-      fill="#fff1f2"
-      stroke="#fda4af"
-      strokeWidth="1.3"
-      style={{ originX: '62px', originY: '60px' }}
-      animate={{ rotate: [8, -12, 8] }}
-      transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+      strokeWidth="1.1"
+      style={{ originX: '50px', originY: '50px' }}
+      animate={{ rotate: [5, -7, 5] }}
+      transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
     />
 
-    {/* Cute Bear Ears */}
-    <circle cx="29" cy="27" r="7.5" fill="#f9a8d4" stroke="#f43f5e" strokeWidth="1.4" />
-    <circle cx="29" cy="27" r="3.8" fill="#be185d" opacity="0.45" />
-    <circle cx="59" cy="27" r="7.5" fill="#f9a8d4" stroke="#f43f5e" strokeWidth="1.4" />
-    <circle cx="59" cy="27" r="3.8" fill="#be185d" opacity="0.45" />
+    {/* Ears */}
+    <circle cx="24.5" cy="24" r="5.8" fill="#fbcfe8" stroke="#f43f5e" strokeWidth="1.1" />
+    <circle cx="24.5" cy="24" r="2.8" fill="#be185d" opacity="0.35" />
+    <circle cx="47.5" cy="24" r="5.8" fill="#fbcfe8" stroke="#f43f5e" strokeWidth="1.1" />
+    <circle cx="47.5" cy="24" r="2.8" fill="#be185d" opacity="0.35" />
 
     {/* Body & Head */}
-    <ellipse cx="44" cy="68" rx="18" ry="17" fill="#fbcfe8" stroke="#fb7185" strokeWidth="1.5" />
-    <circle cx="44" cy="40" r="16.5" fill="#fce7f3" stroke="#fb7185" strokeWidth="1.5" />
+    <ellipse cx="36" cy="56" rx="14" ry="13.5" fill="#fce7f3" stroke="#fda4af" strokeWidth="1.2" />
+    <circle cx="36" cy="34" r="13" fill="#fff1f2" stroke="#fda4af" strokeWidth="1.2" />
 
-    {/* Snout & Blush */}
-    <ellipse cx="44" cy="44" rx="6.5" ry="5" fill="#fff1f2" />
-    <polygon points="41.5,42 46.5,42 44,44.8" fill="#e11d48" />
-    <path d="M40.5 46 Q44 48.5 47.5 46" fill="none" stroke="#9f1239" strokeWidth="1.4" strokeLinecap="round" />
-    <circle cx="33" cy="42" r="2.8" fill="#fb7185" opacity="0.55" />
-    <circle cx="55" cy="42" r="2.8" fill="#fb7185" opacity="0.55" />
+    {/* Snout */}
+    <ellipse cx="36" cy="37.2" rx="5" ry="3.8" fill="#ffffff" />
+    <polygon points="34,35.6 38,35.6 36,37.8" fill="#be123c" />
+    <path d="M33.2 39.2 Q36 41 38.8 39.2" fill="none" stroke="#9f1239" strokeWidth="1.1" strokeLinecap="round" />
 
-    {/* Blinking Eyes */}
+    {/* Soft Blinking Eyes */}
     <motion.g
-      style={{ originY: '36.5px' }}
+      style={{ originY: '31.5px' }}
       animate={{ scaleY: [1, 1, 0.1, 1, 1] }}
-      transition={{ duration: 3.8, times: [0, 0.88, 0.92, 0.96, 1], repeat: Infinity }}
+      transition={{ duration: 4.4, times: [0, 0.88, 0.92, 0.96, 1], repeat: Infinity }}
     >
-      <circle cx="37.5" cy="36.5" r="2" fill="#4c0519" />
-      <circle cx="50.5" cy="36.5" r="2" fill="#4c0519" />
+      <circle cx="31" cy="31.5" r="1.5" fill="#4c0519" />
+      <circle cx="41" cy="31.5" r="1.5" fill="#4c0519" />
     </motion.g>
 
-    {/* Beating Held Heart */}
+    {/* Gentle Heart */}
     <motion.path
-      d="M44 76 C44 76 31 67 31 59.5 C31 55.5 34.5 53 38 53 C40.8 53 42.9 54.6 44 56.6 C45.1 54.6 47.2 53 50 53 C53.5 53 57 55.5 57 59.5 C57 67 44 76 44 76 Z"
-      fill="#e11d48"
+      d="M36 62 C36 62 26.5 55.5 26.5 50 C26.5 47 29 45 31.8 45 C33.8 45 35.2 46.2 36 47.6 C36.8 46.2 38.2 45 40.2 45 C43 45 45.5 47 45.5 50 C45.5 55.5 36 62 36 62 Z"
+      fill="#be123c"
       stroke="#fecdd3"
-      strokeWidth="1.4"
-      style={{ originX: '44px', originY: '64px' }}
-      animate={{ scale: [1, 1.12, 1] }}
-      transition={{ duration: 1.3, repeat: Infinity, ease: 'easeInOut' }}
+      strokeWidth="1"
+      style={{ originX: '36px', originY: '53px' }}
+      animate={{ scale: [1, 1.07, 1] }}
+      transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
     />
   </svg>
 );
 
-const BlackFridayCharacter = () => (
-  <svg viewBox="0 0 92 96" className="mascot-svg" aria-hidden="true">
-    <ellipse cx="42" cy="89" rx="22" ry="4.5" fill="rgba(255, 30, 66, 0.34)" />
+const MinimalVoltBot = () => (
+  <svg viewBox="0 0 72 80" className="mascot-svg" aria-hidden="true">
+    <ellipse cx="36" cy="74" rx="15" ry="3" fill="rgba(250, 204, 21, 0.16)" />
 
-    {/* Sparking Bomb Fuse */}
-    <path d="M40 24 Q45 14 54 12" fill="none" stroke="#facc15" strokeWidth="2.8" strokeLinecap="round" />
+    {/* Floating Antenna Spark */}
+    <line x1="36" y1="21" x2="36" y2="14" stroke="#71717a" strokeWidth="1.8" strokeLinecap="round" />
+    <motion.circle
+      cx="36"
+      cy="12"
+      r="2.8"
+      fill="#facc15"
+      animate={{ opacity: [0.55, 1, 0.55], scale: [0.9, 1.15, 0.9] }}
+      transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+      style={{ originX: '36px', originY: '12px' }}
+    />
+
+    {/* Sleek Matte Obsidian Body */}
+    <rect x="23" y="45" width="26" height="21" rx="9" fill="#18181b" stroke="rgba(250,204,21,0.45)" strokeWidth="1.2" />
+    <line x1="31" y1="56" x2="41" y2="56" stroke="#facc15" strokeWidth="1.6" strokeLinecap="round" opacity="0.8" />
+
+    {/* Matte Head & Visor */}
+    <rect x="19" y="21" width="34" height="23" rx="10" fill="#09090b" stroke="rgba(250,204,21,0.55)" strokeWidth="1.3" />
+    <rect x="23.5" y="26" width="25" height="11" rx="5.5" fill="#18181b" />
+
+    {/* Expressive Gold LED Eyes */}
     <motion.g
-      style={{ originX: '55px', originY: '12px' }}
-      animate={{ scale: [0.85, 1.35, 0.85], rotate: [0, 22, -16, 0] }}
-      transition={{ duration: 0.75, repeat: Infinity }}
+      style={{ originY: '31.5px' }}
+      animate={{ scaleY: [1, 1, 0.15, 1, 1] }}
+      transition={{ duration: 4.2, times: [0, 0.88, 0.92, 0.96, 1], repeat: Infinity }}
     >
-      <polygon points="55,4 57.5,10 64,10 58.5,14 60.5,20 55,16 49.5,20 51.5,14 46,10 52.5,10" fill="#facc15" stroke="#ff1e42" strokeWidth="0.9" />
+      <circle cx="30.5" cy="31.5" r="2.2" fill="#facc15" />
+      <circle cx="41.5" cy="31.5" r="2.2" fill="#facc15" />
     </motion.g>
 
-    {/* Bomb Collar Cap */}
-    <rect x="34" y="23" width="12" height="6" rx="2" fill="#eab308" stroke="#09090b" strokeWidth="1.2" />
-
-    {/* Round Pitch-Black Mascot Body */}
-    <circle cx="40" cy="56" r="26" fill="#09090b" stroke="#facc15" strokeWidth="2.4" />
-    <path d="M23 43 A20 20 0 0 1 36 33" fill="none" stroke="rgba(255, 255, 255, 0.25)" strokeWidth="2.5" strokeLinecap="round" />
-
-    {/* Cool Yellow-Rimmed Sunglasses */}
-    <rect x="22" y="46" width="15" height="9" rx="2.5" fill="#facc15" stroke="#ff1e42" strokeWidth="1.4" />
-    <rect x="41" y="46" width="15" height="9" rx="2.5" fill="#facc15" stroke="#ff1e42" strokeWidth="1.4" />
-    <line x1="37" y1="50" x2="41" y2="50" stroke="#facc15" strokeWidth="2.4" />
-    <line x1="25" y1="48" x2="29" y2="53" stroke="#ffffff" strokeWidth="1.4" strokeLinecap="round" />
-    <line x1="44" y1="48" x2="48" y2="53" stroke="#ffffff" strokeWidth="1.4" strokeLinecap="round" />
-
-    {/* Big Grin */}
-    <path d="M31 61 Q40 69 49 61" fill="none" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" />
-
-    {/* Crimson Megaphone Blasting Soundwaves */}
-    <motion.g
-      style={{ originX: '64px', originY: '58px' }}
-      animate={{ rotate: [-6, 8, -6] }}
-      transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut' }}
-    >
-      <polygon points="56,56 76,47 76,69 56,61" fill="#ff1e42" stroke="#facc15" strokeWidth="1.6" strokeLinejoin="round" />
-      <rect x="52" y="56" width="6" height="6" rx="1" fill="#facc15" />
-      <motion.path
-        d="M80 51 Q85 58 80 65 M85 47 Q91 58 85 69"
-        fill="none"
-        stroke="#facc15"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        animate={{ opacity: [0.3, 1, 0.3] }}
-        transition={{ duration: 0.7, repeat: Infinity }}
-      />
-    </motion.g>
+    {/* Subtle Arms */}
+    <motion.path
+      d="M19 52 L13 47"
+      stroke="#52525b"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      style={{ originX: '19px', originY: '52px' }}
+      animate={{ rotate: [-6, 6, -6] }}
+      transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+    />
+    <path d="M53 52 L59 56" stroke="#52525b" strokeWidth="2.4" strokeLinecap="round" />
   </svg>
 );
 
 /**
- * Animated floating character companion matching the selected web theme.
+ * Subtle, Apple-minimalist animated companion shown only in secondary themes.
  */
 const StyleMascot = () => {
   const [webStyle, setWebStyle] = useState(() =>
@@ -210,7 +201,6 @@ const StyleMascot = () => {
   const [isHopping, setIsHopping] = useState(false);
   const timerRef = useRef(null);
   const hopTimerRef = useRef(null);
-  const btnRef = useRef(null);
 
   useEffect(() => {
     if (typeof document === 'undefined') return undefined;
@@ -220,7 +210,9 @@ const StyleMascot = () => {
       if (MASCOT_META[next]) {
         setShowBubble(true);
         if (timerRef.current) window.clearTimeout(timerRef.current);
-        timerRef.current = window.setTimeout(() => setShowBubble(false), 3200);
+        timerRef.current = window.setTimeout(() => setShowBubble(false), 2600);
+      } else {
+        setShowBubble(false);
       }
     });
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-style'] });
@@ -234,31 +226,13 @@ const StyleMascot = () => {
   const meta = MASCOT_META[webStyle];
   if (!meta) return null;
 
-  const handleMascotClick = async () => {
+  const handleMascotClick = () => {
     setIsHopping(true);
     if (hopTimerRef.current) window.clearTimeout(hopTimerRef.current);
-    hopTimerRef.current = window.setTimeout(() => setIsHopping(false), 620);
-    setShowBubble(true);
+    hopTimerRef.current = window.setTimeout(() => setIsHopping(false), 520);
+    setShowBubble((prev) => !prev);
     if (timerRef.current) window.clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(() => setShowBubble(false), 2800);
-
-    if (typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const { default: confetti } = await import('canvas-confetti');
-      const rect = btnRef.current?.getBoundingClientRect();
-      confetti({
-        particleCount: webStyle === 'blackfriday' ? 48 : 28,
-        spread: webStyle === 'blackfriday' ? 88 : 64,
-        startVelocity: webStyle === 'blackfriday' ? 32 : 26,
-        gravity: webStyle === 'navidad' ? 0.45 : 0.85,
-        scalar: 0.72,
-        colors: meta.colors,
-        origin: rect
-          ? { x: (rect.left + rect.width / 2) / window.innerWidth, y: (rect.top + 20) / window.innerHeight }
-          : { x: 0.08, y: 0.88 },
-        disableForReducedMotion: true,
-        zIndex: 1200
-      });
-    }
+    timerRef.current = window.setTimeout(() => setShowBubble(false), 2600);
   };
 
   return (
@@ -266,20 +240,19 @@ const StyleMascot = () => {
       <motion.div
         key={webStyle}
         className="style-mascot-dock"
-        initial={{ opacity: 0, y: 24, scale: 0.82 }}
+        initial={{ opacity: 0, y: 14, scale: 0.9 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 20, scale: 0.82 }}
-        transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+        exit={{ opacity: 0, y: 10, scale: 0.9 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
         <AnimatePresence>
           {showBubble && (
             <motion.div
-              className="mascot-speech-pill mirror-pane"
-              data-mirror
-              initial={{ opacity: 0, y: 8, scale: 0.92 }}
+              className="mascot-speech-pill"
+              initial={{ opacity: 0, y: 6, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 6, scale: 0.94 }}
-              transition={{ duration: 0.2 }}
+              exit={{ opacity: 0, y: 4, scale: 0.96 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
               <span>{meta.bubble}</span>
             </motion.div>
@@ -287,25 +260,24 @@ const StyleMascot = () => {
         </AnimatePresence>
 
         <motion.button
-          ref={btnRef}
           type="button"
           className="mascot-trigger-btn"
           onClick={handleMascotClick}
           aria-label={meta.label}
           animate={{
-            y: isHopping ? [0, -16, 0, -6, 0] : [0, -5, 0]
+            y: isHopping ? [0, -10, 0] : [0, -3, 0]
           }}
           transition={
             isHopping
-              ? { duration: 0.58, ease: 'easeOut' }
-              : { duration: 3.2, repeat: Infinity, ease: 'easeInOut' }
+              ? { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
+              : { duration: 4.2, repeat: Infinity, ease: 'easeInOut' }
           }
-          whileHover={{ scale: 1.07 }}
-          whileTap={{ scale: 0.93 }}
+          whileHover={{ scale: 1.06 }}
+          whileTap={{ scale: 0.94 }}
         >
-          {webStyle === 'navidad' && <SnowmanCharacter />}
-          {webStyle === 'sanvalentin' && <ValentineBearCharacter />}
-          {webStyle === 'blackfriday' && <BlackFridayCharacter />}
+          {webStyle === 'navidad' && <MinimalSnowman />}
+          {webStyle === 'sanvalentin' && <MinimalValentineBear />}
+          {webStyle === 'blackfriday' && <MinimalVoltBot />}
         </motion.button>
       </motion.div>
     </AnimatePresence>

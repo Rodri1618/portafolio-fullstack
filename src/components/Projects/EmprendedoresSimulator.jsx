@@ -199,11 +199,13 @@ export default function EmprendedoresSimulator({ pos, screen, onSwitchModule, st
             <div className="sys-ledger emp-checkout-ledger">
               <div className="sys-ledger-row">
                 <span>Productos ({itemsCount})</span>
-                <strong>S/ {subtotal}.00</strong>
+                <strong><NumberFlow value={subtotal} prefix="S/ " suffix=".00" /></strong>
               </div>
               <div className="sys-ledger-row">
                 <span>{shippingLabel}</span>
-                <strong>{shippingFee > 0 ? `S/ ${shippingFee}.00` : 'Gratis'}</strong>
+                <strong>
+                  {shippingFee > 0 ? <NumberFlow value={shippingFee} prefix="S/ " suffix=".00" /> : 'Gratis'}
+                </strong>
               </div>
               <div className="sys-ledger-row emp-ledger-total">
                 <span>Total con boleta</span>

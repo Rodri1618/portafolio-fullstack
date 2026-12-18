@@ -258,7 +258,10 @@ export default function RestaurantesSimulator({ sim, screen, onSwitchModule, sto
               format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
             />
           </strong>
-          <span>Consumo S/ {subtotal} · Total c/ propina: S/ {grandTotal}</span>
+          <span>
+            Consumo <NumberFlow value={subtotal} prefix="S/ " /> · Total c/ propina:{' '}
+            <NumberFlow value={grandTotal} prefix="S/ " />
+          </span>
 
           <div className="rest-bill-controls">
             <div className="sys-split-slider">

@@ -133,7 +133,7 @@ export function SimSequence({
 }
 
 /**
- * Individual interactive tile/row inside a SimSequence.
+ * Individual item inside a SimSequence.
  */
 export function SimItem({
   children,
