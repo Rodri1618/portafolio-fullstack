@@ -733,20 +733,22 @@ a {
   }
 
   .section {
-    padding: 3.15rem 0;
+    padding: 2.75rem 0;
   }
 
   .section-header {
-    margin-bottom: 1.65rem;
-    gap: 0.4rem;
+    margin-bottom: 1.4rem;
+    gap: 0.32rem;
   }
 
   .section-index {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
   }
 
   .section-heading {
-    font-size: clamp(1.5rem, 6vw, 1.85rem);
+    font-size: clamp(1.42rem, 5.8vw, 1.72rem);
+    letter-spacing: -0.028em;
   }
 }
 

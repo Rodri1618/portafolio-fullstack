@@ -69,8 +69,8 @@ const ALL_PROJECTS = [
     description:
       'Asistente comercial 24/7 que cotiza fragancias, consulta stock en tiempo real y arma pedidos directo a WhatsApp.',
     images: ['/mini-chatbot.webp'],
-    imgWidth: 1040,
-    imgHeight: 968,
+    imgWidth: 923,
+    imgHeight: 882,
     imageClass: 'project-image-bot',
     frameClass: 'project-visual-frame-bot',
     live: 'https://wa.me/51944228935?text=Hola%20Mini,%20quiero%20consultar%20sobre%20sus%20perfumes%20y%20decants.',
@@ -131,8 +131,8 @@ const ALL_PROJECTS = [
 
 const FILTERS = [
   { id: 'all', label: 'Todos' },
-  { id: 'ecommerce', label: 'E-Commerce & IA' },
-  { id: 'saas', label: 'Sistemas & SaaS' },
+  { id: 'ecommerce', label: 'Tiendas' },
+  { id: 'saas', label: 'Sistemas' },
   { id: 'qr', label: 'Eventos QR' }
 ];
 

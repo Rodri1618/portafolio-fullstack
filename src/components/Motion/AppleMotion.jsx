@@ -175,12 +175,12 @@ export function AppleProductStage({ children, className = '', index = 0 }) {
 
   const { scrollYProgress: enterRaw } = useScroll({
     target: rowRef,
-    offset: ['start 95%', 'start 62%']
+    offset: ['start 96%', 'start 68%']
   });
 
   const { scrollYProgress: exitRaw } = useScroll({
     target: rowRef,
-    offset: ['end 30%', 'end 2%']
+    offset: ['end 16%', 'end -6%']
   });
 
   const { scrollYProgress: glideRaw } = useScroll({
@@ -193,7 +193,7 @@ export function AppleProductStage({ children, className = '', index = 0 }) {
   const smoothGlide = useSpring(glideRaw, APPLE_SCROLL_SPRING);
 
   const opacity = useTransform([smoothEnter, smoothExit], ([enter, exit]) =>
-    Math.max(0.28, (0.14 + 0.86 * enter) * (1 - 0.65 * exit))
+    Math.max(0.4, (0.18 + 0.82 * enter) * (1 - 0.56 * exit))
   );
   const scale = useTransform([smoothEnter, smoothExit], ([enter, exit]) =>
     (0.976 + 0.024 * enter) * (1 - 0.016 * exit)

@@ -1,12 +1,6 @@
 import { useState, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  Check,
-  ShoppingBag,
-  Layers,
-  Globe,
-  Sparkles
-} from 'lucide-react';
+import { Check } from 'lucide-react';
 import { WhatsAppDemo } from './SolutionDemos';
 import { AppleSection, AppleSequence, AppleItem } from '../Motion/AppleMotion';
 import { APPLE_EASE } from '../../utils/appleMotion';
@@ -20,8 +14,7 @@ const SOLUTIONS = [
   {
     id: 'ecommerce',
     num: '01',
-    tabLabel: 'Vender 24/7',
-    icon: <ShoppingBag size={16} />,
+    tabLabel: 'Catálogos',
     title: 'Catálogos Web con IA',
     points: [
       'Pedidos armados directo a WhatsApp',
@@ -33,8 +26,7 @@ const SOLUTIONS = [
   {
     id: 'sistemas',
     num: '02',
-    tabLabel: 'Ordenar negocio',
-    icon: <Layers size={16} />,
+    tabLabel: 'Gestión',
     title: 'Sistemas de Gestión Cloud',
     points: [
       'Ventas, caja e inventario al día',
@@ -47,7 +39,6 @@ const SOLUTIONS = [
     id: 'corporativo',
     num: '03',
     tabLabel: 'Web y QR',
-    icon: <Globe size={16} />,
     title: 'Webs Corporativas y QR',
     points: [
       'Diseño rápido adaptado a celular',
@@ -59,8 +50,7 @@ const SOLUTIONS = [
   {
     id: 'inteligencia',
     num: '04',
-    tabLabel: 'Analítica & IA',
-    icon: <Sparkles size={16} />,
+    tabLabel: 'Analítica',
     title: 'Analítica Web, GPS y GPT',
     points: [
       'Mapas de calor de clics en tu web',
@@ -134,7 +124,6 @@ const Solutions = () => {
                   />
                 )}
                 <span className="solution-tab-content">
-                  {item.icon}
                   <span>{item.tabLabel}</span>
                 </span>
               </button>

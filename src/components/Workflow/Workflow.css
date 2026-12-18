@@ -120,7 +120,7 @@
 @media (max-width: 640px) {
   .workflow-timeline {
     gap: 0;
-    max-width: 420px;
+    max-width: 440px;
   }
 
   .workflow-step:not(:last-child)::after {
@@ -128,13 +128,15 @@
   }
 
   .workflow-step {
-    gap: 0.35rem;
-    padding: 1rem 0.25rem;
+    align-items: flex-start;
+    text-align: left;
+    gap: 0.25rem;
+    padding: 0.9rem 0.1rem;
     border-bottom: 1px solid var(--border-hairline);
   }
 
   .workflow-step:first-child {
-    padding-top: 0.25rem;
+    padding-top: 0.15rem;
   }
 
   .workflow-step:last-child {
@@ -142,12 +144,17 @@
     padding-bottom: 0;
   }
 
+  .workflow-node {
+    margin-bottom: 0.15rem;
+  }
+
   .workflow-title {
-    font-size: 1.05rem;
+    font-size: 1.02rem;
   }
 
   .workflow-desc {
     font-size: 0.85rem;
-    line-height: 1.48;
+    line-height: 1.46;
+    max-width: none;
   }
 }

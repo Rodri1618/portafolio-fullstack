@@ -217,33 +217,60 @@
 
 @media (max-width: 640px) {
   .cert-degree-row .degree-left p,
-  .cert-segment .segment-issuer {
+  .cert-segment .segment-issuer,
+  .degree-icon-motion {
     display: none;
   }
 
   .cert-degree-row {
-    padding: 1.05rem 0.25rem;
-    gap: 0.6rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    padding: 0.95rem 0.1rem;
+    gap: 0.75rem;
+  }
+
+  .degree-left {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .degree-left h3 {
+    font-size: 0.96rem;
+    font-weight: 600;
+  }
+
+  .cert-verify-btn {
+    width: auto;
+    max-width: none;
+    font-size: 0.82rem;
   }
 
   .cert-segment,
   .cert-segment:first-child,
   .cert-segment:last-child {
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 0.9rem 0.25rem;
-    gap: 0.35rem;
+    justify-content: space-between;
+    text-align: left;
+    padding: 0.9rem 0.1rem;
+    gap: 0.75rem;
   }
 
   .cert-segment h4 {
-    font-size: 0.95rem;
+    font-size: 0.94rem;
+    font-weight: 500;
   }
 
   .segment-link {
     margin-top: 0;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .cert-linkedin-wrap {
+    margin-top: 1.4rem;
   }
 }
