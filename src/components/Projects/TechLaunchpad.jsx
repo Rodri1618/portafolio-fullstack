@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
-import NumberFlow from '@number-flow/react';
 import * as Switch from '@radix-ui/react-switch';
 import {
   Stethoscope,
@@ -8,7 +7,6 @@ import {
   UtensilsCrossed,
   Truck,
   Lock,
-  ArrowRight,
   ArrowUpRight,
   CheckCircle2,
   QrCode,
@@ -38,8 +36,6 @@ import {
   SiCloudflare,
   SiGooglecloud
 } from 'react-icons/si';
-import SignaturePadField from './SignaturePadField';
-import LimaGeoMap from '../Solutions/LimaGeoMap';
 import EmprendedoresSimulator from './EmprendedoresSimulator';
 import { useEmprendedoresPos } from './useEmprendedoresPos';
 import ClinicasSimulator from './ClinicasSimulator';
@@ -48,6 +44,8 @@ import InmobiliariaSimulator from './InmobiliariaSimulator';
 import { useInmobiliariaSim } from './useInmobiliariaSim';
 import RestaurantesSimulator from './RestaurantesSimulator';
 import { useRestauranteSim } from './useRestauranteSim';
+import LogisticaSimulator from './LogisticaSimulator';
+import { useLogisticaSim } from './useLogisticaSim';
 import './TechLaunchpad.css';
 
 const easeEditorial = [0.22, 1, 0.36, 1];
@@ -118,14 +116,14 @@ const INDUSTRIES = [
     label: 'Logística',
     icon: Truck,
     categoryFilter: 'qr',
-    url: 'Demo · Repartos GPS',
+    url: 'envios.pe/seguimiento',
     photo: '/solutions/logistics-van.webp',
     photoAlt: 'Unidad logística y repartidor',
-    photoBadge: 'Repartos · Lima Sur',
+    photoBadge: 'Flota Lima · GPS y Firma POD',
     modules: [
-      { label: '1. Envíos', icon: ClipboardCheck },
-      { label: '2. Ruta', icon: Navigation },
-      { label: '3. Firma', icon: ShieldCheck }
+      { label: '1. Flota', icon: ClipboardCheck },
+      { label: '2. Mapa GPS', icon: Navigation },
+      { label: '3. Firma POD', icon: ShieldCheck }
     ]
   }
 ];
@@ -146,29 +144,6 @@ const MARQUEE_STACK = [
   { name: 'Docker', icon: SiDocker },
   { name: 'Google Cloud', icon: SiGooglecloud }
 ];
-
-const INITIAL_SHIPMENTS = [
-  { id: '8821', route: 'Ate → Surco', pkgs: 18, van: 'Camioneta 1', status: 'En camino', progress: 65, eta: 12 },
-  { id: '8824', route: 'Callao → Miraflores', pkgs: 9, van: 'Camioneta 2', status: 'En camino', progress: 40, eta: 22 },
-  { id: '8829', route: 'Lince → San Isidro', pkgs: 14, van: 'Camioneta 1', status: 'Entregado', progress: 100, eta: 0 }
-];
-
-const STATUS_TONE = {
-  'Por llegar': 'tone-amber',
-  'En consulta': 'tone-blue',
-  Atendido: 'tone-green',
-  Disponible: 'tone-green',
-  Reservado: 'tone-amber',
-  'Por contactar': 'tone-muted',
-  'Visita hoy': 'tone-blue',
-  'Evaluación OK': 'tone-green',
-  Libre: 'tone-green',
-  Ocupada: 'tone-amber',
-  'Por cobrar': 'tone-blue',
-  Activa: 'tone-blue',
-  'En camino': 'tone-blue',
-  Entregado: 'tone-green'
-};
 
 const TechLaunchpad = ({ onSelectCategory }) => {
   const containerRef = useRef(null);
@@ -204,10 +179,8 @@ const TechLaunchpad = ({ onSelectCategory }) => {
   // 3. Restaurantes (Carta QR + Comanda Cocina KDS + Dividir Cuenta)
   const restauranteSim = useRestauranteSim();
 
-  // 4. Logística (Recharts AreaChart + SignaturePad + NumberFlow)
-  const [shipments, setShipments] = useState(INITIAL_SHIPMENTS);
-  const [selectedShipId, setSelectedShipId] = useState('8821');
-  const [hasSignature, setHasSignature] = useState(false);
+  // 4. Logística (Flota + Mapa GPS Leaflet + Firma POD)
+  const logisticaSim = useLogisticaSim();
 
   // 5. Emprendedores (POS + Yape QR + TanStack Ventas + Recharts Caja)
   const emprendedoresPos = useEmprendedoresPos();
@@ -240,34 +213,6 @@ const TechLaunchpad = ({ onSelectCategory }) => {
     if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  // Helpers Logística
-  const activeShip = shipments.find((s) => s.id === selectedShipId) || shipments[0];
-  const advanceRoute = () => {
-    stopGuide();
-    let updatedPct = 0;
-    setShipments((prev) =>
-      prev.map((s) => {
-        if (s.id !== selectedShipId) return s;
-        updatedPct = s.progress >= 95 ? 100 : Math.min(100, s.progress + 25);
-        return {
-          ...s,
-          progress: updatedPct,
-          eta: updatedPct === 100 ? 0 : Math.max(4, Math.round((100 - updatedPct) * 0.35)),
-          status: updatedPct === 100 ? 'Entregado' : 'En camino'
-        };
-      })
-    );
-    showNotice(`Envío #${selectedShipId}: avance al ${updatedPct}%`);
-  };
-
-  const cycleShipVan = (id) => {
-    stopGuide();
-    setShipments((prev) =>
-      prev.map((s) => (s.id === id ? { ...s, van: s.van === 'Camioneta 1' ? 'Camioneta 2' : 'Camioneta 1' } : s))
-    );
-    showNotice(`Envío #${id} reasignado`);
-  };
-
   const renderSidebarSummary = () => {
     if (industryId === 'emprendedores') {
       return emprendedoresPos.sidebarSummary;
@@ -281,8 +226,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
     if (industryId === 'restaurantes') {
       return restauranteSim.sidebarSummary;
     }
-    const onRoute = shipments.filter((s) => s.status === 'En camino').length;
-    return `${onRoute} en camino · Envío #${activeShip.id}`;
+    return logisticaSim.sidebarSummary;
   };
 
   const renderWorkspace = () => {
@@ -339,132 +283,14 @@ const TechLaunchpad = ({ onSelectCategory }) => {
     }
 
     // ================= 4. LOGÍSTICA =================
-    if (screen === 0) {
-      return (
-        <div className="sys-view">
-          <div className="sys-toolbar">
-            <span className="sys-title">Repartos del día</span>
-            <span className="sys-hint">Toca la camioneta para cambiar</span>
-          </div>
-
-          <div className="sys-list">
-            {shipments.map((s) => (
-              <div
-                key={s.id}
-                className={`sys-row ${s.id === selectedShipId ? 'sys-row-selected' : ''}`}
-                onClick={() => {
-                  stopGuide();
-                  setSelectedShipId(s.id);
-                }}
-              >
-                <span className="sys-mono sys-ship-id">#{s.id}</span>
-                <div className="sys-row-main">
-                  <strong>{s.route}</strong>
-                  <span>{s.pkgs} cajas</span>
-                </div>
-                <button
-                  type="button"
-                  className="sys-action-chip"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    cycleShipVan(s.id);
-                  }}
-                >
-                  {s.van}
-                </button>
-                <span className={`sys-status-btn ${STATUS_TONE[s.status]}`}>{s.status}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="sys-footer-bar">
-            <span className="sys-hint">Elegido: <strong>Envío #{activeShip.id}</strong></span>
-            <button type="button" className="sys-primary-btn" onClick={() => handleSwitchModule(1)}>
-              <span>Ver recorrido</span>
-              <ArrowRight size={13} />
-            </button>
-          </div>
-        </div>
-      );
-    }
-
-    if (screen === 1) {
-      return (
-        <div className="sys-view">
-          <div className="sys-toolbar">
-            <span className="sys-title">Envío #{activeShip.id} · {activeShip.van}</span>
-            <span className="sys-status-btn tone-blue">
-              {activeShip.eta === 0 ? 'En destino' : `Llega en ${activeShip.eta} min`}
-            </span>
-          </div>
-
-          <div className="app-gps-nodes">
-            <span className="gps-stop gps-stop-done">Almacén</span>
-            <span className={`gps-stop ${activeShip.progress < 100 ? 'gps-stop-active' : 'gps-stop-done'}`}>
-              En camino (<NumberFlow value={activeShip.progress} suffix="%" />)
-            </span>
-            <span className={`gps-stop ${activeShip.progress === 100 ? 'gps-stop-done' : ''}`}>Cliente</span>
-          </div>
-
-          <div className="sys-chart-strip">
-            <LimaGeoMap
-              mode="route"
-              shipmentId={activeShip.id}
-              progress={activeShip.progress}
-              height={155}
-            />
-          </div>
-
-          <div className="sys-footer-bar">
-            <button type="button" className="sys-action-chip" onClick={advanceRoute}>
-              Avanzar reparto
-            </button>
-            <button type="button" className="sys-primary-btn" onClick={() => handleSwitchModule(2)}>
-              <span>Ir a firma</span>
-              <ArrowRight size={13} />
-            </button>
-          </div>
-        </div>
-      );
-    }
-
     return (
-      <div className="sys-view">
-        <div className="sys-toolbar">
-          <span className="sys-title">Firma del cliente · #{activeShip.id}</span>
-          <span className={`sys-status-btn ${activeShip.status === 'Entregado' ? 'tone-green' : 'tone-amber'}`}>
-            {activeShip.status}
-          </span>
-        </div>
-
-        <SignaturePadField
-          onInteract={stopGuide}
-          onSignedChange={setHasSignature}
-        />
-
-        <div className="sys-footer-bar">
-          <span className="sys-hint">Evidencia digital al instante</span>
-          <button
-            type="button"
-            className="sys-primary-btn"
-            onClick={() => {
-              stopGuide();
-              if (!hasSignature) {
-                showNotice('Dibuja una firma rápida en el recuadro blanco', 'info');
-                return;
-              }
-              setShipments((prev) =>
-                prev.map((s) => (s.id === selectedShipId ? { ...s, progress: 100, eta: 0, status: 'Entregado' } : s))
-              );
-              showNotice(`Envío #${selectedShipId} entregado con firma registrada`);
-              setScreen(0);
-            }}
-          >
-            <CheckCircle2 size={13} />
-            <span>Confirmar entrega</span>
-          </button>
-        </div>
-      </div>
+      <LogisticaSimulator
+        sim={logisticaSim}
+        screen={screen}
+        onSwitchModule={handleSwitchModule}
+        stopGuide={stopGuide}
+        showNotice={showNotice}
+      />
     );
   };
 

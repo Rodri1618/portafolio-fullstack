@@ -1,0 +1,211 @@
+import NumberFlow from '@number-flow/react';
+import { ArrowRight, CheckCircle2, Send, Truck, MapPin } from 'lucide-react';
+import SignaturePadField from './SignaturePadField';
+import LimaGeoMap from '../Solutions/LimaGeoMap';
+
+const SHIP_TONE = {
+  'En camino': 'tone-blue',
+  Entregado: 'tone-green'
+};
+
+/**
+ * Clean Peruvian Fleet & POD Logistics simulator:
+ * 1. Fleet board with route progress bars & instant vehicle toggle
+ * 2. Live Lima GPS route tracking backed by Leaflet (LimaGeoMap)
+ * 3. Electronic Proof of Delivery (signature_pad) & WhatsApp receipt
+ */
+export default function LogisticaSimulator({ sim, screen, onSwitchModule, stopGuide, showNotice }) {
+  const {
+    shipments,
+    selectedShipId,
+    setSelectedShipId,
+    activeShip,
+    hasSignature,
+    setHasSignature,
+    cycleVehicle,
+    advanceRoute,
+    markDelivered,
+    onRouteCount
+  } = sim;
+
+  // ================= PANTALLA 0: FLOTA Y REPARTOS =================
+  if (screen === 0) {
+    return (
+      <div className="sys-view">
+        <div className="sys-toolbar">
+          <span className="sys-title">Repartos en Lima</span>
+          <span className="cli-eps-pill">
+            <Truck size={12} aria-hidden="true" />
+            <span>{onRouteCount} en ruta</span>
+          </span>
+        </div>
+
+        <div className="log-fleet-grid">
+          {shipments.map((s) => {
+            const isSel = s.id === selectedShipId;
+            return (
+              <div
+                key={s.id}
+                role="button"
+                tabIndex={0}
+                className={`log-unit-tile ${isSel ? 'log-unit-active' : ''}`}
+                onClick={() => {
+                  stopGuide();
+                  setSelectedShipId(s.id);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    stopGuide();
+                    setSelectedShipId(s.id);
+                  }
+                }}
+              >
+                <div className="log-unit-top">
+                  <span className="sys-mono">#{s.id}</span>
+                  <span className={`sys-status-btn ${SHIP_TONE[s.status] || 'tone-blue'}`}>
+                    {s.status}
+                  </span>
+                </div>
+
+                <div className="log-unit-route">
+                  <strong>{s.route}</strong>
+                  <span>{s.pkgs} bultos · {s.guide}</span>
+                </div>
+
+                <div className="log-mini-bar" aria-hidden="true">
+                  <span style={{ width: `${s.progress}%` }} />
+                </div>
+
+                <div className="log-unit-bottom">
+                  <button
+                    type="button"
+                    className="sys-action-chip"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      stopGuide();
+                      const next = cycleVehicle(s.id);
+                      if (next) showNotice(`Envío #${s.id} asignado a ${next}`);
+                    }}
+                  >
+                    {s.vehicle}
+                  </button>
+                  <span className="log-pct-label">{s.progress}%</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="sys-footer-bar">
+          <span className="sys-hint sys-hint-keep">
+            Elegido: <strong>#{activeShip.id} · {activeShip.route}</strong>
+          </span>
+          <button type="button" className="sys-primary-btn" onClick={() => onSwitchModule(1)}>
+            <span>Seguir GPS</span>
+            <ArrowRight size={13} />
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // ================= PANTALLA 1: RUTA GPS EN VIVO =================
+  if (screen === 1) {
+    return (
+      <div className="sys-view">
+        <div className="sys-toolbar">
+          <span className="sys-title">#{activeShip.id} · {activeShip.vehicle}</span>
+          <span className={`sys-status-btn ${activeShip.eta === 0 ? 'tone-green' : 'tone-blue'}`}>
+            {activeShip.eta === 0 ? 'En destino' : `Llega en ${activeShip.eta} min`}
+          </span>
+        </div>
+
+        <div className="app-gps-nodes">
+          <span className="gps-stop gps-stop-done">Almacén</span>
+          <span className={`gps-stop ${activeShip.progress < 100 ? 'gps-stop-active' : 'gps-stop-done'}`}>
+            En camino (<NumberFlow value={activeShip.progress} suffix="%" />)
+          </span>
+          <span className={`gps-stop ${activeShip.progress === 100 ? 'gps-stop-done' : ''}`}>Cliente</span>
+        </div>
+
+        <div className="sys-chart-strip">
+          <LimaGeoMap
+            mode="route"
+            shipmentId={activeShip.id}
+            progress={activeShip.progress}
+            height={150}
+          />
+        </div>
+
+        <div className="sys-footer-bar">
+          <button
+            type="button"
+            className="sys-action-chip"
+            onClick={() => {
+              stopGuide();
+              const pct = advanceRoute();
+              showNotice(`Envío #${activeShip.id}: avance al ${pct}%`);
+            }}
+          >
+            <MapPin size={12} />
+            <span>Avanzar tramo</span>
+          </button>
+          <button type="button" className="sys-primary-btn" onClick={() => onSwitchModule(2)}>
+            <span>Capturar firma</span>
+            <ArrowRight size={13} />
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // ================= PANTALLA 2: CONFORMIDAD & FIRMA DIGITAL =================
+  return (
+    <div className="sys-view">
+      <div className="sys-toolbar">
+        <span className="sys-title">Guía {activeShip.guide} · {activeShip.route}</span>
+        <span className={`sys-status-btn ${activeShip.status === 'Entregado' ? 'tone-green' : 'tone-amber'}`}>
+          {activeShip.status}
+        </span>
+      </div>
+
+      <SignaturePadField
+        onInteract={stopGuide}
+        onSignedChange={setHasSignature}
+      />
+
+      <div className="sys-footer-bar">
+        <button
+          type="button"
+          className="sys-action-chip"
+          onClick={() => {
+            stopGuide();
+            showNotice(`Constancia ${activeShip.guide} lista para WhatsApp`, 'info');
+          }}
+        >
+          <Send size={12} />
+          <span>Enviar constancia</span>
+        </button>
+
+        <button
+          type="button"
+          className="sys-primary-btn"
+          onClick={() => {
+            stopGuide();
+            if (!hasSignature) {
+              showNotice('Dibuja una firma rápida en el recuadro blanco', 'info');
+              return;
+            }
+            markDelivered();
+            showNotice(`Envío #${selectedShipId} entregado con firma registrada`);
+            onSwitchModule(0);
+          }}
+        >
+          <CheckCircle2 size={13} />
+          <span>Confirmar entrega</span>
+        </button>
+      </div>
+    </div>
+  );
+}
