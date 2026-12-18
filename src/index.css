@@ -762,6 +762,10 @@ a {
   left: 145%;
 }
 
+.btn:active {
+  transform: scale(0.98);
+}
+
 .btn-primary {
   background: var(--btn-primary-gradient);
   border-color: var(--btn-primary-border);

@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import * as Popover from '@radix-ui/react-popover';
 import { motion, AnimatePresence } from 'framer-motion';
-import confetti from 'canvas-confetti';
 import { Palette, Layers, Snowflake, Heart, Zap, Check, ArrowUpRight } from 'lucide-react';
+import { loadStyleFonts } from '../../utils/loadStyleFonts';
 import './StyleStudio.css';
 
 const WEB_STYLES = [
@@ -45,10 +45,11 @@ const StyleStudio = ({ webStyle = 'editorial', onChangeStyle }) => {
 
   const activePreset = WEB_STYLES.find((s) => s.id === webStyle) || WEB_STYLES[0];
 
-  const triggerCelebration = (preset) => {
+  const triggerCelebration = async (preset) => {
     if (typeof window === 'undefined') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    const { default: confetti } = await import('canvas-confetti');
     const rect = triggerRef.current?.getBoundingClientRect();
     const origin = rect
       ? {
@@ -72,13 +73,19 @@ const StyleStudio = ({ webStyle = 'editorial', onChangeStyle }) => {
   };
 
   const handleSelectStyle = (preset) => {
+    loadStyleFonts();
     onChangeStyle?.(preset.id);
     setOpen(false);
     triggerCelebration(preset);
   };
 
+  const handleOpenChange = (nextOpen) => {
+    if (nextOpen) loadStyleFonts();
+    setOpen(nextOpen);
+  };
+
   return (
-    <Popover.Root open={open} onOpenChange={setOpen}>
+    <Popover.Root open={open} onOpenChange={handleOpenChange}>
       <Popover.Trigger asChild>
         <button
           ref={triggerRef}

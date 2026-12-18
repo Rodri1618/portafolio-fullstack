@@ -1,7 +1,9 @@
+import { lazy, Suspense } from 'react';
 import NumberFlow from '@number-flow/react';
 import { ArrowRight, CheckCircle2, Send, Truck, MapPin } from 'lucide-react';
-import SignaturePadField from './SignaturePadField';
-import LimaGeoMap from '../Solutions/LimaGeoMap';
+
+const SignaturePadField = lazy(() => import('./SignaturePadField'));
+const LimaGeoMap = lazy(() => import('../Solutions/LimaGeoMap'));
 
 const SHIP_TONE = {
   'En camino': 'tone-blue',
@@ -130,12 +132,14 @@ export default function LogisticaSimulator({ sim, screen, onSwitchModule, stopGu
         </div>
 
         <div className="sys-chart-strip">
-          <LimaGeoMap
-            mode="route"
-            shipmentId={activeShip.id}
-            progress={activeShip.progress}
-            height={150}
-          />
+          <Suspense fallback={<div style={{ height: 150 }} aria-hidden="true" />}>
+            <LimaGeoMap
+              mode="route"
+              shipmentId={activeShip.id}
+              progress={activeShip.progress}
+              height={150}
+            />
+          </Suspense>
         </div>
 
         <div className="sys-footer-bar">
@@ -170,10 +174,12 @@ export default function LogisticaSimulator({ sim, screen, onSwitchModule, stopGu
         </span>
       </div>
 
-      <SignaturePadField
-        onInteract={stopGuide}
-        onSignedChange={setHasSignature}
-      />
+      <Suspense fallback={<div style={{ height: 140 }} aria-hidden="true" />}>
+        <SignaturePadField
+          onInteract={stopGuide}
+          onSignedChange={setHasSignature}
+        />
+      </Suspense>
 
       <div className="sys-footer-bar">
         <button

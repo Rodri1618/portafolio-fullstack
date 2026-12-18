@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useEffect, useRef, useMemo, lazy, Suspense } from 'react';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import {
   useTable,
@@ -10,7 +10,8 @@ import {
 } from '@tanstack/react-table';
 import { Flame, MapPin, Sparkles, ArrowUpDown, Plus } from 'lucide-react';
 import WebClickHeatmap from './WebClickHeatmap';
-import LimaGeoMap from './LimaGeoMap';
+
+const LimaGeoMap = lazy(() => import('./LimaGeoMap'));
 
 const INITIAL_LEADS = [
   { id: '1', name: 'Carlos Mendoza', intent: '30 licencias empresa · Urgente', score: 94, level: 'Muy alto' },
@@ -170,7 +171,9 @@ export default function IntelligenceDemo() {
             transition={{ duration: 0.22 }}
             className="intel-panel"
           >
-            <LimaGeoMap mode="heatmap" height={230} />
+            <Suspense fallback={<div style={{ height: 230 }} aria-hidden="true" />}>
+              <LimaGeoMap mode="heatmap" height={230} />
+            </Suspense>
           </motion.div>
         )}
 

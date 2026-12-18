@@ -31,8 +31,8 @@ const Workflow = () => {
       <div className="container">
         <motion.div
           className="section-header"
-          initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.55, ease: easeEditorial }}
         >
@@ -62,17 +62,12 @@ const Workflow = () => {
                 transition={{ duration: 0.48, delay: 0.12 + idx * 0.1, ease: easeEditorial }}
               >
                 <div className="workflow-node">
-                  <motion.span
+                  <span
                     className="workflow-icon-badge"
-                    animate={{ y: [0, -3.5, 0] }}
-                    transition={{
-                      duration: 3.8 + idx * 0.55,
-                      repeat: Infinity,
-                      ease: 'easeInOut'
-                    }}
+                    style={{ animationDelay: `${idx * 0.45}s` }}
                   >
                     {item.icon}
-                  </motion.span>
+                  </span>
                   <span className="workflow-num-tag">{item.num}</span>
                 </div>
                 <h3 className="workflow-title">{item.title}</h3>

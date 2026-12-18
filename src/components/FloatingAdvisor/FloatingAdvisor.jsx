@@ -115,7 +115,7 @@ const FloatingAdvisor = () => {
             <div className="advisor-header">
               <div className="advisor-author">
                 <div className="advisor-avatar-mask">
-                  <img src="/profile.webp" alt="Rodrigo Dulanto" className="advisor-avatar" />
+                  <img src="/profile.webp" alt="Rodrigo Dulanto" className="advisor-avatar" width="40" height="40" loading="lazy" decoding="async" />
                 </div>
                 <div>
                   <span className="advisor-badge">{styleMeta.badge}</span>

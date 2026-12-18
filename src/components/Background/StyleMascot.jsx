@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import confetti from 'canvas-confetti';
 import './StyleMascot.css';
 
 const MASCOT_META = {
@@ -235,7 +234,7 @@ const StyleMascot = () => {
   const meta = MASCOT_META[webStyle];
   if (!meta) return null;
 
-  const handleMascotClick = () => {
+  const handleMascotClick = async () => {
     setIsHopping(true);
     if (hopTimerRef.current) window.clearTimeout(hopTimerRef.current);
     hopTimerRef.current = window.setTimeout(() => setIsHopping(false), 620);
@@ -244,6 +243,7 @@ const StyleMascot = () => {
     timerRef.current = window.setTimeout(() => setShowBubble(false), 2800);
 
     if (typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const { default: confetti } = await import('canvas-confetti');
       const rect = btnRef.current?.getBoundingClientRect();
       confetti({
         particleCount: webStyle === 'blackfriday' ? 48 : 28,

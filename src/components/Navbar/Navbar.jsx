@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
 import StyleStudio from './StyleStudio';
+import { loadStyleFonts } from '../../utils/loadStyleFonts';
 import './Navbar.css';
 
 const Navbar = () => {
@@ -34,6 +35,7 @@ const Navbar = () => {
     if (webStyle === 'editorial') {
       document.documentElement.removeAttribute('data-style');
     } else {
+      loadStyleFonts();
       document.documentElement.setAttribute('data-style', webStyle);
     }
     localStorage.setItem('web-style', webStyle);
@@ -76,7 +78,7 @@ const Navbar = () => {
     <header className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}>
       <div className="container navbar-container">
         <a href="#home" className="navbar-brand">
-          <img src="/favicon.svg" alt="Logo Rodrigo Dulanto" className="brand-favicon" />
+          <img src="/favicon.svg" alt="Logo Rodrigo Dulanto" className="brand-favicon" width="24" height="24" />
           <span className="brand-name">Rodrigo Dulanto</span>
         </a>
 

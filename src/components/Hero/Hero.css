@@ -476,12 +476,56 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: box-shadow 0.24s ease;
+  will-change: transform;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .orbit-glass-icon:hover,
 .orbit-icon-active {
   box-shadow: var(--glass-highlight), var(--mirror-shadow-hover);
+  transform: scale(1.12);
+}
+
+.orbit-glass-icon:active {
+  transform: scale(0.94);
+}
+
+.orbit-float-neg {
+  animation: orbitFloatNeg 4.6s ease-in-out infinite;
+}
+
+.orbit-float-pos {
+  animation: orbitFloatPos 5.2s ease-in-out infinite;
+}
+
+.orbit-float-pos-slow {
+  animation: orbitFloatPos 5.6s ease-in-out infinite;
+}
+
+.orbit-float-neg-slow {
+  animation: orbitFloatNeg 4.9s ease-in-out infinite;
+}
+
+@keyframes orbitFloatNeg {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(-1.5deg);
+  }
+}
+
+@keyframes orbitFloatPos {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(0, 5px, 0) rotate(1.5deg);
+  }
 }
 
 .orbit-icon-tooltip {
@@ -565,7 +609,11 @@
   .prism-orbit,
   .scroll-cue-dot,
   .hero-eyebrow-dot::after,
-  .prism-aurora-glow {
+  .prism-aurora-glow,
+  .orbit-float-neg,
+  .orbit-float-pos,
+  .orbit-float-pos-slow,
+  .orbit-float-neg-slow {
     animation: none;
   }
 }

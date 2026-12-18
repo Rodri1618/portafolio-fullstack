@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import * as Switch from '@radix-ui/react-switch';
 import {
@@ -38,15 +38,16 @@ import {
 } from 'react-icons/si';
 import EmprendedoresSimulator from './EmprendedoresSimulator';
 import { useEmprendedoresPos } from './useEmprendedoresPos';
-import ClinicasSimulator from './ClinicasSimulator';
 import { useClinicasAgenda } from './useClinicasAgenda';
-import InmobiliariaSimulator from './InmobiliariaSimulator';
 import { useInmobiliariaSim } from './useInmobiliariaSim';
-import RestaurantesSimulator from './RestaurantesSimulator';
 import { useRestauranteSim } from './useRestauranteSim';
-import LogisticaSimulator from './LogisticaSimulator';
 import { useLogisticaSim } from './useLogisticaSim';
 import './TechLaunchpad.css';
+
+const ClinicasSimulator = lazy(() => import('./ClinicasSimulator'));
+const InmobiliariaSimulator = lazy(() => import('./InmobiliariaSimulator'));
+const RestaurantesSimulator = lazy(() => import('./RestaurantesSimulator'));
+const LogisticaSimulator = lazy(() => import('./LogisticaSimulator'));
 
 const easeEditorial = [0.22, 1, 0.36, 1];
 
@@ -246,51 +247,59 @@ const TechLaunchpad = ({ onSelectCategory }) => {
     // ================= 1. CLÍNICAS =================
     if (industryId === 'clinicas') {
       return (
-        <ClinicasSimulator
-          agenda={clinicasAgenda}
-          screen={screen}
-          onSwitchModule={handleSwitchModule}
-          stopGuide={stopGuide}
-          showNotice={showNotice}
-        />
+        <Suspense fallback={<div style={{ minHeight: '280px' }} aria-hidden="true" />}>
+          <ClinicasSimulator
+            agenda={clinicasAgenda}
+            screen={screen}
+            onSwitchModule={handleSwitchModule}
+            stopGuide={stopGuide}
+            showNotice={showNotice}
+          />
+        </Suspense>
       );
     }
 
     // ================= 2. INMOBILIARIA =================
     if (industryId === 'inmobiliaria') {
       return (
-        <InmobiliariaSimulator
-          sim={inmobiliariaSim}
-          screen={screen}
-          onSwitchModule={handleSwitchModule}
-          stopGuide={stopGuide}
-          showNotice={showNotice}
-        />
+        <Suspense fallback={<div style={{ minHeight: '280px' }} aria-hidden="true" />}>
+          <InmobiliariaSimulator
+            sim={inmobiliariaSim}
+            screen={screen}
+            onSwitchModule={handleSwitchModule}
+            stopGuide={stopGuide}
+            showNotice={showNotice}
+          />
+        </Suspense>
       );
     }
 
     // ================= 3. RESTAURANTES =================
     if (industryId === 'restaurantes') {
       return (
-        <RestaurantesSimulator
-          sim={restauranteSim}
-          screen={screen}
-          onSwitchModule={handleSwitchModule}
-          stopGuide={stopGuide}
-          showNotice={showNotice}
-        />
+        <Suspense fallback={<div style={{ minHeight: '280px' }} aria-hidden="true" />}>
+          <RestaurantesSimulator
+            sim={restauranteSim}
+            screen={screen}
+            onSwitchModule={handleSwitchModule}
+            stopGuide={stopGuide}
+            showNotice={showNotice}
+          />
+        </Suspense>
       );
     }
 
     // ================= 4. LOGÍSTICA =================
     return (
-      <LogisticaSimulator
-        sim={logisticaSim}
-        screen={screen}
-        onSwitchModule={handleSwitchModule}
-        stopGuide={stopGuide}
-        showNotice={showNotice}
-      />
+      <Suspense fallback={<div style={{ minHeight: '280px' }} aria-hidden="true" />}>
+        <LogisticaSimulator
+          sim={logisticaSim}
+          screen={screen}
+          onSwitchModule={handleSwitchModule}
+          stopGuide={stopGuide}
+          showNotice={showNotice}
+        />
+      </Suspense>
     );
   };
 
@@ -299,8 +308,8 @@ const TechLaunchpad = ({ onSelectCategory }) => {
       <div className="container">
         <motion.div
           className="section-header"
-          initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.55, ease: easeEditorial }}
         >
@@ -394,7 +403,10 @@ const TechLaunchpad = ({ onSelectCategory }) => {
                   src={active.photo}
                   alt={active.photoAlt}
                   className="sys-real-photo"
+                  width="640"
+                  height="427"
                   loading="lazy"
+                  decoding="async"
                 />
                 <span className="sys-photo-badge">{active.photoBadge}</span>
               </div>

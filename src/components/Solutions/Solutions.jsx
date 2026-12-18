@@ -7,9 +7,11 @@ import {
   Globe,
   Sparkles
 } from 'lucide-react';
-import { WhatsAppDemo, DashboardDemo, CorporateDemo } from './SolutionDemos';
+import { WhatsAppDemo } from './SolutionDemos';
 import './Solutions.css';
 
+const DashboardDemo = lazy(() => import('./DashboardDemo'));
+const CorporateDemo = lazy(() => import('./CorporateDemo'));
 const IntelligenceDemo = lazy(() => import('./IntelligenceDemo'));
 
 const easeEditorial = [0.22, 1, 0.36, 1];
@@ -75,7 +77,13 @@ const Solutions = () => {
 
   const renderInteractiveStage = () => {
     if (active.id === 'ecommerce') return <WhatsAppDemo />;
-    if (active.id === 'sistemas') return <DashboardDemo />;
+    if (active.id === 'sistemas') {
+      return (
+        <Suspense fallback={<div style={{ minHeight: '340px' }} aria-hidden="true" />}>
+          <DashboardDemo />
+        </Suspense>
+      );
+    }
     if (active.id === 'inteligencia') {
       return (
         <Suspense fallback={<div style={{ minHeight: '340px' }} aria-hidden="true" />}>
@@ -83,7 +91,11 @@ const Solutions = () => {
         </Suspense>
       );
     }
-    return <CorporateDemo />;
+    return (
+      <Suspense fallback={<div style={{ minHeight: '340px' }} aria-hidden="true" />}>
+        <CorporateDemo />
+      </Suspense>
+    );
   };
 
   return (
@@ -91,8 +103,8 @@ const Solutions = () => {
       <div className="container">
         <motion.div
           className="section-header"
-          initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.55, ease: easeEditorial }}
         >

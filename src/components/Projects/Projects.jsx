@@ -33,7 +33,10 @@ const ProjectVisual = ({ project, featured = false }) => {
           src={currentImageSrc}
           alt={`${project.title} - ${currentImg + 1}`}
           className={`project-image ${project.imageClass || ''} ${isLogoImage ? 'project-image-logo' : ''}`}
+          width={project.imgWidth}
+          height={project.imgHeight}
           loading="lazy"
+          decoding="async"
           initial={{ opacity: 0.45 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0.45 }}
@@ -70,6 +73,8 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
       description:
         'Asistente de tienda para cliente: cotiza perfumes y arma pedidos con stock real 24/7.',
       images: ['/mini-chatbot.webp'],
+      imgWidth: 1040,
+      imgHeight: 968,
       imageClass: 'project-image-bot',
       frameClass: 'project-visual-frame-bot',
       live: 'https://wa.me/51944228935?text=Hola%20Mini,%20quiero%20consultar%20sobre%20sus%20perfumes%20y%20decants.',
@@ -82,6 +87,8 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
       title: 'Mini Fragancias',
       description: 'Catálogo online conectado a WhatsApp con gestión de stock.',
       images: ['/image-minifragancia.webp'],
+      imgWidth: 1272,
+      imgHeight: 1237,
       live: 'https://www.minifragancia.com/',
       ctaLabel: 'Visitar sitio'
     },
@@ -92,9 +99,11 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
       title: 'Vibe Pass',
       description: 'Entradas digitales con validación QR al instante desde el celular.',
       images: ['/image-vibepass.webp'],
+      imgWidth: 1367,
+      imgHeight: 1150,
       imageClass: 'project-image-vibepass',
       live: 'https://vibepass-one.vercel.app/',
-      ctaLabel: 'Ver plataforma'
+      ctaLabel: 'Ver app QR'
     },
     {
       id: 3,
@@ -103,6 +112,8 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
       title: 'Control y Reportes HSE',
       description: 'Inspecciones, seguimiento de tareas y reportes en la nube.',
       images: ['/image-hse.webp'],
+      imgWidth: 1536,
+      imgHeight: 1024,
       imageClass: 'project-image-hse',
       live: 'https://app.riskpreventionperu.com/',
       ctaLabel: 'Ver sistema'
@@ -114,9 +125,11 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
       title: 'RPP Bowtie SaaS',
       description: 'Plataforma multi-empresa para gestión de riesgos y roles.',
       images: ['/image-bowtie.webp'],
+      imgWidth: 1536,
+      imgHeight: 1024,
       imageClass: 'project-image-hse',
       live: 'https://bowtie.riskpreventionperu.com/',
-      ctaLabel: 'Ver plataforma'
+      ctaLabel: 'Ver plataforma SaaS'
     }
   ];
 
@@ -138,8 +151,8 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
       <div className="container">
         <motion.div
           className="section-header"
-          initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.55, ease: easeEditorial }}
         >
@@ -241,6 +254,7 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
                     target="_blank"
                     rel="noopener noreferrer"
                     className="project-entry-media"
+                    aria-label={project.title}
                   >
                     <ProjectVisual project={project} />
                   </a>
