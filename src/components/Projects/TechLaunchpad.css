@@ -334,6 +334,7 @@
 /* Espacio de Trabajo Derecho Abierto */
 .sys-workspace {
   position: relative;
+  min-width: 0;
   padding: 1.25rem 1.45rem;
   display: flex;
   flex-direction: column;
@@ -607,12 +608,15 @@
 .sys-calendar-layout {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: 1.15rem;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  min-width: 0;
 }
 
 .sys-daypicker-wrap {
-  padding-right: 0.75rem;
+  min-width: 0;
+  padding-right: 0.9rem;
   border-right: 1px solid var(--mirror-seam);
 }
 
@@ -658,6 +662,8 @@
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  min-width: 0;
+  width: 100%;
 }
 
 .sys-seg-group {
@@ -1422,13 +1428,234 @@
 }
 
 .cli-mini-avatar {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   object-fit: cover;
   object-position: center top;
   border: 1px solid var(--mirror-seam);
   flex-shrink: 0;
+}
+
+.cli-label-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.cli-time-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.42rem;
+  width: 100%;
+}
+
+.cli-time-btn {
+  padding: 0.46rem 0.4rem;
+  border-radius: 8px;
+  border: 1px solid var(--mirror-seam);
+  background: var(--surface-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.cli-time-btn:hover {
+  color: var(--text-primary);
+  border-color: rgba(var(--accent-rgb), 0.38);
+}
+
+.cli-time-active {
+  background: var(--badge-bg);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.cli-seg-track {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid var(--mirror-seam);
+  background: var(--surface-subtle);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cli-seg-option {
+  padding: 0.42rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.cli-seg-option:hover {
+  color: var(--text-primary);
+}
+
+.cli-seg-active {
+  background: var(--bg-glass-strong);
+  border-color: var(--mirror-seam);
+  color: var(--accent-primary);
+  box-shadow: 0 1px 4px rgba(2, 6, 23, 0.12);
+}
+
+.cli-reminder-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding-top: 0.65rem;
+  margin-top: 0.1rem;
+  border-top: 1px solid var(--mirror-seam);
+}
+
+.cli-reminder-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  min-width: 0;
+}
+
+.cli-reminder-label svg {
+  color: var(--accent-success);
+  flex-shrink: 0;
+}
+
+.cli-reminder-row .radix-switch {
+  flex-shrink: 0;
+}
+
+/* Digital Appointment Pass (Desktop + Mobile) */
+.cli-pass-board {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--mirror-seam);
+  border-bottom: 1px solid var(--mirror-seam);
+}
+
+.cli-pass-qr-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.cli-pass-code {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.cli-pass-center {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  min-width: 0;
+}
+
+.cli-pass-center .cli-pass-doc-row {
+  margin-bottom: 0;
+}
+
+.cli-pass-center .cli-pass-doc-row strong {
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.cli-pass-center .cli-pass-doc-row span {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.cli-pass-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 0.9rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--mirror-seam);
+}
+
+.cli-pass-spec {
+  display: flex;
+  flex-direction: column;
+  gap: 0.06rem;
+  min-width: 0;
+}
+
+.cli-pass-spec span {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.cli-pass-spec strong {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cli-pass-total-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.18rem;
+  padding-left: 1.15rem;
+  border-left: 1px dashed var(--mirror-seam);
+}
+
+.cli-pass-tariff-tag {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cli-pass-amount {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent-success);
+}
+
+.cli-pass-gate {
+  font-size: 0.68rem;
+  color: var(--text-muted);
 }
 
 /* =========================================================
@@ -1848,13 +2075,13 @@
   }
 
   .sys-calendar-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.85rem;
   }
 
   .sys-daypicker-wrap {
     padding-right: 0;
-    padding-bottom: 0.65rem;
+    padding-bottom: 0.7rem;
     border-right: none;
     border-bottom: 1px solid var(--mirror-seam);
     display: flex;
@@ -2058,9 +2285,46 @@
     border-bottom-color: var(--accent-primary);
   }
 
-  .cli-pass-doc-row {
+  .sys-pass-panel .cli-pass-doc-row {
     justify-content: center;
     text-align: left;
+  }
+
+  .cli-pass-board .cli-pass-doc-row {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .sys-daypicker-wrap .rdp-root {
+    --rdp-day-height: 25px;
+    --rdp-day-width: 25px;
+    --rdp-day_button-height: 24px;
+    --rdp-day_button-width: 24px;
+    font-size: 0.7rem;
+  }
+
+  .cli-pass-board {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+    padding: 0.8rem 0;
+  }
+
+  .cli-pass-specs {
+    gap: 0.45rem 0.65rem;
+  }
+
+  .cli-pass-total-col {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 0;
+    padding-top: 0.68rem;
+    border-left: none;
+    border-top: 1px dashed var(--mirror-seam);
+  }
+
+  .cli-pass-gate {
+    display: none;
   }
 
   .rest-bill-controls {

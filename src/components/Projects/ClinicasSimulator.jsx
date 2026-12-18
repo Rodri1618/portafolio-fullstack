@@ -4,7 +4,7 @@ import 'react-day-picker/style.css';
 import { QRCodeSVG } from 'qrcode.react';
 import NumberFlow from '@number-flow/react';
 import * as Switch from '@radix-ui/react-switch';
-import { ArrowRight, Send, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Clock, MessageCircle, Send, ShieldCheck } from 'lucide-react';
 
 const CHECKIN_TONE = {
   Confirmada: 'tone-green',
@@ -127,13 +127,17 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
 
           <div className="sys-calendar-side">
             <div className="sys-field-block">
-              <span className="sys-micro-label">Hora</span>
-              <div className="sys-seg-group">
+              <span className="sys-micro-label cli-label-row">
+                <Clock size={12} aria-hidden="true" />
+                <span>Hora disponible</span>
+              </span>
+              <div className="cli-time-grid" role="group" aria-label="Hora disponible">
                 {['09:30', '11:00', '16:30'].map((t) => (
                   <button
                     key={t}
                     type="button"
-                    className={`sys-seg-btn ${selectedTime === t ? 'sys-seg-active' : ''}`}
+                    aria-pressed={selectedTime === t}
+                    className={`cli-time-btn ${selectedTime === t ? 'cli-time-active' : ''}`}
                     onClick={() => {
                       stopGuide();
                       setSelectedTime(t);
@@ -146,13 +150,14 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
             </div>
 
             <div className="sys-field-block">
-              <span className="sys-micro-label">Modalidad y tarifa</span>
-              <div className="sys-seg-group">
+              <span className="sys-micro-label">Modalidad</span>
+              <div className="cli-seg-track" role="group" aria-label="Modalidad">
                 {['Presencial', 'Teleconsulta'].map((mod) => (
                   <button
                     key={mod}
                     type="button"
-                    className={`sys-seg-btn ${modality === mod ? 'sys-seg-active' : ''}`}
+                    aria-pressed={modality === mod}
+                    className={`cli-seg-option ${modality === mod ? 'cli-seg-active' : ''}`}
                     onClick={() => {
                       stopGuide();
                       setModality(mod);
@@ -162,32 +167,41 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
                   </button>
                 ))}
               </div>
-              <div className="sys-seg-group">
+            </div>
+
+            <div className="sys-field-block">
+              <span className="sys-micro-label">Cobertura y tarifa</span>
+              <div className="cli-seg-track" role="group" aria-label="Cobertura y tarifa">
                 <button
                   type="button"
-                  className={`sys-seg-btn ${coverage === 'eps' ? 'sys-seg-active' : ''}`}
+                  aria-pressed={coverage === 'eps'}
+                  className={`cli-seg-option ${coverage === 'eps' ? 'cli-seg-active' : ''}`}
                   onClick={() => {
                     stopGuide();
                     setCoverage('eps');
                   }}
                 >
-                  EPS S/ {activeDoc.epsPrice}
+                  EPS · S/ {activeDoc.epsPrice}
                 </button>
                 <button
                   type="button"
-                  className={`sys-seg-btn ${coverage === 'particular' ? 'sys-seg-active' : ''}`}
+                  aria-pressed={coverage === 'particular'}
+                  className={`cli-seg-option ${coverage === 'particular' ? 'cli-seg-active' : ''}`}
                   onClick={() => {
                     stopGuide();
                     setCoverage('particular');
                   }}
                 >
-                  Particular S/ {activeDoc.regularPrice}
+                  Particular · S/ {activeDoc.regularPrice}
                 </button>
               </div>
             </div>
 
-            <div className="sys-switch-row">
-              <label htmlFor="wa-rem-switch" className="sys-micro-label">Aviso WhatsApp (-24h)</label>
+            <div className="cli-reminder-row">
+              <label htmlFor="wa-rem-switch" className="cli-reminder-label">
+                <MessageCircle size={13} aria-hidden="true" />
+                <span>Aviso WhatsApp (-24h)</span>
+              </label>
               <Switch.Root
                 id="wa-rem-switch"
                 className="radix-switch"
@@ -248,17 +262,21 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
         </button>
       </div>
 
-      <div className="sys-pass-panel">
-        <div className="sys-qr-frame">
-          <QRCodeSVG
-            value={clinicQrValue}
-            size={84}
-            bgColor="#ffffff"
-            fgColor="#0f172a"
-            level="M"
-          />
+      <div className="cli-pass-board">
+        <div className="cli-pass-qr-col">
+          <div className="sys-qr-frame">
+            <QRCodeSVG
+              value={clinicQrValue}
+              size={84}
+              bgColor="#ffffff"
+              fgColor="#0f172a"
+              level="M"
+            />
+          </div>
+          <span className="cli-pass-code">#{bookingCode}</span>
         </div>
-        <div className="sys-pass-details">
+
+        <div className="cli-pass-center">
           <div className="cli-pass-doc-row">
             <img src={activeDoc.image} alt={activeDoc.doctor} className="cli-mini-avatar" />
             <div>
@@ -266,14 +284,35 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
               <span>{activeDoc.doctor} · {activeDoc.cmp}</span>
             </div>
           </div>
-          <span>
-            {formattedDate} · {selectedTime} · {modality}
-            {waReminder ? ' · Aviso WhatsApp -24h' : ''}
+
+          <div className="cli-pass-specs">
+            <div className="cli-pass-spec">
+              <span>Fecha</span>
+              <strong>{formattedDate}</strong>
+            </div>
+            <div className="cli-pass-spec">
+              <span>Hora</span>
+              <strong>{selectedTime}</strong>
+            </div>
+            <div className="cli-pass-spec">
+              <span>Modalidad</span>
+              <strong>{modality}</strong>
+            </div>
+            <div className="cli-pass-spec">
+              <span>Recordatorio</span>
+              <strong>{waReminder ? 'WhatsApp -24h' : 'Sin aviso'}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div className="cli-pass-total-col">
+          <span className="cli-pass-tariff-tag">
+            Tarifa {coverage === 'eps' ? 'EPS' : 'Particular'}
           </span>
-          <span className="sys-amount-inline">
-            Total:{' '}
+          <strong className="cli-pass-amount">
             <NumberFlow value={fee} prefix="S/ " suffix=".00" className="sys-number-flow" />
-          </span>
+          </strong>
+          <span className="cli-pass-gate">Check-in en recepción</span>
         </div>
       </div>
 
