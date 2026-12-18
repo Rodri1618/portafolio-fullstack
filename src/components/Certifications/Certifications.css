@@ -3,25 +3,12 @@
   background-color: var(--bg-band-certs);
 }
 
-.cert-section::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background: radial-gradient(ellipse 62% 44% at 50% 58%, rgba(var(--accent-secondary-rgb), 0.08) 0%, rgba(var(--accent-rgb), 0.1) 48%, transparent 74%);
-}
-
-[data-theme='light'] .cert-section::after {
-  background: radial-gradient(ellipse 62% 44% at 50% 58%, rgba(var(--accent-secondary-rgb), 0.05) 0%, rgba(var(--accent-rgb), 0.07) 48%, transparent 74%);
-}
-
 /* Open Swiss Architectural Hairline Ledger (Zero Card Box) */
 .cert-ledger {
-  max-width: 1020px;
+  max-width: 980px;
   margin: 0 auto;
-  border-top: 1px solid var(--mirror-seam);
-  border-bottom: 1px solid var(--mirror-seam);
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
 }
 
 .cert-degree-row {

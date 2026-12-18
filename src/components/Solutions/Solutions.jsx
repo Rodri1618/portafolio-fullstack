@@ -8,13 +8,13 @@ import {
   Sparkles
 } from 'lucide-react';
 import { WhatsAppDemo } from './SolutionDemos';
+import { AppleSection, AppleSequence, AppleItem } from '../Motion/AppleMotion';
+import { APPLE_EASE } from '../../utils/appleMotion';
 import './Solutions.css';
 
 const DashboardDemo = lazy(() => import('./DashboardDemo'));
 const CorporateDemo = lazy(() => import('./CorporateDemo'));
 const IntelligenceDemo = lazy(() => import('./IntelligenceDemo'));
-
-const easeEditorial = [0.22, 1, 0.36, 1];
 
 const SOLUTIONS = [
   {
@@ -99,18 +99,12 @@ const Solutions = () => {
   };
 
   return (
-    <section id="solutions" className="section section-muted solutions-section">
+    <AppleSection id="solutions" className="section section-muted solutions-section">
       <div className="container">
-        <motion.div
-          className="section-header"
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.55, ease: easeEditorial }}
-        >
-          <span className="section-index">01 · Soluciones</span>
-          <h2 className="section-heading">Sistemas y webs a medida</h2>
-        </motion.div>
+        <AppleSequence className="section-header" stagger={0.09} amount={0.3}>
+          <AppleItem as="span" className="section-index">01 · Soluciones</AppleItem>
+          <AppleItem as="h2" className="section-heading">Sistemas y webs a medida</AppleItem>
+        </AppleSequence>
 
         <motion.div
           className="solutions-tabs"
@@ -119,7 +113,7 @@ const Solutions = () => {
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.5, delay: 0.08, ease: easeEditorial }}
+          transition={{ duration: 0.55, delay: 0.1, ease: APPLE_EASE }}
         >
           {SOLUTIONS.map((item) => {
             const isSelected = item.id === activeId;
@@ -136,7 +130,7 @@ const Solutions = () => {
                   <motion.span
                     layoutId="activeSolutionTab"
                     className="solution-tab-indicator"
-                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}
                 <span className="solution-tab-content">
@@ -148,47 +142,52 @@ const Solutions = () => {
           })}
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.6, delay: 0.12, ease: easeEditorial }}
-        >
-          <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active.id}
+            className="solution-stage"
+            initial={{ opacity: 0, y: 14, scale: 0.99 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.99 }}
+            transition={{ duration: 0.34, ease: APPLE_EASE }}
+          >
+            <div className="stage-content">
+              <motion.h3
+                className="stage-title"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: 0.04, ease: APPLE_EASE }}
+              >
+                {active.title}
+              </motion.h3>
+
+              <ul className="stage-points">
+                {active.points.map((pt, i) => (
+                  <motion.li
+                    key={`${active.id}-${i}`}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.36, delay: 0.1 + i * 0.08, ease: APPLE_EASE }}
+                  >
+                    <Check size={15} className="point-check" />
+                    <span>{pt}</span>
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+
             <motion.div
-              key={active.id}
-              className="solution-stage"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.24, ease: easeEditorial }}
+              className="stage-preview"
+              initial={{ opacity: 0, scale: 0.985 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.42, delay: 0.08, ease: APPLE_EASE }}
             >
-              <div className="stage-content">
-                <h3 className="stage-title">{active.title}</h3>
-
-                <ul className="stage-points">
-                  {active.points.map((pt, i) => (
-                    <motion.li
-                      key={`${active.id}-${i}`}
-                      initial={{ opacity: 0, x: -6 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.25, delay: 0.05 + i * 0.05, ease: easeEditorial }}
-                    >
-                      <Check size={15} className="point-check" />
-                      <span>{pt}</span>
-                    </motion.li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="stage-preview">
-                {renderInteractiveStage()}
-              </div>
+              {renderInteractiveStage()}
             </motion.div>
-          </AnimatePresence>
-        </motion.div>
+          </motion.div>
+        </AnimatePresence>
       </div>
-    </section>
+    </AppleSection>
   );
 };
 

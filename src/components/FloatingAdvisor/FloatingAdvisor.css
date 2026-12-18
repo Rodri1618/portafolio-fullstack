@@ -8,223 +8,50 @@
   align-items: flex-end;
 }
 
-/* Frosted Specular WhatsApp Launcher (Compact & Style-Adaptive) */
+/* Minimal Circular WhatsApp Launcher */
 .advisor-launcher-btn {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 54px;
-  height: 54px;
-  border-radius: 16px;
-  background: linear-gradient(155deg, rgba(34, 197, 94, 0.94) 0%, rgba(22, 163, 74, 0.96) 55%, rgba(21, 128, 61, 0.98) 100%);
-  backdrop-filter: blur(12px) saturate(160%);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  border: 1px solid rgba(167, 243, 208, 0.42);
-  border-top-color: rgba(255, 255, 255, 0.56);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #16a34a;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: #ffffff;
   cursor: pointer;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.36),
-    0 6px 14px rgba(21, 128, 61, 0.28),
-    0 14px 28px rgba(0, 0, 0, 0.32);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-radius 0.25s ease, background 0.25s ease;
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease;
 }
 
 [data-theme='light'] .advisor-launcher-btn {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    0 6px 14px rgba(21, 128, 61, 0.24),
-    0 14px 26px rgba(15, 23, 42, 0.16);
-}
-
-.launcher-sheen-clip {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.launcher-sheen-clip::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -130%;
-  width: 68%;
-  height: 100%;
-  background: linear-gradient(108deg, transparent 0%, rgba(255, 255, 255, 0.32) 50%, transparent 100%);
-  transform: skewX(-20deg);
-  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.advisor-launcher-btn:hover .launcher-sheen-clip::after {
-  left: 145%;
+  box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.18);
 }
 
 .advisor-launcher-btn:hover {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.46),
-    0 8px 20px rgba(22, 163, 74, 0.38),
-    0 18px 34px rgba(0, 0, 0, 0.36);
-}
-
-[data-theme='light'] .advisor-launcher-btn:hover {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.46),
-    0 8px 18px rgba(22, 163, 74, 0.3),
-    0 18px 32px rgba(15, 23, 42, 0.2);
-}
-
-.advisor-launcher-btn:active {
-  transform: translateY(0);
+  background: #15803d;
+  box-shadow: 0 16px 34px -8px rgba(22, 163, 74, 0.38);
 }
 
 .launcher-wa-icon {
-  position: relative;
-  z-index: 1;
   color: #ffffff;
   flex-shrink: 0;
-  transition: color 0.2s ease, transform 0.2s ease;
 }
 
-.advisor-launcher-btn:hover .launcher-wa-icon {
-  transform: scale(1.06);
-}
-
-/* Subtle Live Dot (Editorial Default) */
-.launcher-online-dot {
-  position: absolute;
-  top: -3px;
-  right: -3px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #34d399;
-  border: 2px solid var(--bg-canvas);
-  box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
-}
-
-/* Style-Adaptive Corner Micro-Badges */
-.launcher-style-badge {
-  position: absolute;
-  top: -5px;
-  right: -5px;
-  z-index: 2;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid var(--bg-canvas);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
-}
-
-/* 1. Navidad Style: Pine-Emerald Medallion + Warm Gold Spark */
-[data-style='navidad'] .advisor-launcher-btn {
-  border-radius: 50%;
-  background: linear-gradient(155deg, #16a34a 0%, #15803d 52%, #14532d 100%);
-  border-color: rgba(212, 175, 55, 0.72);
-  border-top-color: rgba(254, 240, 138, 0.82);
-  box-shadow:
-    inset 0 1px 0 rgba(254, 240, 138, 0.42),
-    0 0 0 3px rgba(212, 175, 55, 0.16),
-    0 12px 26px rgba(0, 0, 0, 0.34);
-}
-
-[data-style='navidad'] .advisor-launcher-btn:hover {
-  box-shadow:
-    inset 0 1px 0 rgba(254, 240, 138, 0.55),
-    0 0 0 4px rgba(212, 175, 55, 0.26),
-    0 16px 32px rgba(0, 0, 0, 0.4);
-}
-
-.badge-navidad {
-  background: linear-gradient(145deg, #facc15 0%, #b45309 100%);
-  color: #ffffff;
-}
-
-/* 2. San Valentín Style: Rounded Orb + Rose Coral Halo & Heartbeat */
-[data-style='sanvalentin'] .advisor-launcher-btn {
-  border-radius: 50%;
-  background: linear-gradient(155deg, #22c55e 0%, #16a34a 55%, #065f46 100%);
-  border-color: rgba(253, 164, 175, 0.65);
-  border-top-color: rgba(255, 228, 230, 0.78);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    0 0 0 3px rgba(244, 63, 94, 0.16),
-    0 12px 26px rgba(190, 18, 60, 0.24);
-}
-
-[data-style='sanvalentin'] .advisor-launcher-btn:hover {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.48),
-    0 0 0 4px rgba(244, 63, 94, 0.26),
-    0 16px 32px rgba(190, 18, 60, 0.32);
-}
-
-.badge-sanvalentin {
-  background: linear-gradient(145deg, #fb7185 0%, #be123c 100%);
-  color: #ffffff;
-  animation: heartPulse 2.4s ease-in-out infinite;
-}
-
-@keyframes heartPulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.14);
-  }
-}
-
-/* 3. Black Friday Style: High-Contrast Emerald Glass + Volt Yellow Rim & Flash Badge */
-[data-style='blackfriday'] .advisor-launcher-btn {
-  border-radius: 14px;
-  background: linear-gradient(145deg, #25d366 0%, #16a34a 58%, #15803d 100%);
-  border: 2px solid #facc15;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 0 18px rgba(34, 197, 94, 0.42),
-    0 12px 26px rgba(0, 0, 0, 0.45);
-}
-
-[data-style='blackfriday'] .advisor-launcher-btn:hover {
-  background: linear-gradient(145deg, #2ee473 0%, #16a34a 55%, #166534 100%);
-  border-color: #fde047;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.56),
-    0 0 24px rgba(250, 204, 21, 0.35),
-    0 14px 30px rgba(22, 163, 74, 0.45);
-}
-
-[data-style='blackfriday'] .launcher-wa-icon {
-  color: #ffffff;
-}
-
-.badge-blackfriday {
-  border-radius: 6px;
-  background: linear-gradient(145deg, #ef4444 0%, #b91c1c 100%);
-  color: #fde047;
-}
-
-/* Single Mirror-Glass Popover (Hairline-Divided Internals, Zero Nested Cards) */
+/* Clean Frosted Popover (Zero Card Nesting) */
 .advisor-modal {
-  width: 344px;
-  padding: 1.25rem;
+  width: 336px;
+  padding: 1.2rem;
   border-radius: 20px;
   background: var(--bg-glass-strong);
+  border: 1px solid var(--border-strong);
   backdrop-filter: var(--glass-blur-strong);
   -webkit-backdrop-filter: var(--glass-blur-strong);
+  box-shadow: var(--mirror-shadow);
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-}
-
-[data-style='blackfriday'] .advisor-modal {
-  border-radius: 16px;
 }
 
 .advisor-header {
@@ -233,7 +60,7 @@
   justify-content: space-between;
   gap: 0.65rem;
   padding-bottom: 0.7rem;
-  border-bottom: 1px solid var(--mirror-seam);
+  border-bottom: 1px solid var(--border-hairline);
 }
 
 .advisor-author {
@@ -243,11 +70,11 @@
 }
 
 .advisor-avatar-mask {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   overflow: hidden;
-  border: 1px solid var(--glass-border-strong);
+  border: 1px solid var(--border-hairline);
   flex-shrink: 0;
 }
 
@@ -262,38 +89,37 @@
 
 .advisor-badge {
   display: inline-block;
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--accent-warm);
+  color: var(--text-muted);
 }
 
 .advisor-author h4 {
   font-size: 0.92rem;
   color: var(--text-primary);
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .advisor-close-btn {
   width: 28px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: 50%;
   background: transparent;
-  border: 1px solid var(--glass-border);
+  border: 1px solid var(--border-hairline);
   color: var(--text-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: var(--transition-smooth);
+  transition: color 0.18s ease, background 0.18s ease;
 }
 
 .advisor-close-btn:hover {
   color: var(--text-primary);
-  border-color: var(--glass-border-strong);
   background: var(--surface-hover);
 }
 
@@ -308,9 +134,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.62rem 0.55rem;
+  padding: 0.6rem 0.5rem;
   border: none;
-  border-bottom: 1px solid var(--mirror-seam);
+  border-bottom: 1px solid var(--border-hairline);
   border-left: 2px solid transparent;
   background: transparent;
   color: var(--text-secondary);
@@ -320,7 +146,7 @@
   line-height: 1.35;
   text-align: left;
   cursor: pointer;
-  transition: var(--transition-smooth);
+  transition: color 0.18s ease, background 0.18s ease;
 }
 
 .advisor-option-btn:last-child {
@@ -350,7 +176,7 @@
 
 .advisor-recommendation {
   padding: 0.55rem 0 0.2rem 0.78rem;
-  border-top: 1px solid var(--mirror-seam);
+  border-top: 1px solid var(--border-hairline);
   border-left: 2px solid var(--accent-primary);
   display: flex;
   flex-direction: column;
@@ -374,64 +200,18 @@
   justify-content: center;
   gap: 0.45rem;
   width: 100%;
-  padding: 0.8rem 0.9rem;
-  border-radius: 11px;
-  background: linear-gradient(180deg, rgba(34, 197, 94, 0.84) 0%, rgba(22, 163, 74, 0.92) 100%);
-  border: 1px solid rgba(134, 239, 172, 0.34);
-  border-top-color: rgba(255, 255, 255, 0.46);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 8px 18px -6px rgba(22, 163, 74, 0.46);
+  padding: 0.78rem 1rem;
+  border-radius: 999px;
+  background: #16a34a;
   color: #ffffff;
   font-size: 0.85rem;
-  font-weight: 600;
-  transition: var(--transition-smooth);
+  font-weight: 500;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .advisor-wa-cta:hover {
-  background: linear-gradient(180deg, rgba(34, 197, 94, 0.92) 0%, rgba(21, 128, 61, 0.96) 100%);
+  background: #15803d;
   transform: translateY(-1px);
-}
-
-[data-style='navidad'] .advisor-wa-cta,
-[data-style='sanvalentin'] .advisor-wa-cta {
-  border-radius: 999px;
-}
-
-[data-style='navidad'] .advisor-wa-cta {
-  border-color: rgba(212, 175, 55, 0.52);
-}
-
-[data-style='sanvalentin'] .advisor-wa-cta {
-  border-color: rgba(253, 164, 175, 0.55);
-}
-
-[data-style='blackfriday'] .advisor-wa-cta {
-  border-radius: 10px;
-  background: linear-gradient(135deg, #25d366 0%, #16a34a 58%, #15803d 100%);
-  border: 1.5px solid #facc15;
-  color: #ffffff;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    0 10px 22px -6px rgba(22, 163, 74, 0.5);
-}
-
-[data-style='blackfriday'] .advisor-wa-cta svg {
-  color: #ffffff;
-}
-
-[data-style='blackfriday'] .advisor-wa-cta:hover {
-  background: linear-gradient(135deg, #2ee473 0%, #16a34a 55%, #166534 100%);
-  border-color: #fde047;
-  color: #ffffff;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .badge-sanvalentin,
-  .launcher-sheen-clip::after {
-    animation: none;
-    transition: none;
-  }
 }
 
 @media (max-width: 768px) {
@@ -443,14 +223,6 @@
   .advisor-launcher-btn {
     width: 48px;
     height: 48px;
-    border-radius: 14px;
-  }
-
-  .launcher-style-badge {
-    width: 18px;
-    height: 18px;
-    top: -4px;
-    right: -4px;
   }
 
   .advisor-modal {

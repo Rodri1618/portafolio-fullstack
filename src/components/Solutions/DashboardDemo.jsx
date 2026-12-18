@@ -134,25 +134,34 @@ export default function DashboardDemo() {
         </div>
       </div>
 
-      <div className="dash-kpi-grid">
-        <div className="dash-kpi-primary">
-          <span className="dash-metric-label">Ingresos · {current.label.toLowerCase()}</span>
-          <strong className="dash-metric-value">
-            <NumberFlow value={current.salesNum} prefix="S/ " format={{ useGrouping: true }} />
-          </strong>
-        </div>
-
-        <div className="dash-kpi-secondary">
-          <div className="dash-mini-stat">
-            <span className="dash-growth">
-              <TrendingUp size={13} /> {current.growth}
-            </span>
-            <span className="dash-orders">
-              {current.orders} · Ticket <NumberFlow value={current.avgTicketNum} prefix="S/ " />
-            </span>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={period}
+          className="dash-kpi-grid"
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -4 }}
+          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="dash-kpi-primary">
+            <span className="dash-metric-label">Ingresos · {current.label.toLowerCase()}</span>
+            <strong className="dash-metric-value">
+              <NumberFlow value={current.salesNum} prefix="S/ " format={{ useGrouping: true }} />
+            </strong>
           </div>
-        </div>
-      </div>
+
+          <div className="dash-kpi-secondary">
+            <div className="dash-mini-stat">
+              <span className="dash-growth">
+                <TrendingUp size={13} /> {current.growth}
+              </span>
+              <span className="dash-orders">
+                {current.orders} · Ticket <NumberFlow value={current.avgTicketNum} prefix="S/ " />
+              </span>
+            </div>
+          </div>
+        </motion.div>
+      </AnimatePresence>
 
       <div className="dash-chart-card">
         <div className="dash-inspect-bar">
@@ -191,7 +200,8 @@ export default function DashboardDemo() {
                 stroke="#3b82f6"
                 strokeWidth={2.2}
                 fill="url(#dashAreaGrad)"
-                isAnimationActive={false}
+                isAnimationActive={!prefersReduced}
+                animationDuration={550}
               />
             </AreaChart>
           </ResponsiveContainer>

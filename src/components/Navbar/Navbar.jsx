@@ -71,7 +71,7 @@ const Navbar = () => {
     { name: 'Proyectos', href: '#projects' },
     { name: 'Demos', href: '#demos' },
     { name: 'Proceso', href: '#workflow' },
-    { name: 'Respaldo', href: '#certifications' },
+    { name: 'Respaldo', href: '#certifications' }
   ];
 
   return (
@@ -94,11 +94,11 @@ const Navbar = () => {
           <div className="navbar-right">
             <StyleStudio webStyle={webStyle} onChangeStyle={setWebStyle} />
             <button onClick={toggleTheme} className="theme-toggle" aria-label="Cambiar tema">
-              {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
             </button>
             <a href="#contact" className="navbar-cta-link">
               <span>Cotizar</span>
-              <ArrowUpRight size={15} />
+              <ArrowUpRight size={14} />
             </a>
           </div>
         </nav>
@@ -106,7 +106,7 @@ const Navbar = () => {
         <div className="mobile-controls">
           <StyleStudio webStyle={webStyle} onChangeStyle={setWebStyle} />
           <button onClick={toggleTheme} className="theme-toggle" aria-label="Cambiar tema">
-            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </button>
           <button
             className="mobile-toggle"
@@ -114,29 +114,10 @@ const Navbar = () => {
             aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={isOpen}
           >
-            {isOpen ? <X size={20} /> : <Menu size={20} />}
+            {isOpen ? <X size={19} /> : <Menu size={19} />}
           </button>
         </div>
       </div>
-
-      {(webStyle === 'navidad' || webStyle === 'sanvalentin') && (
-        <div className="navbar-fairy-lights" aria-hidden="true">
-          {Array.from({ length: 14 }).map((_, i) => (
-            <span key={i} className={`fairy-bulb bulb-${i % 3}`} style={{ animationDelay: `${(i % 4) * 0.45}s` }} />
-          ))}
-        </div>
-      )}
-
-      {webStyle === 'blackfriday' && (
-        <div className="navbar-bf-ticker" aria-hidden="true">
-          <div className="bf-ticker-track">
-            <span>BLACK FRIDAY · HASTA -60% EN DESARROLLO WEB · CUPOS LIMITADOS ⚡</span>
-            <span>OFERTA FLASH · SISTEMAS CON IA Y WHATSAPP · CONSULTA HOY ⚡</span>
-            <span>BLACK FRIDAY · HASTA -60% EN DESARROLLO WEB · CUPOS LIMITADOS ⚡</span>
-            <span>OFERTA FLASH · SISTEMAS CON IA Y WHATSAPP · CONSULTA HOY ⚡</span>
-          </div>
-        </div>
-      )}
 
       <AnimatePresence>
         {isOpen && (
@@ -145,7 +126,7 @@ const Navbar = () => {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           >
             <ul className="nav-links-mobile">
               {navLinks.map((link) => (

@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import * as Switch from '@radix-ui/react-switch';
+import { AppleSection, AppleSequence, AppleItem } from '../Motion/AppleMotion';
+import { APPLE_EASE } from '../../utils/appleMotion';
 import {
   Stethoscope,
   Building2,
@@ -48,8 +50,6 @@ const ClinicasSimulator = lazy(() => import('./ClinicasSimulator'));
 const InmobiliariaSimulator = lazy(() => import('./InmobiliariaSimulator'));
 const RestaurantesSimulator = lazy(() => import('./RestaurantesSimulator'));
 const LogisticaSimulator = lazy(() => import('./LogisticaSimulator'));
-
-const easeEditorial = [0.22, 1, 0.36, 1];
 
 const INDUSTRIES = [
   {
@@ -304,18 +304,12 @@ const TechLaunchpad = ({ onSelectCategory }) => {
   };
 
   return (
-    <section id="demos" className="section section-demos demos-section">
+    <AppleSection id="demos" className="section section-demos demos-section">
       <div className="container">
-        <motion.div
-          className="section-header"
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.55, ease: easeEditorial }}
-        >
-          <span className="section-index">03 · Demos en vivo</span>
-          <h2 className="section-heading">Simulador por rubro</h2>
-        </motion.div>
+        <AppleSequence className="section-header" stagger={0.09} amount={0.3}>
+          <AppleItem as="span" className="section-index">03 · Demos en vivo</AppleItem>
+          <AppleItem as="h2" className="section-heading">Simulador por rubro</AppleItem>
+        </AppleSequence>
 
         <motion.div
           ref={containerRef}
@@ -323,7 +317,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.12 }}
-          transition={{ duration: 0.55, ease: easeEditorial }}
+          transition={{ duration: 0.6, ease: APPLE_EASE }}
         >
           <div className="launchpad-top-bar">
             <div className="launchpad-tabs" role="tablist" aria-label="Ejemplos por rubro">
@@ -383,7 +377,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
         <div className="browser-test-progress" aria-hidden="true">
           <motion.span
             animate={{ width: `${((screen + 1) / 3) * 100}%` }}
-            transition={{ duration: 0.45, ease: easeEditorial }}
+            transition={{ duration: 0.45, ease: APPLE_EASE }}
           />
         </div>
 
@@ -391,14 +385,19 @@ const TechLaunchpad = ({ onSelectCategory }) => {
           <motion.div
             key={active.id}
             className="mini-system-shell"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            initial={{ opacity: 0, scale: 0.99 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.99 }}
+            transition={{ duration: 0.28, ease: APPLE_EASE }}
           >
-            {/* Columna izquierda: Foto biselada + Pasos 1-2-3 */}
+            {/* Columna izquierda: Foto limpia + Pasos 1-2-3 */}
             <aside className="sys-sidebar">
-              <div className="sys-photo-box mirror-pane" data-mirror>
+              <motion.div
+                className="sys-photo-box"
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.42, ease: APPLE_EASE }}
+              >
                 <img
                   src={active.photo}
                   alt={active.photoAlt}
@@ -409,7 +408,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
                   decoding="async"
                 />
                 <span className="sys-photo-badge">{active.photoBadge}</span>
-              </div>
+              </motion.div>
 
               <nav className="sys-nav" aria-label="Pantallas del sistema">
                 {active.modules.map((mod, idx) => {
@@ -422,6 +421,13 @@ const TechLaunchpad = ({ onSelectCategory }) => {
                       onClick={() => handleSwitchModule(idx)}
                       className={`sys-nav-btn ${isCurrent ? 'sys-nav-active' : ''}`}
                     >
+                      {isCurrent && (
+                        <motion.span
+                          layoutId="activeSysNavIndicator"
+                          className="sys-nav-indicator"
+                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        />
+                      )}
                       <ModIcon size={14} aria-hidden="true" />
                       <span>{mod.label}</span>
                     </button>
@@ -448,7 +454,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
                     initial={{ opacity: 0, y: -6, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -4, scale: 0.97 }}
-                    transition={{ duration: 0.2, ease: easeEditorial }}
+                    transition={{ duration: 0.22, ease: APPLE_EASE }}
                   >
                     {notice.tone === 'info' ? (
                       <Info size={14} className="sys-toast-icon" />
@@ -463,10 +469,10 @@ const TechLaunchpad = ({ onSelectCategory }) => {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`${active.id}-${screen}`}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2, ease: easeEditorial }}
+                  initial={{ opacity: 0, y: 12, scale: 0.988 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -8, scale: 0.99 }}
+                  transition={{ duration: 0.34, ease: APPLE_EASE }}
                   className="sys-workspace-inner"
                 >
                   {renderWorkspace()}
@@ -493,7 +499,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
       </div>
         </motion.div>
       </div>
-    </section>
+    </AppleSection>
   );
 };
 

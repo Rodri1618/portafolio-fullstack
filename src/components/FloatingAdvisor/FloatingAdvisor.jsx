@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronRight, Sparkles, Heart, Zap } from 'lucide-react';
+import { X, ChevronRight } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import './FloatingAdvisor.css';
 
@@ -12,22 +12,22 @@ const STYLE_META = {
     ariaLabel: 'Cotizar por WhatsApp'
   },
   navidad: {
-    badge: 'Campaña Navidad',
-    title: '¿Listo para vender más en fiestas?',
-    ctaLabel: 'Cotizar campaña navideña',
-    ariaLabel: 'Cotizar campaña navideña por WhatsApp'
+    badge: 'Asesoría directa',
+    title: 'Prepara tu tienda y atención',
+    ctaLabel: 'Consultar proyecto',
+    ariaLabel: 'Cotizar por WhatsApp'
   },
   sanvalentin: {
-    badge: 'Edición San Valentín',
-    title: '¿Impulsamos tus ventas de temporada?',
-    ctaLabel: 'Cotizar tienda o bot IA',
-    ariaLabel: 'Cotizar campaña de temporada por WhatsApp'
+    badge: 'Asesoría directa',
+    title: 'Impulsa tus ventas online',
+    ctaLabel: 'Consultar proyecto',
+    ariaLabel: 'Cotizar por WhatsApp'
   },
   blackfriday: {
-    badge: 'Black Friday · Express',
-    title: '¿Escalamos tu web antes del pico?',
-    ctaLabel: 'Lanzar proyecto ya',
-    ariaLabel: 'Lanzar proyecto Black Friday por WhatsApp'
+    badge: 'Asesoría directa',
+    title: 'Escala tu sistema web',
+    ctaLabel: 'Consultar proyecto',
+    ariaLabel: 'Cotizar por WhatsApp'
   }
 };
 
@@ -74,43 +74,17 @@ const FloatingAdvisor = () => {
   const activeSuggestion = MYPE_SUGGESTIONS.find((item) => item.id === selectedId) || MYPE_SUGGESTIONS[0];
   const styleMeta = STYLE_META[webStyle] || STYLE_META.editorial;
 
-  const renderCornerBadge = () => {
-    if (webStyle === 'navidad') {
-      return (
-        <span className="launcher-style-badge badge-navidad" aria-hidden="true">
-          <Sparkles size={10} strokeWidth={2.5} />
-        </span>
-      );
-    }
-    if (webStyle === 'sanvalentin') {
-      return (
-        <span className="launcher-style-badge badge-sanvalentin" aria-hidden="true">
-          <Heart size={9.5} fill="currentColor" strokeWidth={2} />
-        </span>
-      );
-    }
-    if (webStyle === 'blackfriday') {
-      return (
-        <span className="launcher-style-badge badge-blackfriday" aria-hidden="true">
-          <Zap size={10} fill="currentColor" strokeWidth={2.2} />
-        </span>
-      );
-    }
-    return <span className="launcher-online-dot" aria-hidden="true" />;
-  };
-
   return (
     <div className="floating-advisor-wrapper">
       <AnimatePresence mode="wait">
         {isOpen ? (
           <motion.div
             key="advisor-panel"
-            className="advisor-modal mirror-pane"
-            data-mirror
+            className="advisor-modal"
             initial={{ opacity: 0, y: 12, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.97 }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="advisor-header">
               <div className="advisor-author">
@@ -128,7 +102,7 @@ const FloatingAdvisor = () => {
                 onClick={() => setIsOpen(false)}
                 aria-label="Cerrar asistente"
               >
-                <X size={16} />
+                <X size={15} />
               </button>
             </div>
 
@@ -168,20 +142,18 @@ const FloatingAdvisor = () => {
           </motion.div>
         ) : (
           <motion.button
-            key={`advisor-trigger-${webStyle}`}
+            key="advisor-trigger"
             type="button"
             className="advisor-launcher-btn"
             onClick={() => setIsOpen(true)}
             aria-label={styleMeta.ariaLabel}
             initial={{ opacity: 0, y: 10, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            whileHover={{ y: -2, scale: 1.04 }}
+            whileHover={{ y: -2, scale: 1.03 }}
             whileTap={{ scale: 0.96 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="launcher-sheen-clip" aria-hidden="true" />
-            <FaWhatsapp size={24} className="launcher-wa-icon" />
-            {renderCornerBadge()}
+            <FaWhatsapp size={23} className="launcher-wa-icon" />
           </motion.button>
         )}
       </AnimatePresence>

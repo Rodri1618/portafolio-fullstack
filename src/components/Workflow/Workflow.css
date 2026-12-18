@@ -3,23 +3,10 @@
   background-color: var(--bg-band-workflow);
 }
 
-.workflow-section::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background: radial-gradient(ellipse 68% 44% at 50% 64%, rgba(var(--accent-secondary-rgb), 0.14) 0%, rgba(var(--accent-rgb), 0.1) 48%, transparent 74%);
-}
-
-[data-theme='light'] .workflow-section::after {
-  background: radial-gradient(ellipse 68% 44% at 50% 64%, rgba(var(--accent-secondary-rgb), 0.09) 0%, rgba(var(--accent-rgb), 0.09) 48%, transparent 74%);
-}
-
-/* Open Architectural Timeline (No Outer Box, Only Mirror Medallions on Illuminated Rail) */
+/* Open Architectural Timeline */
 .workflow-track-container {
   position: relative;
-  max-width: 1020px;
+  max-width: 980px;
   margin: 0 auto;
 }
 
@@ -29,7 +16,7 @@
   left: 16%;
   right: 16%;
   height: 1px;
-  background: var(--mirror-seam);
+  background: var(--border-hairline);
   z-index: 0;
   overflow: hidden;
 }
@@ -39,8 +26,7 @@
   width: 100%;
   height: 100%;
   transform-origin: 0% 50%;
-  background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 52%, var(--accent-success) 100%);
-  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.5);
+  background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 55%, var(--accent-success) 100%);
 }
 
 .workflow-timeline {
@@ -57,41 +43,23 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.75rem;
+  gap: 0.7rem;
 }
 
 .workflow-node {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0 0.75rem;
+  padding: 0 0.85rem;
   background: var(--bg-band-workflow);
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
 }
 
 .workflow-icon-badge {
   display: inline-flex;
   align-items: center;
   color: var(--accent-primary);
-  will-change: transform;
-  animation: workflowFloat 4.2s ease-in-out infinite;
-}
-
-@keyframes workflowFloat {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-
-  50% {
-    transform: translate3d(0, -3.5px, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .workflow-icon-badge {
-    animation: none;
-  }
+  transition: color 0.25s ease;
 }
 
 .workflow-step:hover .workflow-icon-badge {
@@ -101,24 +69,25 @@
 .workflow-num-tag {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-size: 0.8rem;
+  font-weight: 500;
   letter-spacing: 0.06em;
-  color: var(--accent-warm);
+  color: var(--text-muted);
 }
 
 .workflow-title {
   font-size: 1.2rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
   line-height: 1.25;
 }
 
 .workflow-desc {
-  font-size: 0.93rem;
+  font-size: 0.94rem;
   color: var(--text-secondary);
-  line-height: 1.62;
-  max-width: 31ch;
+  line-height: 1.6;
+  max-width: 30ch;
 }
 
 @media (max-width: 860px) {
@@ -143,7 +112,7 @@
     content: '';
     width: 1px;
     height: 20px;
-    background: var(--mirror-seam);
+    background: var(--border-hairline);
     margin-top: 0.35rem;
   }
 }
@@ -160,8 +129,8 @@
 
   .workflow-step {
     gap: 0.35rem;
-    padding: 0.95rem 0.25rem;
-    border-bottom: 1px solid var(--mirror-seam);
+    padding: 1rem 0.25rem;
+    border-bottom: 1px solid var(--border-hairline);
   }
 
   .workflow-step:first-child {
@@ -174,11 +143,11 @@
   }
 
   .workflow-title {
-    font-size: 1.04rem;
+    font-size: 1.05rem;
   }
 
   .workflow-desc {
-    font-size: 0.83rem;
-    line-height: 1.45;
+    font-size: 0.85rem;
+    line-height: 1.48;
   }
 }

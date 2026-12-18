@@ -1,6 +1,9 @@
 import { lazy, Suspense } from 'react';
+import { motion } from 'framer-motion';
 import NumberFlow from '@number-flow/react';
 import { ArrowRight, CheckCircle2, Send, Truck, MapPin } from 'lucide-react';
+import { SimSequence, SimItem } from '../Motion/AppleMotion';
+import { APPLE_EASE } from '../../utils/appleMotion';
 
 const SignaturePadField = lazy(() => import('./SignaturePadField'));
 const LimaGeoMap = lazy(() => import('../Solutions/LimaGeoMap'));
@@ -42,11 +45,11 @@ export default function LogisticaSimulator({ sim, screen, onSwitchModule, stopGu
           </span>
         </div>
 
-        <div className="log-fleet-grid">
+        <SimSequence className="log-fleet-grid" stagger={0.085}>
           {shipments.map((s) => {
             const isSel = s.id === selectedShipId;
             return (
-              <div
+              <SimItem
                 key={s.id}
                 role="button"
                 tabIndex={0}
@@ -76,7 +79,11 @@ export default function LogisticaSimulator({ sim, screen, onSwitchModule, stopGu
                 </div>
 
                 <div className="log-mini-bar" aria-hidden="true">
-                  <span style={{ width: `${s.progress}%` }} />
+                  <motion.span
+                    initial={{ width: 0 }}
+                    animate={{ width: `${s.progress}%` }}
+                    transition={{ duration: 0.65, ease: APPLE_EASE }}
+                  />
                 </div>
 
                 <div className="log-unit-bottom">
@@ -94,10 +101,10 @@ export default function LogisticaSimulator({ sim, screen, onSwitchModule, stopGu
                   </button>
                   <span className="log-pct-label">{s.progress}%</span>
                 </div>
-              </div>
+              </SimItem>
             );
           })}
-        </div>
+        </SimSequence>
 
         <div className="sys-footer-bar">
           <span className="sys-hint sys-hint-keep">
@@ -123,24 +130,26 @@ export default function LogisticaSimulator({ sim, screen, onSwitchModule, stopGu
           </span>
         </div>
 
-        <div className="app-gps-nodes">
-          <span className="gps-stop gps-stop-done">Almacén</span>
-          <span className={`gps-stop ${activeShip.progress < 100 ? 'gps-stop-active' : 'gps-stop-done'}`}>
-            En camino (<NumberFlow value={activeShip.progress} suffix="%" />)
-          </span>
-          <span className={`gps-stop ${activeShip.progress === 100 ? 'gps-stop-done' : ''}`}>Cliente</span>
-        </div>
+        <SimSequence stagger={0.09}>
+          <SimItem className="app-gps-nodes">
+            <span className="gps-stop gps-stop-done">Almacén</span>
+            <span className={`gps-stop ${activeShip.progress < 100 ? 'gps-stop-active' : 'gps-stop-done'}`}>
+              En camino (<NumberFlow value={activeShip.progress} suffix="%" />)
+            </span>
+            <span className={`gps-stop ${activeShip.progress === 100 ? 'gps-stop-done' : ''}`}>Cliente</span>
+          </SimItem>
 
-        <div className="sys-chart-strip">
-          <Suspense fallback={<div style={{ height: 150 }} aria-hidden="true" />}>
-            <LimaGeoMap
-              mode="route"
-              shipmentId={activeShip.id}
-              progress={activeShip.progress}
-              height={150}
-            />
-          </Suspense>
-        </div>
+          <SimItem className="sys-chart-strip">
+            <Suspense fallback={<div style={{ height: 150 }} aria-hidden="true" />}>
+              <LimaGeoMap
+                mode="route"
+                shipmentId={activeShip.id}
+                progress={activeShip.progress}
+                height={150}
+              />
+            </Suspense>
+          </SimItem>
+        </SimSequence>
 
         <div className="sys-footer-bar">
           <button
@@ -174,12 +183,18 @@ export default function LogisticaSimulator({ sim, screen, onSwitchModule, stopGu
         </span>
       </div>
 
-      <Suspense fallback={<div style={{ height: 140 }} aria-hidden="true" />}>
-        <SignaturePadField
-          onInteract={stopGuide}
-          onSignedChange={setHasSignature}
-        />
-      </Suspense>
+      <motion.div
+        initial={{ opacity: 0, y: 10, scale: 0.985 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.4, ease: APPLE_EASE }}
+      >
+        <Suspense fallback={<div style={{ height: 140 }} aria-hidden="true" />}>
+          <SignaturePadField
+            onInteract={stopGuide}
+            onSignedChange={setHasSignature}
+          />
+        </Suspense>
+      </motion.div>
 
       <div className="sys-footer-bar">
         <button

@@ -3,33 +3,6 @@
   background-color: var(--bg-band-alt);
 }
 
-/* Smooth Satin Architectural Highlight (No Grid — Distinct from Hero) */
-.solutions-section::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 32%, rgba(0, 0, 0, 0.14) 100%);
-}
-
-[data-theme='light'] .solutions-section::before {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, transparent 36%, rgba(15, 23, 42, 0.03) 100%);
-}
-
-.solutions-section::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background: radial-gradient(ellipse 56% 44% at 76% 52%, rgba(var(--accent-rgb), 0.065) 0%, transparent 72%);
-}
-
-[data-theme='light'] .solutions-section::after {
-  background: radial-gradient(ellipse 56% 44% at 76% 52%, rgba(var(--accent-rgb), 0.038) 0%, transparent 72%);
-}
-
 .solutions-section svg {
   display: block;
   flex-shrink: 0;
@@ -196,15 +169,15 @@
   margin-top: 0.25rem;
 }
 
-/* Solid Interactive Test Canvas (Zero Card-on-Card Nesting) */
+/* Clean Minimalist Apple Showcase Surface */
 .stage-preview {
   position: relative;
   min-height: 500px;
   display: flex;
   flex-direction: column;
   background: var(--test-surface-bg);
-  border: 1px solid var(--mirror-seam);
-  border-radius: 16px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 22px;
   padding: clamp(1.25rem, 2.5vw, 1.85rem);
   box-shadow: var(--test-surface-shadow);
 }

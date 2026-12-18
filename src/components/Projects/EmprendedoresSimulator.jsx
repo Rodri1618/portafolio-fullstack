@@ -1,7 +1,10 @@
+import { motion, AnimatePresence } from 'framer-motion';
 import NumberFlow from '@number-flow/react';
 import { QRCodeSVG } from 'qrcode.react';
 import { ResponsiveContainer, BarChart, Bar, Cell, XAxis, Tooltip } from 'recharts';
 import { Minus, Plus, ArrowRight, CheckCircle2, Send, ShoppingBag } from 'lucide-react';
+import { SimSequence, SimItem } from '../Motion/AppleMotion';
+import { APPLE_EASE } from '../../utils/appleMotion';
 
 const PAY_COLORS = {
   Yape: '#8b5cf6',
@@ -54,12 +57,12 @@ export default function EmprendedoresSimulator({ pos, screen, onSwitchModule, st
           </span>
         </div>
 
-        <div className="emp-store-grid">
+        <SimSequence className="emp-store-grid" stagger={0.085}>
           {products.map((prod) => {
             const qty = cart[prod.id] || 0;
             const remaining = Math.max(0, prod.stock - qty);
             return (
-              <div key={prod.id} className={`emp-product-tile ${qty > 0 ? 'emp-tile-active' : ''}`}>
+              <SimItem key={prod.id} className={`emp-product-tile ${qty > 0 ? 'emp-tile-active' : ''}`}>
                 <div className="emp-product-photo-wrap">
                   <img src={prod.image} alt={prod.name} className="emp-product-photo" loading="lazy" />
                   <span className="emp-stock-badge">{remaining} disp.</span>
@@ -95,10 +98,10 @@ export default function EmprendedoresSimulator({ pos, screen, onSwitchModule, st
                     <Plus size={12} />
                   </button>
                 </div>
-              </div>
+              </SimItem>
             );
           })}
-        </div>
+        </SimSequence>
 
         <div className="sys-footer-bar">
           <span className="sys-hint sys-hint-keep">
@@ -149,19 +152,28 @@ export default function EmprendedoresSimulator({ pos, screen, onSwitchModule, st
           </div>
         </div>
 
-        <div className="emp-checkout-grid">
-          <div className="emp-pay-visual">
-            <div className={`emp-wallet-frame ${payMethod === 'Plin' ? 'wallet-plin' : 'wallet-yape'}`}>
-              <div className="sys-qr-frame">
-                <QRCodeSVG value={qrPayload} size={82} bgColor="#ffffff" fgColor="#0f172a" level="M" />
-              </div>
-              <span className="emp-wallet-tag">
-                {payMethod} · S/ {total}.00
-              </span>
-            </div>
-          </div>
+        <SimSequence className="emp-checkout-grid" stagger={0.09}>
+          <SimItem className="emp-pay-visual">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={payMethod}
+                className={`emp-wallet-frame ${payMethod === 'Plin' ? 'wallet-plin' : 'wallet-yape'}`}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.24, ease: APPLE_EASE }}
+              >
+                <div className="sys-qr-frame">
+                  <QRCodeSVG value={qrPayload} size={82} bgColor="#ffffff" fgColor="#0f172a" level="M" />
+                </div>
+                <span className="emp-wallet-tag">
+                  {payMethod} · S/ {total}.00
+                </span>
+              </motion.div>
+            </AnimatePresence>
+          </SimItem>
 
-          <div className="emp-checkout-summary">
+          <SimItem className="emp-checkout-summary">
             <div className="emp-ship-options" role="tablist" aria-label="Modalidad de envío">
               {[
                 { id: 'pickup', label: 'Recojo S/ 0' },
@@ -200,8 +212,8 @@ export default function EmprendedoresSimulator({ pos, screen, onSwitchModule, st
                 </strong>
               </div>
             </div>
-          </div>
-        </div>
+          </SimItem>
+        </SimSequence>
 
         <div className="sys-footer-bar">
           <button
@@ -262,50 +274,52 @@ export default function EmprendedoresSimulator({ pos, screen, onSwitchModule, st
         </strong>
       </div>
 
-      {latestSale && (
-        <div className="emp-latest-order">
-          <div className="sys-row-main">
-            <strong>Pedido #{latestSale.id} · {latestSale.dest}</strong>
-            <span>Pagado por {latestSale.method} · S/ {latestSale.total}.00</span>
-          </div>
-          <button
-            type="button"
-            className={`sys-status-btn ${DISPATCH_TONE[latestSale.status] || 'tone-muted'}`}
-            onClick={() => {
-              stopGuide();
-              const next = cycleLatestDispatch(latestSale.id);
-              if (next) showNotice(`Pedido #${latestSale.id}: ${next}`);
-            }}
-          >
-            {latestSale.status}
-          </button>
-        </div>
-      )}
-
-      <div className="sys-chart-strip">
-        <div className="sys-micro-label">Ingresos por medio de cobro (S/)</div>
-        <ResponsiveContainer width="100%" height={104}>
-          <BarChart data={cashData} margin={{ top: 6, right: 6, left: 6, bottom: 0 }}>
-            <XAxis dataKey="metodo" tick={{ fontSize: 11, fill: '#7f90ac' }} axisLine={false} tickLine={false} />
-            <Tooltip
-              cursor={{ fill: 'rgba(16, 185, 129, 0.08)' }}
-              formatter={(value) => [`S/ ${value}`, 'Cobrado']}
-              contentStyle={{
-                background: 'var(--bg-glass-strong)',
-                border: '1px solid var(--mirror-seam)',
-                borderRadius: '8px',
-                fontSize: '11px',
-                color: 'var(--text-primary)'
+      <SimSequence stagger={0.09}>
+        {latestSale && (
+          <SimItem className="emp-latest-order">
+            <div className="sys-row-main">
+              <strong>Pedido #{latestSale.id} · {latestSale.dest}</strong>
+              <span>Pagado por {latestSale.method} · S/ {latestSale.total}.00</span>
+            </div>
+            <button
+              type="button"
+              className={`sys-status-btn ${DISPATCH_TONE[latestSale.status] || 'tone-muted'}`}
+              onClick={() => {
+                stopGuide();
+                const next = cycleLatestDispatch(latestSale.id);
+                if (next) showNotice(`Pedido #${latestSale.id}: ${next}`);
               }}
-            />
-            <Bar dataKey="monto" radius={[6, 6, 0, 0]} isAnimationActive={false}>
-              {cashData.map((entry) => (
-                <Cell key={entry.metodo} fill={entry.color} />
-              ))}
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
+            >
+              {latestSale.status}
+            </button>
+          </SimItem>
+        )}
+
+        <SimItem className="sys-chart-strip">
+          <div className="sys-micro-label">Ingresos por medio de cobro (S/)</div>
+          <ResponsiveContainer width="100%" height={104}>
+            <BarChart data={cashData} margin={{ top: 6, right: 6, left: 6, bottom: 0 }}>
+              <XAxis dataKey="metodo" tick={{ fontSize: 11, fill: '#7f90ac' }} axisLine={false} tickLine={false} />
+              <Tooltip
+                cursor={{ fill: 'rgba(16, 185, 129, 0.08)' }}
+                formatter={(value) => [`S/ ${value}`, 'Cobrado']}
+                contentStyle={{
+                  background: 'var(--bg-glass-strong)',
+                  border: '1px solid var(--mirror-seam)',
+                  borderRadius: '8px',
+                  fontSize: '11px',
+                  color: 'var(--text-primary)'
+                }}
+              />
+              <Bar dataKey="monto" radius={[6, 6, 0, 0]} animationDuration={560}>
+                {cashData.map((entry) => (
+                  <Cell key={entry.metodo} fill={entry.color} />
+                ))}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </SimItem>
+      </SimSequence>
 
       <div className="sys-footer-bar">
         <span className="sys-hint">Stock y caja sincronizados</span>

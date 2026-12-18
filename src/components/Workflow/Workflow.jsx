@@ -1,44 +1,38 @@
 import { motion } from 'framer-motion';
 import { MessageSquare, Smartphone, ShieldCheck } from 'lucide-react';
+import { AppleSection, AppleSequence, AppleItem } from '../Motion/AppleMotion';
+import { APPLE_EASE } from '../../utils/appleMotion';
 import './Workflow.css';
 
-const easeEditorial = [0.22, 1, 0.36, 1];
+const STEPS = [
+  {
+    num: '01',
+    icon: <MessageSquare size={17} />,
+    title: 'Cotización en el día',
+    detail: 'Alcance, plazos y precio fijo por WhatsApp.'
+  },
+  {
+    num: '02',
+    icon: <Smartphone size={17} />,
+    title: 'Avances en vivo',
+    detail: 'Pruebas reales en enlaces durante cada etapa.'
+  },
+  {
+    num: '03',
+    icon: <ShieldCheck size={17} />,
+    title: 'Entrega y respaldo',
+    detail: 'Publicación en la nube con soporte directo.'
+  }
+];
 
 const Workflow = () => {
-  const steps = [
-    {
-      num: '01',
-      icon: <MessageSquare size={17} />,
-      title: 'Cotización en el día',
-      detail: 'Alcance, plazos y precio fijo por WhatsApp.'
-    },
-    {
-      num: '02',
-      icon: <Smartphone size={17} />,
-      title: 'Avances en vivo',
-      detail: 'Pruebas reales en enlaces durante cada etapa.'
-    },
-    {
-      num: '03',
-      icon: <ShieldCheck size={17} />,
-      title: 'Entrega y respaldo',
-      detail: 'Publicación en la nube con soporte directo.'
-    }
-  ];
-
   return (
-    <section id="workflow" className="section section-workflow workflow-section">
+    <AppleSection id="workflow" className="section section-workflow workflow-section">
       <div className="container">
-        <motion.div
-          className="section-header"
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.55, ease: easeEditorial }}
-        >
-          <span className="section-index">04 · Proceso</span>
-          <h2 className="section-heading">De la idea a producción</h2>
-        </motion.div>
+        <AppleSequence className="section-header" stagger={0.09} amount={0.3}>
+          <AppleItem as="span" className="section-index">04 · Proceso</AppleItem>
+          <AppleItem as="h2" className="section-heading">De la idea a producción</AppleItem>
+        </AppleSequence>
 
         <div className="workflow-track-container">
           <div className="workflow-rail" aria-hidden="true">
@@ -47,27 +41,22 @@ const Workflow = () => {
               initial={{ scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.9, delay: 0.15, ease: easeEditorial }}
+              transition={{ duration: 0.95, delay: 0.12, ease: APPLE_EASE }}
             />
           </div>
 
           <ol className="workflow-timeline">
-            {steps.map((item, idx) => (
+            {STEPS.map((item, idx) => (
               <motion.li
                 key={item.num}
                 className="workflow-step"
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.48, delay: 0.12 + idx * 0.1, ease: easeEditorial }}
+                initial={{ opacity: 0, y: 18, scale: 0.985 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.6, delay: 0.14 + idx * 0.14, ease: APPLE_EASE }}
               >
                 <div className="workflow-node">
-                  <span
-                    className="workflow-icon-badge"
-                    style={{ animationDelay: `${idx * 0.45}s` }}
-                  >
-                    {item.icon}
-                  </span>
+                  <span className="workflow-icon-badge">{item.icon}</span>
                   <span className="workflow-num-tag">{item.num}</span>
                 </div>
                 <h3 className="workflow-title">{item.title}</h3>
@@ -77,7 +66,7 @@ const Workflow = () => {
           </ol>
         </div>
       </div>
-    </section>
+    </AppleSection>
   );
 };
 

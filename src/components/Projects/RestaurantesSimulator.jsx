@@ -1,7 +1,10 @@
+import { motion, AnimatePresence } from 'framer-motion';
 import * as Slider from '@radix-ui/react-slider';
 import { QRCodeSVG } from 'qrcode.react';
 import NumberFlow from '@number-flow/react';
 import { ArrowRight, CheckCircle2, Clock, BellRing, Minus, Plus } from 'lucide-react';
+import { SimSequence, SimItem } from '../Motion/AppleMotion';
+import { APPLE_EASE } from '../../utils/appleMotion';
 
 /**
  * Unique Peruvian Restaurant simulator:
@@ -62,11 +65,11 @@ export default function RestaurantesSimulator({ sim, screen, onSwitchModule, sto
           </div>
         </div>
 
-        <div className="emp-store-grid">
+        <SimSequence className="emp-store-grid" stagger={0.085}>
           {menu.map((dish) => {
             const qty = orderMap[dish.id] || 0;
             return (
-              <div key={dish.id} className={`emp-product-tile ${qty > 0 ? 'emp-tile-active' : ''}`}>
+              <SimItem key={dish.id} className={`emp-product-tile ${qty > 0 ? 'emp-tile-active' : ''}`}>
                 <div className="emp-product-photo-wrap">
                   <img src={dish.image} alt={dish.name} className="emp-product-photo" loading="lazy" />
                   <span className="emp-stock-badge">{dish.prepMin} min</span>
@@ -101,10 +104,10 @@ export default function RestaurantesSimulator({ sim, screen, onSwitchModule, sto
                     <Plus size={12} />
                   </button>
                 </div>
-              </div>
+              </SimItem>
             );
           })}
-        </div>
+        </SimSequence>
 
         <div className="sys-footer-bar">
           <span className="sys-hint sys-hint-keep">
@@ -146,13 +149,14 @@ export default function RestaurantesSimulator({ sim, screen, onSwitchModule, sto
           </span>
         </div>
 
-        <div className="rest-kds-stages" role="tablist" aria-label="Estado en cocina">
+        <SimSequence className="rest-kds-stages" role="tablist" ariaLabel="Estado en cocina" stagger={0.07}>
           {stages.map((label, idx) => {
             const isCurrent = idx === kitchenStep;
             const isDone = idx < kitchenStep;
             return (
-              <button
+              <SimItem
                 key={label}
+                as="button"
                 type="button"
                 className={`rest-kds-step ${isCurrent ? 'kds-active' : isDone ? 'kds-done' : ''}`}
                 onClick={() => {
@@ -163,18 +167,19 @@ export default function RestaurantesSimulator({ sim, screen, onSwitchModule, sto
               >
                 <span className="kds-num">{idx + 1}</span>
                 <span>{label}</span>
-              </button>
+              </SimItem>
             );
           })}
-        </div>
+        </SimSequence>
 
-        <div className="sys-list">
+        <SimSequence className="sys-list" stagger={0.08} delay={0.08}>
           {activeDishes.map((dish) => {
             const qty = orderMap[dish.id] || 0;
             const isPlated = Boolean(platedMap[dish.id]) || kitchenStep === 2;
             return (
-              <button
+              <SimItem
                 key={dish.id}
+                as="button"
                 type="button"
                 className={`sys-check-row rest-dish-row ${isPlated ? 'rest-dish-done' : ''}`}
                 onClick={() => {
@@ -186,10 +191,10 @@ export default function RestaurantesSimulator({ sim, screen, onSwitchModule, sto
                 <span className="rest-dish-qty">{qty}×</span>
                 <strong className="rest-dish-name">{dish.name}</strong>
                 <span className="rest-dish-status">{isPlated ? 'Emplatado' : 'En fuego'}</span>
-              </button>
+              </SimItem>
             );
           })}
-        </div>
+        </SimSequence>
 
         <div className="sys-footer-bar">
           <button
@@ -219,13 +224,22 @@ export default function RestaurantesSimulator({ sim, screen, onSwitchModule, sto
     <div className="sys-view">
       <div className="sys-toolbar">
         <span className="sys-title">Cuenta · {activeTable}</span>
-        <span className={`sys-status-btn ${paid ? 'tone-green' : 'tone-blue'}`}>
-          {paid ? 'Pagado ✓' : 'Por cobrar'}
-        </span>
+        <AnimatePresence mode="wait">
+          <motion.span
+            key={paid ? 'paid' : 'unpaid'}
+            className={`sys-status-btn ${paid ? 'tone-green' : 'tone-blue'}`}
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.92 }}
+            transition={{ duration: 0.2, ease: APPLE_EASE }}
+          >
+            {paid ? 'Pagado ✓' : 'Por cobrar'}
+          </motion.span>
+        </AnimatePresence>
       </div>
 
-      <div className="sys-pass-panel">
-        <div className="sys-qr-frame">
+      <SimSequence className="sys-pass-panel" stagger={0.09}>
+        <SimItem className="sys-qr-frame">
           <QRCodeSVG
             value={restQrValue}
             size={84}
@@ -233,9 +247,9 @@ export default function RestaurantesSimulator({ sim, screen, onSwitchModule, sto
             fgColor="#0f172a"
             level="M"
           />
-        </div>
+        </SimItem>
 
-        <div className="sys-pass-details">
+        <SimItem className="sys-pass-details">
           <strong>
             Por persona:{' '}
             <NumberFlow
@@ -293,8 +307,8 @@ export default function RestaurantesSimulator({ sim, screen, onSwitchModule, sto
               </button>
             </div>
           </div>
-        </div>
-      </div>
+        </SimItem>
+      </SimSequence>
 
       <div className="sys-footer-bar">
         <button

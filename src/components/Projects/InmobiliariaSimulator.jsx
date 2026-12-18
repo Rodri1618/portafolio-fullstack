@@ -1,9 +1,12 @@
+import { motion, AnimatePresence } from 'framer-motion';
 import * as Slider from '@radix-ui/react-slider';
 import { ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import { QRCodeSVG } from 'qrcode.react';
 import NumberFlow from '@number-flow/react';
 import { ArrowRight, Send, Building2 } from 'lucide-react';
 import { VISIT_SLOTS } from './useInmobiliariaSim';
+import { SimSequence, SimItem } from '../Motion/AppleMotion';
+import { APPLE_EASE } from '../../utils/appleMotion';
 
 /**
  * Clean, buyer-first Peruvian Real Estate simulator:
@@ -43,12 +46,13 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
           </span>
         </div>
 
-        <div className="emp-store-grid">
+        <SimSequence className="emp-store-grid" stagger={0.085}>
           {units.map((unit) => {
             const isSelected = unit.id === unitId;
             return (
-              <button
+              <SimItem
                 key={unit.id}
+                as="button"
                 type="button"
                 className={`emp-product-tile cli-doctor-tile ${isSelected ? 'emp-tile-active' : ''}`}
                 onClick={() => {
@@ -72,10 +76,10 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
                   <span>{unit.spec}</span>
                   <span className="cli-price-line">${unit.price.toLocaleString('en-US')}</span>
                 </div>
-              </button>
+              </SimItem>
             );
           })}
-        </div>
+        </SimSequence>
 
         <div className="sys-footer-bar">
           <span className="sys-hint sys-hint-keep">
@@ -130,8 +134,8 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
           </div>
         </div>
 
-        <div className="sys-finance-grid">
-          <div className="sys-sliders-col">
+        <SimSequence className="sys-finance-grid" stagger={0.09}>
+          <SimItem className="sys-sliders-col">
             <div className="sys-slider-block">
               <div className="sys-slider-head">
                 <span>Cuota inicial</span>
@@ -179,9 +183,9 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
                 <Slider.Thumb className="radix-slider-thumb" />
               </Slider.Root>
             </div>
-          </div>
+          </SimItem>
 
-          <div className="sys-donut-box">
+          <SimItem className="sys-donut-box">
             <ResponsiveContainer width={94} height={94}>
               <PieChart>
                 <Pie
@@ -191,7 +195,7 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
                   outerRadius={42}
                   paddingAngle={3}
                   stroke="none"
-                  isAnimationActive={false}
+                  animationDuration={520}
                 >
                   {pieData.map((entry) => (
                     <Cell key={entry.name} fill={entry.color} />
@@ -203,8 +207,8 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
               <span><i style={{ background: '#10b981' }} />Inicial {downPct}%</span>
               <span><i style={{ background: '#3b82f6' }} />Banco {100 - downPct}%</span>
             </div>
-          </div>
-        </div>
+          </SimItem>
+        </SimSequence>
 
         <div className="sys-ledger">
           <div className="sys-ledger-row">
@@ -265,17 +269,29 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
         </div>
       </div>
 
-      <div className="sys-pass-panel">
-        <div className="sys-qr-frame">
-          <QRCodeSVG
-            value={visitQrValue}
-            size={84}
-            bgColor="#ffffff"
-            fgColor="#0f172a"
-            level="M"
-          />
-        </div>
-        <div className="sys-pass-details">
+      <SimSequence className="sys-pass-panel" stagger={0.09}>
+        <SimItem>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={visitSlot}
+              className="sys-qr-frame"
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.94 }}
+              transition={{ duration: 0.22, ease: APPLE_EASE }}
+            >
+              <QRCodeSVG
+                value={visitQrValue}
+                size={84}
+                bgColor="#ffffff"
+                fgColor="#0f172a"
+                level="M"
+              />
+            </motion.div>
+          </AnimatePresence>
+        </SimItem>
+
+        <SimItem className="sys-pass-details">
           <div className="cli-pass-doc-row">
             <img src={activeUnit.image} alt={activeUnit.shortLabel} className="cli-mini-avatar" />
             <div>
@@ -293,8 +309,8 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
               format={{ useGrouping: true }}
             />
           </span>
-        </div>
-      </div>
+        </SimItem>
+      </SimSequence>
 
       <div className="sys-footer-bar">
         <button

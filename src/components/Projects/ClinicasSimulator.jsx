@@ -1,3 +1,4 @@
+import { motion, AnimatePresence } from 'framer-motion';
 import { DayPicker } from 'react-day-picker';
 import { es as rdpEs } from 'react-day-picker/locale';
 import 'react-day-picker/style.css';
@@ -5,6 +6,8 @@ import { QRCodeSVG } from 'qrcode.react';
 import NumberFlow from '@number-flow/react';
 import * as Switch from '@radix-ui/react-switch';
 import { ArrowRight, Clock, MessageCircle, Send, ShieldCheck } from 'lucide-react';
+import { SimSequence, SimItem } from '../Motion/AppleMotion';
+import { APPLE_EASE } from '../../utils/appleMotion';
 
 const CHECKIN_TONE = {
   Confirmada: 'tone-green',
@@ -56,12 +59,13 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
           </span>
         </div>
 
-        <div className="emp-store-grid cli-doctors-grid">
+        <SimSequence className="emp-store-grid cli-doctors-grid" stagger={0.085}>
           {doctors.map((doc) => {
             const isSelected = doc.id === doctorId;
             return (
-              <button
+              <SimItem
                 key={doc.id}
+                as="button"
                 type="button"
                 className={`emp-product-tile cli-doctor-tile ${isSelected ? 'emp-tile-active' : ''}`}
                 onClick={() => {
@@ -79,10 +83,10 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
                   <span>{doc.doctor}</span>
                   <span className="cli-price-line">Desde S/ {doc.epsPrice}</span>
                 </div>
-              </button>
+              </SimItem>
             );
           })}
-        </div>
+        </SimSequence>
 
         <div className="sys-footer-bar">
           <span className="sys-hint sys-hint-keep">
@@ -109,8 +113,8 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
           <span className="sys-hint">{formattedDate} · {selectedTime}</span>
         </div>
 
-        <div className="sys-calendar-layout">
-          <div className="sys-daypicker-wrap">
+        <SimSequence className="sys-calendar-layout" stagger={0.09}>
+          <SimItem className="sys-daypicker-wrap">
             <DayPicker
               mode="single"
               locale={rdpEs}
@@ -123,9 +127,9 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
               defaultMonth={new Date(2026, 11, 1)}
               showOutsideDays={false}
             />
-          </div>
+          </SimItem>
 
-          <div className="sys-calendar-side">
+          <SimItem className="sys-calendar-side">
             <div className="sys-field-block">
               <span className="sys-micro-label cli-label-row">
                 <Clock size={12} aria-hidden="true" />
@@ -214,8 +218,8 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
                 <Switch.Thumb className="radix-switch-thumb" />
               </Switch.Root>
             </div>
-          </div>
-        </div>
+          </SimItem>
+        </SimSequence>
 
         <div className="sys-footer-bar">
           <span className="sys-hint sys-hint-keep">
@@ -249,21 +253,28 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
     <div className="sys-view">
       <div className="sys-toolbar">
         <span className="sys-title">Pase #{bookingCode}</span>
-        <button
-          type="button"
-          className={`sys-status-btn ${CHECKIN_TONE[checkInStatus] || 'tone-green'}`}
-          onClick={() => {
-            stopGuide();
-            const next = cycleCheckIn();
-            showNotice(`Cita #${bookingCode}: ${next}`);
-          }}
-        >
-          {checkInStatus}
-        </button>
+        <AnimatePresence mode="wait">
+          <motion.button
+            key={checkInStatus}
+            type="button"
+            className={`sys-status-btn ${CHECKIN_TONE[checkInStatus] || 'tone-green'}`}
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.92 }}
+            transition={{ duration: 0.2, ease: APPLE_EASE }}
+            onClick={() => {
+              stopGuide();
+              const next = cycleCheckIn();
+              showNotice(`Cita #${bookingCode}: ${next}`);
+            }}
+          >
+            {checkInStatus}
+          </motion.button>
+        </AnimatePresence>
       </div>
 
-      <div className="cli-pass-board">
-        <div className="cli-pass-qr-col">
+      <SimSequence className="cli-pass-board" stagger={0.09}>
+        <SimItem className="cli-pass-qr-col">
           <div className="sys-qr-frame">
             <QRCodeSVG
               value={clinicQrValue}
@@ -274,9 +285,9 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
             />
           </div>
           <span className="cli-pass-code">#{bookingCode}</span>
-        </div>
+        </SimItem>
 
-        <div className="cli-pass-center">
+        <SimItem className="cli-pass-center">
           <div className="cli-pass-doc-row">
             <img src={activeDoc.image} alt={activeDoc.doctor} className="cli-mini-avatar" />
             <div>
@@ -303,9 +314,9 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
               <strong>{waReminder ? 'WhatsApp -24h' : 'Sin aviso'}</strong>
             </div>
           </div>
-        </div>
+        </SimItem>
 
-        <div className="cli-pass-total-col">
+        <SimItem className="cli-pass-total-col">
           <span className="cli-pass-tariff-tag">
             Tarifa {coverage === 'eps' ? 'EPS' : 'Particular'}
           </span>
@@ -313,8 +324,8 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
             <NumberFlow value={fee} prefix="S/ " suffix=".00" className="sys-number-flow" />
           </strong>
           <span className="cli-pass-gate">Check-in en recepción</span>
-        </div>
-      </div>
+        </SimItem>
+      </SimSequence>
 
       <div className="sys-footer-bar">
         <button
