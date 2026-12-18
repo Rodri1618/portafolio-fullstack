@@ -1,38 +1,63 @@
-import { motion } from 'framer-motion';
-import { GraduationCap, ArrowUpRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, X } from 'lucide-react';
 import { FaLinkedin } from 'react-icons/fa';
 import { AppleSection, AppleSequence, AppleItem } from '../Motion/AppleMotion';
 import { APPLE_EASE } from '../../utils/appleMotion';
 import './Certifications.css';
 
 const DEGREE = {
-  title: 'Bachiller en Desarrollo de Software',
-  issuer: 'Grado Académico Verificado',
-  image: '/titulobachiller.webp'
+  id: 'degree',
+  meta: 'ISIL · Registro MINEDU',
+  title: 'Bachiller en Desarrollo de Sistemas',
+  image: '/titulobachiller.webp',
+  isPortrait: true
 };
 
 const CERTS = [
   {
-    id: 1,
-    title: 'Desarrollo Web Full Stack',
-    issuer: 'Udemy',
-    image: '/UC-1fa52804-b92b-4b41-a2bc-f5c9501c12be.webp'
+    id: 'iso-ai',
+    meta: 'Udemy · IA',
+    title: 'Gobernanza de IA · ISO 42001',
+    image: '/UC-1fa52804-b92b-4b41-a2bc-f5c9501c12be.webp',
+    verifyUrl: 'https://ude.my/UC-1fa52804-b92b-4b41-a2bc-f5c9501c12be'
   },
   {
-    id: 2,
-    title: 'Arquitectura y Bases de Datos',
-    issuer: 'Udemy',
-    image: '/UC-211072b8-9973-4d30-bde0-c16e4ddfe290.webp'
+    id: 'nextjs-saas',
+    meta: 'Udemy · SaaS',
+    title: 'SaaS Full Stack · Next.js 15',
+    image: '/UC-211072b8-9973-4d30-bde0-c16e4ddfe290.webp',
+    verifyUrl: 'https://ude.my/UC-211072b8-9973-4d30-bde0-c16e4ddfe290'
   },
   {
-    id: 3,
-    title: 'Interfaces Modernas & React',
-    issuer: 'Udemy',
-    image: '/UC-6e468abe-c4ae-4325-ace2-bf5b402b4dd3.webp'
+    id: 'vector-rag',
+    meta: 'Udemy · RAG',
+    title: 'Bases Vectoriales y LLM RAG',
+    image: '/UC-6e468abe-c4ae-4325-ace2-bf5b402b4dd3.webp',
+    verifyUrl: 'https://ude.my/UC-6e468abe-c4ae-4325-ace2-bf5b402b4dd3'
   }
 ];
 
 const Certifications = () => {
+  const [activeDoc, setActiveDoc] = useState(null);
+
+  useEffect(() => {
+    if (!activeDoc || typeof document === 'undefined') return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setActiveDoc(null);
+    };
+    window.addEventListener('keydown', handleKey);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [activeDoc]);
+
   return (
     <AppleSection id="certifications" className="section section-certs cert-section">
       <div className="container">
@@ -41,58 +66,48 @@ const Certifications = () => {
           <AppleItem as="h2" className="section-heading">Formación técnica verificada</AppleItem>
         </AppleSequence>
 
-        <div className="cert-ledger">
+        <div className="cert-showcase">
           <motion.div
-            className="cert-degree-row"
-            initial={{ opacity: 0, y: 16 }}
+            className="cert-degree-band"
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.58, ease: APPLE_EASE }}
+            transition={{ duration: 0.55, ease: APPLE_EASE }}
           >
-            <div className="degree-left">
-              <div className="degree-icon-motion" aria-hidden="true">
-                <GraduationCap size={24} className="degree-icon" />
-              </div>
-              <div>
-                <div className="degree-title-row">
-                  <h3>{DEGREE.title}</h3>
-                </div>
-                <p>{DEGREE.issuer}</p>
-              </div>
+            <div className="cert-degree-copy">
+              <span className="cert-meta-label">{DEGREE.meta}</span>
+              <h3>{DEGREE.title}</h3>
             </div>
-
-            <a
-              href={DEGREE.image}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cert-verify-btn"
+            <button
+              type="button"
+              className="cert-text-action"
+              onClick={() => setActiveDoc(DEGREE)}
             >
               <span>Ver título</span>
-              <ArrowUpRight size={15} />
-            </a>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </button>
           </motion.div>
 
-          <div className="cert-strip">
+          <div className="cert-columns">
             {CERTS.map((cert, idx) => (
               <motion.div
                 key={cert.id}
-                className="cert-segment"
+                className="cert-col-item"
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.52, delay: 0.1 + idx * 0.12, ease: APPLE_EASE }}
+                transition={{ duration: 0.5, delay: 0.08 + idx * 0.1, ease: APPLE_EASE }}
               >
-                <span className="segment-issuer">{cert.issuer}</span>
+                <span className="cert-meta-label">{cert.meta}</span>
                 <h4>{cert.title}</h4>
-                <a
-                  href={cert.image}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="segment-link"
+                <button
+                  type="button"
+                  className="cert-text-action"
+                  onClick={() => setActiveDoc(cert)}
                 >
                   <span>Ver credencial</span>
-                  <ArrowUpRight size={14} />
-                </a>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </button>
               </motion.div>
             ))}
           </div>
@@ -117,6 +132,64 @@ const Certifications = () => {
           </a>
         </motion.div>
       </div>
+
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {activeDoc && (
+              <motion.div
+                className="cert-lightbox-backdrop"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.22, ease: APPLE_EASE }}
+                onClick={() => setActiveDoc(null)}
+                role="dialog"
+                aria-modal="true"
+                aria-label={activeDoc.title}
+              >
+                <motion.div
+                  className="cert-lightbox-inner"
+                  initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.97, y: 8 }}
+                  transition={{ duration: 0.26, ease: APPLE_EASE }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <button
+                    type="button"
+                    className="cert-lightbox-close"
+                    onClick={() => setActiveDoc(null)}
+                    aria-label="Cerrar vista previa"
+                  >
+                    <X size={17} />
+                  </button>
+
+                  <div className={`cert-lightbox-frame ${activeDoc.isPortrait ? 'is-portrait' : ''}`}>
+                    <img
+                      src={activeDoc.image}
+                      alt={activeDoc.title}
+                      className="cert-lightbox-img"
+                    />
+                  </div>
+
+                  {activeDoc.verifyUrl && (
+                    <a
+                      href={activeDoc.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cert-lightbox-verify"
+                    >
+                      <span>Verificar en Udemy</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                  )}
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </AppleSection>
   );
 };
