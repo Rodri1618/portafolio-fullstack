@@ -39,6 +39,7 @@ import {
   SiGooglecloud
 } from 'react-icons/si';
 import EmprendedoresSimulator from './EmprendedoresSimulator';
+import SectorCoverflow from './SectorCoverflow';
 import { useEmprendedoresPos } from './useEmprendedoresPos';
 import { useClinicasAgenda } from './useClinicasAgenda';
 import { useInmobiliariaSim } from './useInmobiliariaSim';
@@ -326,38 +327,17 @@ const TechLaunchpad = ({ onSelectCategory }) => {
           viewport={{ once: true, amount: 0.14 }}
           transition={{ duration: 0.82, ease: APPLE_EASE }}
         >
-          <div className="launchpad-top-bar">
-            <div className="launchpad-tabs" role="tablist" aria-label="Ejemplos por rubro">
-              {INDUSTRIES.map((item) => {
-                const Icon = item.icon;
-                const isSelected = item.id === industryId;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => handleSelectIndustry(item.id)}
-                    className={`launchpad-tab ${isSelected ? 'launchpad-tab-active' : ''}`}
-                  >
-                    {isSelected && (
-                      <motion.span
-                        className="launchpad-tab-line"
-                        initial={{ opacity: 0, scaleX: 0.35 }}
-                        animate={{ opacity: 1, scaleX: 1 }}
-                        transition={{ duration: 0.26, ease: APPLE_EASE }}
-                        style={{ originX: 0.5 }}
-                      />
-                    )}
-                    <Icon size={15} aria-hidden="true" />
-                    <span>{item.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+          <SectorCoverflow
+            items={INDUSTRIES}
+            activeId={industryId}
+            onSelect={handleSelectIndustry}
+          />
+
+          <div className="launchpad-stage-meta">
+            <span className="launchpad-stage-caption">{active.photoBadge}</span>
 
             <button type="button" onClick={handleJumpToProjects} className="launchpad-filter-link">
-              <span>Ver casos similares</span>
+              <span>Casos reales</span>
               <ArrowUpRight size={15} />
             </button>
           </div>
@@ -429,25 +409,11 @@ const TechLaunchpad = ({ onSelectCategory }) => {
             exit={{ opacity: 0, y: -8, scale: 0.992 }}
             transition={{ duration: 0.46, ease: APPLE_EASE }}
           >
-            {/* Columna izquierda: Foto limpia + Pasos 1-2-3 */}
+            {/* Columna izquierda: Encabezado + Pasos 1-2-3 */}
             <aside className="sys-sidebar">
-              <motion.div
-                className="sys-photo-box"
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.62, ease: APPLE_EASE }}
-              >
-                <img
-                  src={active.photo}
-                  alt={active.photoAlt}
-                  className="sys-real-photo"
-                  width="640"
-                  height="427"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="sys-photo-badge">{active.photoBadge}</span>
-              </motion.div>
+              <div className="sys-sidebar-head">
+                <strong className="sys-sidebar-title">{active.label}</strong>
+              </div>
 
               <nav className="sys-nav" aria-label="Pantallas del sistema">
                 {active.modules.map((mod, idx) => {
@@ -528,9 +494,10 @@ const TechLaunchpad = ({ onSelectCategory }) => {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={`Cotizar ${active.label} por WhatsApp`}
             className="launchpad-quote-link"
           >
-            <span>Cotizar este sistema</span>
+            <span>Cotizar</span>
             <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </div>
