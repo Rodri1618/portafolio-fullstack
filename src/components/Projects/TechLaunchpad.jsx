@@ -473,11 +473,6 @@ const TechLaunchpad = ({ onSelectCategory }) => {
                   );
                 })}
               </nav>
-
-              <div className="sys-sidebar-metric">
-                <span className="status-live-dot" aria-hidden="true" />
-                <span>{renderSidebarSummary()}</span>
-              </div>
             </aside>
 
             {/* Columna derecha: Espacio de trabajo */}
@@ -520,20 +515,25 @@ const TechLaunchpad = ({ onSelectCategory }) => {
             </div>
           </motion.div>
         </AnimatePresence>
-      </div>
 
-      <div className="launchpad-quote-row">
-        <a
-          href={`https://wa.me/51984207998?text=${encodeURIComponent(
-            `Hola Rodrigo, probé el simulador de ${active.label} y me gustaría cotizar una versión similar para mi negocio.`
-          )}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="launchpad-quote-link"
-        >
-          <span>Cotizar versión para {active.label.toLowerCase()}</span>
-          <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
+        <div className="mini-browser-footer">
+          <div className="sys-footer-status">
+            <span className="status-live-dot" aria-hidden="true" />
+            <span>{renderSidebarSummary()}</span>
+          </div>
+
+          <a
+            href={`https://wa.me/51984207998?text=${encodeURIComponent(
+              `Hola Rodrigo, probé el simulador de ${active.label} y me gustaría cotizar una versión similar para mi negocio.`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="launchpad-quote-link"
+          >
+            <span>Cotizar este sistema</span>
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+        </div>
       </div>
 
       {/* Marquee de herramientas */}

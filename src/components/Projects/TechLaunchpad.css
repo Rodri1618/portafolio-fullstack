@@ -401,17 +401,6 @@
   background: var(--accent-primary);
 }
 
-.sys-sidebar-metric {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.68rem 1.05rem;
-  border-top: 1px solid var(--mirror-seam);
-  font-family: var(--font-mono);
-  font-size: 0.69rem;
-  color: var(--text-muted);
-}
-
 .status-live-dot {
   width: 6px;
   height: 6px;
@@ -2515,19 +2504,41 @@
   color: var(--accent-primary);
 }
 
-.launchpad-quote-row {
+.mini-browser-footer {
   display: flex;
-  justify-content: center;
-  margin-top: 1.35rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.72rem 1.35rem;
+  border-top: 1px solid var(--mirror-seam);
+  background: var(--test-surface-topbar);
+}
+
+.sys-footer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.sys-footer-status span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .launchpad-quote-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.32rem;
-  font-size: 0.86rem;
+  gap: 0.3rem;
+  font-size: 0.82rem;
   font-weight: 500;
   color: var(--accent-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: color 0.2s ease;
 }
 
@@ -2688,10 +2699,6 @@
   .sys-nav-active {
     border-left-color: transparent;
     border-bottom-color: var(--accent-primary);
-  }
-
-  .sys-sidebar-metric {
-    display: none;
   }
 
   .sys-workspace {
@@ -3110,11 +3117,16 @@
     gap: 1.75rem;
   }
 
-  .launchpad-quote-row {
-    margin-top: 0.75rem;
+  .mini-browser-footer {
+    padding: 0.65rem 1rem;
+    gap: 0.65rem;
+  }
+
+  .sys-footer-status {
+    font-size: 0.68rem;
   }
 
   .launchpad-quote-link {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
 }
