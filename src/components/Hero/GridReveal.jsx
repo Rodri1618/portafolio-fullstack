@@ -3,11 +3,17 @@ import './GridReveal.css';
 
 const GridReveal = () => {
   const [cells, setCells] = useState({ cols: 0, rows: 0, total: 0 });
-  const [isDesktopInteractive, setIsDesktopInteractive] = useState(false);
+  const [isDesktopInteractive, setIsDesktopInteractive] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  );
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
-    setIsDesktopInteractive(mediaQuery.matches);
+
+    const handleMediaChange = (e) => {
+      setIsDesktopInteractive(e.matches);
+    };
+    mediaQuery.addEventListener?.('change', handleMediaChange);
 
     let timeoutId;
     const updateGrid = () => {
@@ -33,6 +39,7 @@ const GridReveal = () => {
     updateGrid();
     window.addEventListener('resize', updateGrid);
     return () => {
+      mediaQuery.removeEventListener?.('change', handleMediaChange);
       window.removeEventListener('resize', updateGrid);
       clearTimeout(timeoutId);
     };

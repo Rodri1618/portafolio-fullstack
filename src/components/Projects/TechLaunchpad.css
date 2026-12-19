@@ -2515,6 +2515,35 @@
   color: var(--accent-primary);
 }
 
+.launchpad-quote-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.35rem;
+}
+
+.launchpad-quote-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--accent-primary);
+  transition: color 0.2s ease;
+}
+
+.launchpad-quote-link svg {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.launchpad-quote-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.launchpad-quote-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
 @keyframes stackMarquee {
   from {
     transform: translateX(0);
@@ -3079,5 +3108,13 @@
 
   .stack-marquee-track {
     gap: 1.75rem;
+  }
+
+  .launchpad-quote-row {
+    margin-top: 0.75rem;
+  }
+
+  .launchpad-quote-link {
+    font-size: 0.8rem;
   }
 }

@@ -1065,3 +1065,20 @@ a:focus-visible,
     display: none;
   }
 }
+
+.footer-legal-link {
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.footer-legal-link:hover {
+  color: #f8fafc;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

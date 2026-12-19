@@ -61,7 +61,7 @@ const Hero = () => {
           <div className="hero-content">
             <p className="hero-eyebrow">
               <span className="hero-eyebrow-dot" aria-hidden="true" />
-              <span>Ingeniería de Software · Lima, Perú</span>
+              <span>Desarrollo de Software · Lima, Perú</span>
             </p>
 
             <h1 className="hero-title">
@@ -128,7 +128,7 @@ const Hero = () => {
                   src="/profile.webp"
                   srcSet="/profile-sm.webp 200w, /profile.webp 400w"
                   sizes="(max-width: 640px) 168px, 224px"
-                  alt="Rodrigo Dulanto - Ingeniero de Software"
+                  alt="Rodrigo Dulanto - Desarrollador de Software"
                   className="hero-portrait-img"
                   width="220"
                   height="220"
@@ -146,7 +146,7 @@ const Hero = () => {
 
             <div className="hero-portrait-caption">
               <p className="portrait-name">Rodrigo Dulanto</p>
-              <p className="portrait-role">Ingeniería de Software &amp; Sistemas Cloud</p>
+              <p className="portrait-role">Desarrollador de Software &amp; Sistemas Cloud</p>
             </div>
           </motion.div>
         </motion.div>

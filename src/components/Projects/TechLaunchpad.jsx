@@ -522,6 +522,20 @@ const TechLaunchpad = ({ onSelectCategory }) => {
         </AnimatePresence>
       </div>
 
+      <div className="launchpad-quote-row">
+        <a
+          href={`https://wa.me/51984207998?text=${encodeURIComponent(
+            `Hola Rodrigo, probé el simulador de ${active.label} y me gustaría cotizar una versión similar para mi negocio.`
+          )}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="launchpad-quote-link"
+        >
+          <span>Cotizar versión para {active.label.toLowerCase()}</span>
+          <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      </div>
+
       {/* Marquee de herramientas */}
       <div className="stack-marquee-viewport" aria-label="Herramientas utilizadas">
         <div className="stack-marquee-track">

@@ -14,10 +14,12 @@ const Certifications = lazy(() => import('./components/Certifications/Certificat
 const Contact = lazy(() => import('./components/Contact/Contact'));
 const FloatingAdvisor = lazy(() => import('./components/FloatingAdvisor/FloatingAdvisor'));
 const StyleMascot = lazy(() => import('./components/Background/StyleMascot'));
+const LegalModal = lazy(() => import('./components/Legal/LegalModal'));
 const CURRENT_YEAR = new Date().getFullYear();
 
 function App() {
   const [projectFilter, setProjectFilter] = useState('all');
+  const [legalDoc, setLegalDoc] = useState(null);
   const [showLaunchpad, setShowLaunchpad] = useState(() =>
     typeof window !== 'undefined' && window.location.hash === '#demos'
   );
@@ -197,12 +199,25 @@ function App() {
             }}
           >
             <p>
-              © {CURRENT_YEAR} <strong style={{ color: '#f8fafc' }}>Rodrigo Dulanto</strong> · Ingeniería de Software
+              © {CURRENT_YEAR} <strong style={{ color: '#f8fafc' }}>Rodrigo Dulanto</strong> · Desarrollo de Software
               &amp; Soluciones para Empresas
             </p>
             <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>· Lima, Perú</span>
+            <span aria-hidden="true" style={{ color: '#475569' }}>·</span>
+            <button type="button" className="footer-legal-link" onClick={() => setLegalDoc('terms')}>
+              Términos y alcance
+            </button>
+            <span aria-hidden="true" style={{ color: '#475569' }}>·</span>
+            <button type="button" className="footer-legal-link" onClick={() => setLegalDoc('privacy')}>
+              Privacidad
+            </button>
           </div>
         </footer>
+        {legalDoc && (
+          <Suspense fallback={null}>
+            <LegalModal activeDoc={legalDoc} onClose={() => setLegalDoc(null)} />
+          </Suspense>
+        )}
         <Suspense fallback={null}>
           <FloatingAdvisor />
         </Suspense>

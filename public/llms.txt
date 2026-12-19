@@ -1,0 +1,31 @@
+# Rodrigo Dulanto · Desarrollo de Software Full Stack
+
+> Portafolio profesional de Rodrigo Arturo Dulanto Tejeda, desarrollador de software en Lima, Perú (Desarrollo de Sistemas · ISIL · Registro MINEDU).
+
+## Perfil y Enfoque
+- Especialidad: Sistemas web a medida en la nube, catálogos virtuales conectados a WhatsApp con asistentes IA, páginas web corporativas SEO y validación digital por QR.
+- Ubicación: Lima, Perú (atención remota para MYPEs y empresas en Perú y Latinoamérica).
+
+## Soluciones Principales
+- **Catálogos Web con IA**: Pedidos armados directo a WhatsApp, consulta de inventario en vivo y enlaces de pago.
+- **Sistemas de Gestión Cloud**: Control de ventas, caja, stock, roles por usuario y trazabilidad en tiempo real.
+- **Webs Corporativas y QR**: Velocidad optimizada para dispositivos móviles, SEO local en Google y control de accesos por código QR único.
+- **Analítica Web, GPS y GPT**: Mapas de calor de clics, análisis geográfico de demanda en Lima y calificación automática de prospectos.
+
+## Proyectos en Producción
+- **Bot IA · MinifraganciaPe**: Asistente comercial 24/7 con consulta de stock y armado de pedidos por WhatsApp.
+- **Mini Fragancias** (`https://www.minifragancia.com/`): Tienda y catálogo online conectado a WhatsApp con inventario en vivo.
+- **Vibe Pass** (`https://vibepass-one.vercel.app/`): Entradas digitales con validación QR instantánea y bloqueo de duplicados.
+- **Control y Reportes HSE** (`https://app.riskpreventionperu.com/`): Plataforma cloud de inspecciones operativas y hallazgos.
+- **RPP Bowtie SaaS** (`https://bowtie.riskpreventionperu.com/`): Software multi-empresa para análisis de riesgos críticos y controles por rol.
+
+## Forma de Trabajo y Condiciones
+- **Presupuesto cerrado** con documento de alcance antes de iniciar.
+- **Pago por etapas (50% / 50%)**: 50% de adelanto contra alcance aprobado y 50% tras validar avances en enlaces en vivo previo al lanzamiento.
+- **Propiedad e infraestructura**: Código y accesos a nombre del titular al completar el pago; nube, dominio y servicios según el plan elegido se cubren aparte acorde al consumo.
+- **Garantía y respaldo**: Inducción práctica, backups configurados en cloud y soporte técnico directo.
+
+## Contacto Directo
+- Web oficial: `https://rodrigodulantotejeda.online/`
+- WhatsApp: `+51 984 207 998`
+- LinkedIn: `https://www.linkedin.com/in/rodrigo-arturo-dulanto-tejeda-1a99a5318/`

@@ -39,8 +39,8 @@ const TERMS = [
     detail: 'Web o catálogo en días; sistema Cloud según alcance.'
   },
   {
-    title: 'Respaldo directo',
-    detail: 'Capacitación práctica al equipo, backups y soporte.'
+    title: 'Garantía y soporte',
+    detail: 'Estabilización incluida post-entrega, inducción y backups.'
   }
 ];
 

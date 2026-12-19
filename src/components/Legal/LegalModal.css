@@ -1,0 +1,109 @@
+.legal-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+
+.legal-modal-sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: min(82vh, 640px);
+  overflow-y: auto;
+  background: var(--test-surface-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  padding: clamp(1.35rem, 3vw, 1.85rem);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 28px 60px -18px rgba(0, 0, 0, 0.65);
+}
+
+.legal-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.legal-modal-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.legal-modal-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-success);
+}
+
+.legal-modal-header h3 {
+  font-size: clamp(1.12rem, 2.2vw, 1.32rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+}
+
+.legal-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.legal-modal-close:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.legal-modal-body {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.35rem;
+}
+
+.legal-clause {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.legal-clause:last-child {
+  border-bottom: none;
+  padding-bottom: 0.15rem;
+}
+
+.legal-clause h4 {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.28rem;
+}
+
+.legal-clause p {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.56;
+}

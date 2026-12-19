@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { MapPin, ArrowUpRight, CheckCircle2, Copy, Check } from 'lucide-react';
-import { FaWhatsapp, FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaWhatsapp, FaLinkedin } from 'react-icons/fa';
 import { AppleSection, AppleSequence, AppleItem } from '../Motion/AppleMotion';
 import './Contact.css';
 
@@ -83,17 +83,6 @@ const Contact = () => {
             >
               <FaLinkedin size={13} />
               <span>LinkedIn</span>
-            </a>
-            <span className="meta-dot">·</span>
-            <a
-              href="https://github.com/Rodrigodulanto"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-social-link"
-              aria-label="GitHub"
-            >
-              <FaGithub size={13} />
-              <span>GitHub</span>
             </a>
           </AppleItem>
         </AppleSequence>
