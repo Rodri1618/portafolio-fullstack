@@ -233,7 +233,7 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
           <span className="sys-hint">Desliza para simular al instante</span>
           <TxButton
             label="Agendar visita"
-            processingLabel="Generando pase..."
+            processingLabel="Generando..."
             successLabel="¡Visita agendada!"
             icon={<ArrowRight size={13} />}
             onAction={() => {
@@ -319,7 +319,7 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
       <div className="sys-footer-bar">
         <TxButton
           variant="chip"
-          label={waSent ? 'Pase enviado ✓' : 'Enviar pase WhatsApp'}
+          label={waSent ? 'Pase enviado ✓' : 'Pase WhatsApp'}
           processingLabel="Enviando..."
           successLabel="Pase enviado"
           holdSuccess
@@ -331,7 +331,7 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
           }}
         />
         <TxButton
-          label="Ver departamentos"
+          label="Departamentos"
           icon={<ArrowRight size={13} />}
           transact={false}
           onAction={() => onSwitchModule(0)}

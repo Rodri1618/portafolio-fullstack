@@ -1,6 +1,6 @@
 import { useState, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check } from 'lucide-react';
+import { Check, ArrowUpRight } from 'lucide-react';
 import { WhatsAppDemo } from './SolutionDemos';
 import { AppleSection, AppleSequence, AppleItem } from '../Motion/AppleMotion';
 import { APPLE_EASE } from '../../utils/appleMotion';
@@ -163,6 +163,16 @@ const Solutions = () => {
                   </motion.li>
                 ))}
               </ul>
+
+              <a
+                href={`https://wa.me/51984207998?text=${encodeURIComponent(active.whatsappText)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="stage-quote-link"
+              >
+                <span>Cotizar {active.tabLabel.toLowerCase()}</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
             </div>
 
             <motion.div
@@ -173,6 +183,19 @@ const Solutions = () => {
             >
               {renderInteractiveStage()}
             </motion.div>
+
+            <div className="stage-mobile-summary">
+              <span className="stage-mobile-point">{active.points[0]}</span>
+              <a
+                href={`https://wa.me/51984207998?text=${encodeURIComponent(active.whatsappText)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="stage-quote-link"
+              >
+                <span>Cotizar</span>
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            </div>
           </motion.div>
         </AnimatePresence>
       </div>

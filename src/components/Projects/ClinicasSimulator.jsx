@@ -233,7 +233,7 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
           </span>
           <TxButton
             label="Confirmar cita"
-            processingLabel="Reservando horario..."
+            processingLabel="Reservando..."
             successLabel="¡Cita confirmada!"
             icon={<ArrowRight size={13} />}
             onAction={() => {
@@ -332,8 +332,8 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
       <div className="sys-footer-bar">
         <TxButton
           variant="chip"
-          label={waSent ? 'Pase enviado ✓' : 'Enviar por WhatsApp'}
-          processingLabel="Enviando pase..."
+          label={waSent ? 'Pase enviado ✓' : 'Por WhatsApp'}
+          processingLabel="Enviando..."
           successLabel="Pase enviado"
           holdSuccess
           icon={<Send size={12} />}

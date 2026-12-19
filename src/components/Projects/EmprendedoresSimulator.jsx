@@ -241,7 +241,7 @@ export default function EmprendedoresSimulator({ pos, screen, onSwitchModule, st
         <div className="sys-footer-bar">
           <TxButton
             variant="chip"
-            label="Enviar por WhatsApp"
+            label="Por WhatsApp"
             processingLabel="Preparando..."
             successLabel="Listo ✓"
             holdSuccess
@@ -256,7 +256,7 @@ export default function EmprendedoresSimulator({ pos, screen, onSwitchModule, st
           {hasBag ? (
             <TxButton
               label={`Confirmar ${payMethod}`}
-              processingLabel={`Validando ${payMethod}...`}
+              processingLabel="Validando..."
               successLabel="¡Pagado!"
               successMs={1750}
               icon={<CheckCircle2 size={13} />}

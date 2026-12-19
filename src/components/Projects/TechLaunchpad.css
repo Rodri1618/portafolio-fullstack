@@ -1414,7 +1414,14 @@
   align-items: center;
   justify-content: center;
   gap: 0.42rem;
+  max-width: 100%;
+  min-width: 0;
   white-space: nowrap;
+}
+
+.tx-content span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .tx-content svg {
@@ -2853,7 +2860,8 @@
   .sys-row .sys-action-chip {
     white-space: nowrap;
     flex-shrink: 0;
-    font-size: 0.72rem;
+    padding: 0.38rem 0.7rem;
+    font-size: 0.71rem;
   }
 
   .sys-footer-bar .sys-action-chip {
@@ -3023,22 +3031,43 @@
 
   .sys-footer-bar {
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
     text-align: left;
-    gap: 0.55rem;
+    gap: 0.45rem;
     padding-top: 0.55rem;
   }
 
+  .sys-footer-bar:has(> .tx-btn:nth-child(2)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .sys-footer-bar:has(> .tx-btn:nth-child(2)) .sys-action-chip,
+  .sys-footer-bar:has(> .tx-btn:nth-child(2)) .sys-primary-btn {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+    padding: 0.48rem 0.52rem;
+    font-size: 0.73rem;
+  }
+
   .sys-hint-keep {
-    font-size: 0.78rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.76rem;
   }
 
   .sys-primary-btn {
     width: auto;
     flex-shrink: 0;
-    padding: 0.5rem 0.96rem;
+    padding: 0.48rem 0.9rem;
+    font-size: 0.76rem;
     justify-content: center;
     margin-left: auto;
   }

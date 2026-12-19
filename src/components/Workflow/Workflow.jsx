@@ -25,6 +25,25 @@ const STEPS = [
   }
 ];
 
+const TERMS = [
+  {
+    title: 'Pago 50 / 50',
+    detail: 'Adelanto al iniciar y saldo contra avances probados.'
+  },
+  {
+    title: 'Código propio',
+    detail: 'Accesos tuyos; nube y dominio según el plan elegido.'
+  },
+  {
+    title: '1 a 6 semanas',
+    detail: 'Web o catálogo en días; sistema Cloud según alcance.'
+  },
+  {
+    title: 'Respaldo directo',
+    detail: 'Capacitación práctica al equipo, backups y soporte.'
+  }
+];
+
 const Workflow = () => {
   return (
     <AppleSection id="workflow" className="section section-workflow workflow-section">
@@ -64,6 +83,21 @@ const Workflow = () => {
               </motion.li>
             ))}
           </ol>
+
+          <motion.div
+            className="workflow-terms-strip"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.72, delay: 0.2, ease: APPLE_EASE }}
+          >
+            {TERMS.map((item) => (
+              <div key={item.title} className="workflow-term-item">
+                <strong>{item.title}</strong>
+                <span>{item.detail}</span>
+              </div>
+            ))}
+          </motion.div>
         </div>
       </div>
     </AppleSection>

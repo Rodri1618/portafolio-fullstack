@@ -203,7 +203,7 @@ export default function LogisticaSimulator({ sim, screen, onSwitchModule, stopGu
       <div className="sys-footer-bar">
         <TxButton
           variant="chip"
-          label="Enviar constancia"
+          label="Constancia"
           processingLabel="Enviando..."
           successLabel="Constancia lista"
           holdSuccess
@@ -216,7 +216,7 @@ export default function LogisticaSimulator({ sim, screen, onSwitchModule, stopGu
 
         <TxButton
           label="Confirmar entrega"
-          processingLabel="Registrando POD..."
+          processingLabel="Registrando..."
           successLabel="¡Entregado!"
           icon={<CheckCircle2 size={13} />}
           beforeAction={() => {
