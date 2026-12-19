@@ -9,14 +9,16 @@ import {
   flexRender
 } from '@tanstack/react-table';
 import { Flame, MapPin, Sparkles, ArrowUpDown, Plus } from 'lucide-react';
+import { SiGoogleanalytics, SiGooglemaps, SiWhatsapp, SiGoogle } from 'react-icons/si';
+import { RiOpenaiFill } from 'react-icons/ri';
 import WebClickHeatmap from './WebClickHeatmap';
 
 const LimaGeoMap = lazy(() => import('./LimaGeoMap'));
 
 const INITIAL_LEADS = [
-  { id: '1', name: 'Carlos Mendoza', intent: '30 licencias empresa · Urgente', score: 94, level: 'Muy alto' },
-  { id: '2', name: 'Andrea Paredes', intent: 'Catálogo web + Yape', score: 79, level: 'Alto' },
-  { id: '3', name: 'Luis Gómez', intent: 'Solo consultando precios', score: 38, level: 'Curioso' }
+  { id: '1', name: 'Carlos Mendoza', source: 'whatsapp', intent: '30 licencias · WhatsApp', score: 94, level: 'Muy alto' },
+  { id: '2', name: 'Andrea Paredes', source: 'whatsapp', intent: 'Catálogo web + Yape', score: 79, level: 'Alto' },
+  { id: '3', name: 'Luis Gómez', source: 'google', intent: 'Orgánico Google · Consulta', score: 38, level: 'Curioso' }
 ];
 
 const leadFeatures = tableFeatures({
@@ -56,9 +58,17 @@ export default function IntelligenceDemo() {
         header: 'Cliente',
         cell: (info) => {
           const row = info.row.original;
+          const isWa = row.source === 'whatsapp';
           return (
             <div className="gpt-lead-cell">
-              <strong>{row.name}</strong>
+              <div className="gpt-lead-name-row">
+                {isWa ? (
+                  <SiWhatsapp size={11} className="gpt-src-wa" aria-hidden="true" />
+                ) : (
+                  <SiGoogle size={10} className="gpt-src-google" aria-hidden="true" />
+                )}
+                <strong>{row.name}</strong>
+              </div>
               <span>{row.intent}</span>
             </div>
           );
@@ -98,7 +108,7 @@ export default function IntelligenceDemo() {
     if (addedLead) return;
     setAddedLead(true);
     setLeads((prev) => [
-      { id: '4', name: 'Sofía Torres', intent: 'Sistema para 3 sedes · Hoy', score: 97, level: 'Muy alto' },
+      { id: '4', name: 'Sofía Torres', source: 'whatsapp', intent: 'Sistema 3 sedes · WhatsApp', score: 97, level: 'Muy alto' },
       ...prev
     ]);
   };
@@ -108,13 +118,19 @@ export default function IntelligenceDemo() {
       <div className="demo-header-row">
         <div className="demo-live-group">
           <span className="demo-live-label">
-            <span className="demo-live-dot" aria-hidden="true" />
+            {mode === 'webheat' ? (
+              <SiGoogleanalytics size={12} style={{ color: '#e37400' }} aria-hidden="true" />
+            ) : mode === 'geomap' ? (
+              <SiGooglemaps size={12} style={{ color: '#34a853' }} aria-hidden="true" />
+            ) : (
+              <RiOpenaiFill size={13} style={{ color: '#10a37f' }} aria-hidden="true" />
+            )}
             <span>
               {mode === 'webheat'
-                ? 'Mapa térmico web'
+                ? 'Google Analytics · Clics'
                 : mode === 'geomap'
-                ? 'Zonas GPS en Lima'
-                : 'GPT clientes potenciales'}
+                ? 'Google Maps · Lima GPS'
+                : 'OpenAI GPT · Leads'}
             </span>
           </span>
         </div>
@@ -171,8 +187,8 @@ export default function IntelligenceDemo() {
             transition={{ duration: 0.22 }}
             className="intel-panel"
           >
-            <Suspense fallback={<div style={{ height: 230 }} aria-hidden="true" />}>
-              <LimaGeoMap mode="heatmap" height={230} />
+            <Suspense fallback={<div style={{ height: 260 }} aria-hidden="true" />}>
+              <LimaGeoMap mode="heatmap" height={260} />
             </Suspense>
           </motion.div>
         )}

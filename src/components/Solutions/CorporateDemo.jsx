@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { QRCodeSVG } from 'qrcode.react';
 import { TrendingUp, ShieldCheck, ShieldAlert, Search, ScanLine, ArrowUpRight } from 'lucide-react';
+import { SiGoogle, SiApple, SiCloudflare, SiNextdotjs } from 'react-icons/si';
 
 const QR_CASES = [
   {
@@ -29,21 +30,23 @@ const SEO_QUERIES = [
     id: 'lima',
     label: 'Servicios Lima',
     query: 'servicios empresariales en lima',
-    url: 'tuempresa.com.pe › soluciones',
+    brandTitle: 'Tu Empresa Peru',
+    url: 'https://tuempresa.com.pe › soluciones',
     title: 'Tu Empresa · Soluciones Corporativas en Lima',
     desc: 'Atención inmediata, catálogo verificado en línea y cotización directa en el día.',
     sitelinks: ['Catálogo online', 'Cotizar hoy', 'Casos de éxito'],
-    metric: '+310% visibilidad orgánica'
+    metric: 'Next.js · +310% visibilidad'
   },
   {
     id: 'software',
     label: 'Sistema Web',
     query: 'sistema de ventas e inventario web',
-    url: 'tuempresa.com.pe › plataforma',
+    brandTitle: 'Plataforma Cloud',
+    url: 'https://tuempresa.com.pe › plataforma',
     title: 'Sistema Web a Medida · Control de Ventas y Stock',
     desc: 'Centraliza caja, pedidos y reportes en tiempo real desde cualquier dispositivo.',
     sitelinks: ['Solicitar demo', 'Planes empresa', 'Soporte'],
-    metric: '99/100 rendimiento técnico'
+    metric: 'Core Vitals · 99/100'
   }
 ];
 
@@ -70,7 +73,7 @@ export default function CorporateDemo() {
         <div className="demo-live-group">
           <span className="demo-live-label">
             <span className="demo-live-dot" aria-hidden="true" />
-            <span>{mode === 'qr' ? 'Control de accesos QR' : 'Vista previa en Google'}</span>
+            <span>{mode === 'qr' ? 'Pase Apple Wallet & Cloudflare' : 'Buscador Google SEO'}</span>
           </span>
           <span className="demo-interactive-hint">
             {mode === 'qr' ? 'Simula una lectura' : 'Cambia la búsqueda'}
@@ -145,6 +148,18 @@ export default function CorporateDemo() {
                   exit={{ opacity: 0, x: -4 }}
                   transition={{ duration: 0.2 }}
                 >
+                  <div className="qr-provider-row">
+                    <span className="qr-provider-tag">
+                      <SiApple size={11} aria-hidden="true" />
+                      <span>Wallet Pass</span>
+                    </span>
+                    <span className="qr-provider-sep" aria-hidden="true">·</span>
+                    <span className="qr-provider-tag qr-provider-cf">
+                      <SiCloudflare size={12} aria-hidden="true" />
+                      <span>{activeQr.isValid ? 'Token único' : 'Bloqueo Edge'}</span>
+                    </span>
+                  </div>
+
                   <span
                     className={`qr-status-pill ${
                       isScanning
@@ -201,7 +216,7 @@ export default function CorporateDemo() {
           >
             <div className="seo-demo-stage">
               <div className="seo-search-bar">
-                <Search size={14} className="seo-search-icon" />
+                <SiGoogle size={13} className="seo-google-icon" aria-hidden="true" />
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={activeSeo.id}
@@ -215,7 +230,7 @@ export default function CorporateDemo() {
                     <span className="seo-cursor" aria-hidden="true" />
                   </motion.span>
                 </AnimatePresence>
-                <span className="seo-rank-badge">#1 Orgánico</span>
+                <span className="seo-rank-badge">#1 Google</span>
               </div>
 
               <AnimatePresence mode="wait">
@@ -228,12 +243,20 @@ export default function CorporateDemo() {
                   transition={{ duration: 0.22 }}
                 >
                   <div className="seo-result-top">
-                    <span className="seo-url">{activeSeo.url}</span>
+                    <div className="seo-site-identity">
+                      <span className="seo-favicon-badge" aria-hidden="true">
+                        <SiNextdotjs size={11} />
+                      </span>
+                      <div className="seo-site-crumbs">
+                        <span className="seo-brand-label">{activeSeo.brandTitle}</span>
+                        <span className="seo-url">{activeSeo.url}</span>
+                      </div>
+                    </div>
                     <span className="seo-metric-tag">
                       <TrendingUp size={12} /> {activeSeo.metric}
                     </span>
                   </div>
-                  <strong>{activeSeo.title}</strong>
+                  <strong className="seo-serp-link">{activeSeo.title}</strong>
                   <p>{activeSeo.desc}</p>
                   <div className="seo-sitelinks">
                     {activeSeo.sitelinks.map((link) => (

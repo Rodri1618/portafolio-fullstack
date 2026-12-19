@@ -1,15 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
-import {
-  Check,
-  Bot,
-  Sparkles,
-  RotateCcw,
-  ArrowUpRight,
-  PackageCheck,
-  Truck,
-  CreditCard
-} from 'lucide-react';
+import { Check, CheckCheck, RotateCcw, ArrowUpRight } from 'lucide-react';
+import { SiWhatsapp, SiShopify, SiGooglemaps, SiMercadopago } from 'react-icons/si';
+import { RiOpenaiFill } from 'react-icons/ri';
 
 const CHAT_SCENARIOS = [
   {
@@ -20,14 +13,15 @@ const CHAT_SCENARIOS = [
     user: 'Hola, ¿tienen disponible Sauvage 10ml?',
     bot: 'Sí, contamos con 8 unidades disponibles para despacho inmediato.',
     card: {
-      icon: PackageCheck,
-      tag: 'Inventario en vivo',
+      icon: SiShopify,
+      brandColor: '#95bf47',
+      tag: 'Shopify · SKU #SVG-10',
       title: 'Sauvage EDP · 10 ml',
       meta: '8 uds. en stock · S/ 55.00',
       badge: 'Disponible'
     },
     quickReply: '¿Envíos hoy a Miraflores?',
-    footer: 'Stock verificado · 1.1s'
+    footer: 'Stock Shopify sincronizado · 1.1s'
   },
   {
     id: 'shipping',
@@ -37,14 +31,15 @@ const CHAT_SCENARIOS = [
     user: '¿Hacen envíos hoy a Miraflores?',
     bot: 'Confirmando tu pedido antes de las 4:00 p. m., llega hoy mismo por courier.',
     card: {
-      icon: Truck,
-      tag: 'Cobertura Lima',
+      icon: SiGooglemaps,
+      brandColor: '#34a853',
+      tag: 'Google Maps · Cobertura Lima',
       title: 'Entrega Express · Miraflores',
       meta: 'Llegada estimada: Hoy 5:00 – 7:00 p. m.',
       badge: 'S/ 10.00'
     },
     quickReply: 'Confirmar 2 unidades',
-    footer: 'Tarifa por distrito · 0.9s'
+    footer: 'Ruta y tarifa calculada · 0.9s'
   },
   {
     id: 'confirm',
@@ -54,8 +49,9 @@ const CHAT_SCENARIOS = [
     user: 'Listo, quiero 2 unidades por favor.',
     bot: 'Pedido #1048 registrado con éxito. Te envié el resumen y enlace de pago.',
     card: {
-      icon: CreditCard,
-      tag: 'Orden generada',
+      icon: SiMercadopago,
+      brandColor: '#009ee3',
+      tag: 'Mercado Pago · Link Seguro',
       title: 'Pedido #1048 · 2× Sauvage + Envío',
       meta: 'Total confirmado: S/ 120.00',
       badge: 'Listo para pago'
@@ -77,7 +73,7 @@ export function WhatsAppDemo() {
   const effectivePhase = prefersReduced ? 'reply' : phase;
 
   const scenario = CHAT_SCENARIOS[step];
-  const CardIcon = scenario.card.icon;
+  const CardBrandIcon = scenario.card.icon;
 
   // Orchestrate sequential message reveal on scenario change
   useEffect(() => {
@@ -122,7 +118,7 @@ export function WhatsAppDemo() {
         <div className="demo-live-group">
           <span className="demo-live-label">
             <span className="demo-live-dot" aria-hidden="true" />
-            <span>Simulación WhatsApp IA</span>
+            <span>WhatsApp Business API</span>
           </span>
           <span className="demo-interactive-hint">
             {autoPlay ? 'Demo automática' : 'Modo interactivo'}
@@ -158,11 +154,11 @@ export function WhatsAppDemo() {
       <div className="chat-window-frame">
         <div className="chat-window-topbar">
           <div className="chat-agent-identity">
-            <div className="chat-agent-avatar" aria-hidden="true">
-              <Bot size={16} strokeWidth={1.9} />
+            <div className="chat-agent-avatar chat-wa-avatar" aria-hidden="true">
+              <SiWhatsapp size={15} />
             </div>
             <div className="chat-agent-meta">
-              <strong>Asistente Comercial 24/7</strong>
+              <strong>MiniFragancia · WhatsApp IA</strong>
               <span className="chat-agent-status">En línea · Stock real</span>
             </div>
           </div>
@@ -198,7 +194,10 @@ export function WhatsAppDemo() {
                 transition={{ duration: 0.25 }}
               >
                 <p>{scenario.user}</p>
-                <span className="chat-time">{scenario.time}</span>
+                <span className="chat-time chat-time-read">
+                  <span>{scenario.time}</span>
+                  <CheckCheck size={13} className="wa-double-tick" aria-hidden="true" />
+                </span>
               </motion.div>
 
               {effectivePhase === 'typing' && (
@@ -210,7 +209,7 @@ export function WhatsAppDemo() {
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.18 }}
                 >
-                  <Bot size={14} strokeWidth={2} className="typing-bot-icon" />
+                  <RiOpenaiFill size={14} className="typing-bot-icon" aria-hidden="true" />
                   <div className="typing-dots" aria-label="Escribiendo respuesta">
                     <span />
                     <span />
@@ -229,14 +228,18 @@ export function WhatsAppDemo() {
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <div className="chat-bot-label">
-                    <Sparkles size={13} strokeWidth={2} />
-                    <span>Asistente IA · Respuesta automática</span>
+                    <RiOpenaiFill size={13} aria-hidden="true" />
+                    <span>OpenAI IA · Respuesta automática</span>
                   </div>
                   <p>{scenario.bot}</p>
 
                   <div className="chat-action-card">
-                    <div className="chat-action-icon">
-                      <CardIcon size={16} strokeWidth={1.9} />
+                    <div
+                      className="chat-action-icon"
+                      style={{ color: scenario.card.brandColor }}
+                      aria-hidden="true"
+                    >
+                      <CardBrandIcon size={16} />
                     </div>
                     <div className="chat-action-body">
                       <span className="chat-action-tag">{scenario.card.tag}</span>

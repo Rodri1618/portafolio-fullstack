@@ -822,14 +822,20 @@ a:focus-visible,
   }
 }
 
-/* Leaflet Lima Interactive Map Styling */
+/* Leaflet Lima Interactive Map Styling (Minimalist Apple Maps Glass Aesthetic) */
+.lima-map-shell {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
 .lima-leaflet-map {
   width: 100%;
-  border-radius: 12px;
-  border: 1px solid var(--mirror-seam);
-  overflow: hidden;
   z-index: 1;
-  background: #141923;
+  background: #0c0e13;
   outline: none;
 }
 
@@ -838,34 +844,224 @@ a:focus-visible,
 }
 
 [data-theme='light'] .lima-leaflet-map {
-  background: #e6eaef;
+  background: #eef1f5;
 }
 
 .lima-leaflet-map .leaflet-container:focus {
   outline: none;
 }
 
+/* Muted Apple Maps Dark/Light color grading applied solely to tile layer */
+.lima-leaflet-map .leaflet-tile-pane {
+  filter: invert(93%) hue-rotate(180deg) grayscale(52%) contrast(0.96) brightness(0.88);
+}
+
+[data-theme='light'] .lima-leaflet-map .leaflet-tile-pane {
+  filter: grayscale(72%) saturate(0.65) contrast(1.02) brightness(1.04);
+}
+
+.lima-leaflet-map .leaflet-top.leaflet-right {
+  top: 10px;
+  right: 10px;
+}
+
+.lima-leaflet-map .leaflet-control-zoom {
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.45) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
 .lima-leaflet-map .leaflet-control-zoom a {
+  width: 26px !important;
+  height: 26px !important;
+  line-height: 25px !important;
+  font-size: 13px !important;
   background: var(--bg-glass-strong) !important;
   color: var(--text-primary) !important;
-  border-color: var(--mirror-seam) !important;
+  border-color: var(--border-hairline) !important;
+}
+
+.lima-leaflet-map .leaflet-control-zoom a:hover {
+  background: var(--surface-hover) !important;
+}
+
+/* Frosted Glass Tooltips (Replaces Default White Leaflet Box) */
+.lima-glass-tooltip {
+  background: var(--bg-glass-strong) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 8px !important;
+  padding: 0.28rem 0.58rem !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45) !important;
+}
+
+.lima-glass-tooltip::before {
+  display: none !important;
+}
+
+.lima-map-hud {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 410;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  max-width: calc(100% - 56px);
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--border-hairline);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 20px -10px rgba(0, 0, 0, 0.45);
+  font-size: 0.73rem;
+  color: var(--text-primary);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.lima-hud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.lima-hud-meta {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lima-hud-growth {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--accent-success);
+}
+
+.lima-zone-strip {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 410;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0.24rem;
+  border-radius: 999px;
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--border-hairline);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 10px 24px -10px rgba(0, 0, 0, 0.45);
+}
+
+.lima-zone-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.lima-zone-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.26rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.lima-zone-chip:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+
+.lima-zone-chip-active {
+  color: var(--text-primary);
+  font-weight: 600;
+  background: var(--test-surface-bg);
+  border-color: var(--border-hairline);
+}
+
+.lima-chip-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.gps-zone-pin {
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gps-zone-pin span {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pin-color, #2997ff);
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--pin-color, #2997ff) 75%, transparent);
+}
+
+.gps-zone-pin-active span {
+  width: 11px;
+  height: 11px;
+  border-width: 2px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--pin-color, #2997ff) 28%, transparent);
 }
 
 .gps-pin-origin {
   border-radius: 50%;
-  background: #3b82f6;
+  background: #2997ff;
   border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
 .gps-pin-dest {
   border-radius: 50%;
-  background: #f59e0b;
+  background: #38bdf8;
   border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
 .gps-pin-live {
   border-radius: 50%;
-  background: #10b981;
-  border: 2.5px solid #ffffff;
-  box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.32);
+  background: #30d158;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 5px rgba(48, 209, 88, 0.32);
+}
+
+@media (max-width: 520px) {
+  .lima-zone-strip {
+    justify-content: flex-start;
+  }
+
+  .lima-hud-growth {
+    display: none;
+  }
 }

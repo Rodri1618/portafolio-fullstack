@@ -2,7 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import NumberFlow from '@number-flow/react';
 import { ResponsiveContainer, AreaChart, Area, XAxis, Tooltip } from 'recharts';
-import { TrendingUp, Clock, Activity } from 'lucide-react';
+import { TrendingUp, Clock } from 'lucide-react';
+import { SiStripe, SiSupabase, SiPostgresql } from 'react-icons/si';
 
 const DASHBOARD_DATA = {
   hoy: {
@@ -62,9 +63,24 @@ const DASHBOARD_DATA = {
 };
 
 const LIVE_FEED_EVENTS = [
-  'Caja #01 · Pedido #1049 confirmado · S/ 185',
-  'Inventario · Stock actualizado automáticamente (-2 uds.)',
-  'Cierre parcial · Cuadre de caja verificado sin diferencias'
+  {
+    id: 'stripe',
+    icon: SiStripe,
+    color: '#635bff',
+    text: 'Stripe · Cobro aprobado Pedido #1049 · S/ 185.00'
+  },
+  {
+    id: 'supabase',
+    icon: SiSupabase,
+    color: '#3ecf8e',
+    text: 'Supabase Cloud · Stock descontado en 2 sedes (-2 uds.)'
+  },
+  {
+    id: 'postgres',
+    icon: SiPostgresql,
+    color: '#3b82f6',
+    text: 'PostgreSQL · Boleta electrónica SUNAT B001-4821'
+  }
 ];
 
 export default function DashboardDemo() {
@@ -77,6 +93,9 @@ export default function DashboardDemo() {
   const [feedIdx, setFeedIdx] = useState(0);
 
   const current = DASHBOARD_DATA[period];
+  const activeFeed = LIVE_FEED_EVENTS[feedIdx];
+  const FeedIcon = activeFeed.icon;
+
   const chartData = current.days.map((day, idx) => ({
     dia: day,
     ventas: current.bars[idx].value,
@@ -100,7 +119,7 @@ export default function DashboardDemo() {
         <div className="demo-live-group">
           <span className="demo-live-label">
             <span className="demo-live-dot" aria-hidden="true" />
-            <span>Panel en tiempo real</span>
+            <span>Panel Cloud · Caja y Facturación</span>
           </span>
           <span className="demo-interactive-hint">Pasa el cursor por el gráfico</span>
         </div>
@@ -208,20 +227,26 @@ export default function DashboardDemo() {
         </div>
       </div>
 
-      <div className="dash-live-ticker">
-        <Activity size={13} className="ticker-icon" />
+      <button
+        type="button"
+        className="dash-live-ticker dash-ticker-btn"
+        onClick={() => setFeedIdx((prev) => (prev + 1) % LIVE_FEED_EVENTS.length)}
+        title="Ver siguiente evento en la nube"
+      >
         <AnimatePresence mode="wait">
           <motion.span
-            key={feedIdx}
+            key={activeFeed.id}
+            className="dash-feed-entry"
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.22 }}
           >
-            {LIVE_FEED_EVENTS[feedIdx]}
+            <FeedIcon size={13} style={{ color: activeFeed.color }} aria-hidden="true" />
+            <span>{activeFeed.text}</span>
           </motion.span>
         </AnimatePresence>
-      </div>
+      </button>
     </div>
   );
 }
