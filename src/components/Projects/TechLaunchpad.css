@@ -2875,34 +2875,11 @@
     font-size: 0.7rem;
   }
 
-  .coverflow-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 8;
-    width: 30px;
-    height: 30px;
-    background: var(--bg-glass-strong);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-  }
-
-  .coverflow-arrow:hover {
-    transform: translateY(-50%) scale(1.05);
-  }
-
-  .coverflow-arrow-prev {
-    left: 0.15rem;
-  }
-
-  .coverflow-arrow-next {
-    right: 0.15rem;
-  }
-
   .coverflow-hint {
     font-size: 0.66rem;
   }
 
+  .coverflow-arrow,
   .launchpad-stage-meta,
   .launchpad-filter-link {
     display: none;
