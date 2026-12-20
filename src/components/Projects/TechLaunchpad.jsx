@@ -400,87 +400,75 @@ const TechLaunchpad = ({ onSelectCategory }) => {
           />
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={active.id}
-            className="mini-system-shell"
-            initial={{ opacity: 0, y: 10, scale: 0.992 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.992 }}
-            transition={{ duration: 0.46, ease: APPLE_EASE }}
-          >
-            {/* Columna izquierda: Encabezado + Pasos 1-2-3 */}
-            <aside className="sys-sidebar">
-              <div className="sys-sidebar-head">
-                <strong className="sys-sidebar-title">{active.label}</strong>
-              </div>
-
-              <nav className="sys-nav" aria-label="Pantallas del sistema">
-                {active.modules.map((mod, idx) => {
-                  const ModIcon = mod.icon;
-                  const isCurrent = screen === idx;
-                  return (
-                    <button
-                      key={mod.label}
-                      type="button"
-                      onClick={() => handleSwitchModule(idx)}
-                      className={`sys-nav-btn ${isCurrent ? 'sys-nav-active' : ''}`}
-                    >
-                      {isCurrent && (
-                        <motion.span
-                          layoutId={`activeSysNav-${active.id}`}
-                          className="sys-nav-indicator"
-                          transition={{ duration: 0.28, ease: APPLE_EASE }}
-                        />
-                      )}
-                      <ModIcon size={14} aria-hidden="true" />
-                      <span>{mod.label}</span>
-                    </button>
-                  );
-                })}
-              </nav>
-            </aside>
-
-            {/* Columna derecha: Espacio de trabajo */}
-            <div className="sys-workspace">
-              <AnimatePresence>
-                {notice && (
-                  <motion.div
-                    key={notice.id}
-                    className={`sys-inline-toast ${notice.tone === 'info' ? 'sys-toast-info' : ''}`}
-                    role="status"
-                    aria-live="polite"
-                    onClick={() => setNotice(null)}
-                    initial={{ opacity: 0, y: -8, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -6, scale: 0.96 }}
-                    transition={{ duration: 0.34, ease: APPLE_EASE }}
-                  >
-                    {notice.tone === 'info' ? (
-                      <Info size={14} className="sys-toast-icon" />
-                    ) : (
-                      <CheckCircle2 size={14} className="sys-toast-icon" />
-                    )}
-                    <span>{notice.text}</span>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`${active.id}-${screen}`}
-                  initial={{ opacity: 0, y: 16, scale: 0.988 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -10, scale: 0.99 }}
-                  transition={{ duration: 0.48, ease: APPLE_EASE }}
-                  className="sys-workspace-inner"
-                >
-                  {renderWorkspace()}
-                </motion.div>
-              </AnimatePresence>
+        <div className="mini-system-shell">
+          {/* Columna izquierda: Encabezado + Pasos 1-2-3 */}
+          <aside className="sys-sidebar">
+            <div className="sys-sidebar-head">
+              <strong className="sys-sidebar-title">{active.label}</strong>
             </div>
-          </motion.div>
-        </AnimatePresence>
+
+            <nav className="sys-nav" aria-label="Pantallas del sistema">
+              {active.modules.map((mod, idx) => {
+                const ModIcon = mod.icon;
+                const isCurrent = screen === idx;
+                return (
+                  <button
+                    key={mod.label}
+                    type="button"
+                    onClick={() => handleSwitchModule(idx)}
+                    className={`sys-nav-btn ${isCurrent ? 'sys-nav-active' : ''}`}
+                  >
+                    {isCurrent && (
+                      <motion.span
+                        layoutId="activeSysNavIndicator"
+                        className="sys-nav-indicator"
+                        transition={{ duration: 0.28, ease: APPLE_EASE }}
+                      />
+                    )}
+                    <ModIcon size={14} aria-hidden="true" />
+                    <span>{mod.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          </aside>
+
+          {/* Columna derecha: Espacio de trabajo estable */}
+          <div className="sys-workspace">
+            <AnimatePresence>
+              {notice && (
+                <motion.div
+                  key={notice.id}
+                  className={`sys-inline-toast ${notice.tone === 'info' ? 'sys-toast-info' : ''}`}
+                  role="status"
+                  aria-live="polite"
+                  onClick={() => setNotice(null)}
+                  initial={{ opacity: 0, y: -8, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.96 }}
+                  transition={{ duration: 0.34, ease: APPLE_EASE }}
+                >
+                  {notice.tone === 'info' ? (
+                    <Info size={14} className="sys-toast-icon" />
+                  ) : (
+                    <CheckCircle2 size={14} className="sys-toast-icon" />
+                  )}
+                  <span>{notice.text}</span>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <motion.div
+              key={`${active.id}-${screen}`}
+              initial={prefersReduced ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.38, ease: APPLE_EASE }}
+              className="sys-workspace-inner"
+            >
+              {renderWorkspace()}
+            </motion.div>
+          </div>
+        </div>
 
         <div className="mini-browser-footer">
           <div className="sys-footer-status">
