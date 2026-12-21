@@ -81,12 +81,13 @@ function App() {
     };
   }, [showLaunchpad]);
 
-  // Silky Apple-like inertial scroll with Lenis on fine-pointer desktop
+  // Silky Apple-like inertial scroll with Lenis on fast fine-pointer desktops
   useEffect(() => {
-    if (typeof window === 'undefined') return undefined;
+    if (typeof window === 'undefined' || typeof document === 'undefined') return undefined;
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!finePointer || reducedMotion) return undefined;
+    const isLite = document.documentElement.getAttribute('data-perf') === 'lite';
+    if (!finePointer || reducedMotion || isLite) return undefined;
 
     let cancelled = false;
     let lenis = null;

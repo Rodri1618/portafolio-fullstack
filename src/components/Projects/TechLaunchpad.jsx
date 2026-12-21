@@ -179,6 +179,24 @@ const TechLaunchpad = ({ onSelectCategory }) => {
     };
   }, []);
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const warmSimulators = () => {
+      import('./ClinicasSimulator');
+      import('./InmobiliariaSimulator');
+      import('./RestaurantesSimulator');
+      import('./LogisticaSimulator');
+    };
+    const id =
+      'requestIdleCallback' in window
+        ? window.requestIdleCallback(warmSimulators, { timeout: 1200 })
+        : window.setTimeout(warmSimulators, 300);
+    return () => {
+      if ('cancelIdleCallback' in window) window.cancelIdleCallback(id);
+      else window.clearTimeout(id);
+    };
+  }, []);
+
   // 1. Clínicas (Especialistas + DayPicker + Pase QR)
   const clinicasAgenda = useClinicasAgenda();
 
@@ -462,7 +480,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
               key={`${active.id}-${screen}`}
               initial={prefersReduced ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.38, ease: APPLE_EASE }}
+              transition={{ duration: 0.22, ease: APPLE_EASE }}
               className="sys-workspace-inner"
             >
               {renderWorkspace()}

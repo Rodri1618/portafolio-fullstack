@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense } from 'react';
+import { useEffect, useState, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, ArrowUpRight } from 'lucide-react';
 import { WhatsAppDemo } from './SolutionDemos';
@@ -64,6 +64,23 @@ const SOLUTIONS = [
 const Solutions = () => {
   const [activeId, setActiveId] = useState('ecommerce');
   const active = SOLUTIONS.find((item) => item.id === activeId) || SOLUTIONS[0];
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const warmChunks = () => {
+      import('./DashboardDemo');
+      import('./CorporateDemo');
+      import('./IntelligenceDemo');
+    };
+    const id =
+      'requestIdleCallback' in window
+        ? window.requestIdleCallback(warmChunks, { timeout: 1400 })
+        : window.setTimeout(warmChunks, 350);
+    return () => {
+      if ('cancelIdleCallback' in window) window.cancelIdleCallback(id);
+      else window.clearTimeout(id);
+    };
+  }, []);
 
   const renderInteractiveStage = () => {
     if (active.id === 'ecommerce') return <WhatsAppDemo />;
@@ -135,17 +152,17 @@ const Solutions = () => {
           <motion.div
             key={active.id}
             className="solution-stage"
-            initial={{ opacity: 0, y: 18, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.988 }}
-            transition={{ duration: 0.48, ease: APPLE_EASE }}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.22, ease: APPLE_EASE }}
           >
             <div className="stage-content">
               <motion.h3
                 className="stage-title"
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.48, delay: 0.06, ease: APPLE_EASE }}
+                transition={{ duration: 0.24, ease: APPLE_EASE }}
               >
                 {active.title}
               </motion.h3>
@@ -154,9 +171,9 @@ const Solutions = () => {
                 {active.points.map((pt, i) => (
                   <motion.li
                     key={`${active.id}-${i}`}
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.48, delay: 0.14 + i * 0.11, ease: APPLE_EASE }}
+                    transition={{ duration: 0.24, delay: 0.04 + i * 0.045, ease: APPLE_EASE }}
                   >
                     <Check size={15} className="point-check" />
                     <span>{pt}</span>

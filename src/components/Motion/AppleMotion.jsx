@@ -10,6 +10,10 @@ import {
   simItemVariants
 } from '../../utils/appleMotion';
 
+const isLiteMode = () =>
+  typeof document !== 'undefined' &&
+  document.documentElement.getAttribute('data-perf') === 'lite';
+
 /**
  * Apple-style scroll-linked section wrapper:
  * Emerges with crisp cubic deceleration and recedes cleanly into Z-depth
@@ -18,6 +22,7 @@ import {
 export function AppleSection({ id, className = '', ariaLabel, isClosing = false, children }) {
   const sectionRef = useRef(null);
   const prefersReduced = useReducedMotion();
+  const shouldSimplify = Boolean(prefersReduced) || isLiteMode();
 
   const { scrollYProgress: enterRaw } = useScroll({
     target: sectionRef,
@@ -55,7 +60,7 @@ export function AppleSection({ id, className = '', ariaLabel, isClosing = false,
     <section ref={sectionRef} id={id} className={className} aria-label={ariaLabel}>
       <motion.div
         className="apple-section-stage"
-        style={prefersReduced ? undefined : { opacity, scale, y }}
+        style={shouldSimplify ? undefined : { opacity, scale, y }}
       >
         {children}
       </motion.div>
@@ -75,8 +80,9 @@ export function AppleSequence({
   amount = 0.2
 }) {
   const prefersReduced = useReducedMotion();
+  const shouldSimplify = Boolean(prefersReduced) || isLiteMode();
 
-  if (prefersReduced) {
+  if (shouldSimplify) {
     return <div className={className}>{children}</div>;
   }
 
@@ -98,6 +104,12 @@ export function AppleSequence({
  * Individual item inside an AppleSequence.
  */
 export function AppleItem({ children, className = '', as = 'div' }) {
+  const prefersReduced = useReducedMotion();
+  if (prefersReduced || isLiteMode()) {
+    const PlainTag = as;
+    return <PlainTag className={className}>{children}</PlainTag>;
+  }
+
   const Component = motion[as] || motion.div;
 
   return (
@@ -114,14 +126,15 @@ export function AppleItem({ children, className = '', as = 'div' }) {
 export function SimSequence({
   children,
   className = '',
-  stagger = 0.11,
-  delay = 0.06,
+  stagger = 0.045,
+  delay = 0.015,
   role,
   ariaLabel
 }) {
   const prefersReduced = useReducedMotion();
+  const shouldSimplify = Boolean(prefersReduced) || isLiteMode();
 
-  if (prefersReduced) {
+  if (shouldSimplify) {
     return (
       <div className={className} role={role} aria-label={ariaLabel}>
         {children}
@@ -159,6 +172,25 @@ export function SimItem({
   ariaPressed,
   ariaSelected
 }) {
+  const prefersReduced = useReducedMotion();
+  if (prefersReduced || isLiteMode()) {
+    const PlainTag = as;
+    return (
+      <PlainTag
+        className={className}
+        onClick={onClick}
+        onKeyDown={onKeyDown}
+        role={role}
+        tabIndex={tabIndex}
+        type={type}
+        aria-pressed={ariaPressed}
+        aria-selected={ariaSelected}
+      >
+        {children}
+      </PlainTag>
+    );
+  }
+
   const Component = motion[as] || motion.div;
 
   return (

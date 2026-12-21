@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import NumberFlow from '@number-flow/react';
-import { ResponsiveContainer, AreaChart, Area, XAxis, Tooltip } from 'recharts';
 import { TrendingUp, Clock } from 'lucide-react';
 import { SiStripe, SiSupabase, SiPostgresql } from 'react-icons/si';
 
@@ -83,6 +82,31 @@ const LIVE_FEED_EVENTS = [
   }
 ];
 
+function buildSmoothPaths(bars, width, height, padX, padTop, padBottom) {
+  const usableW = width - padX * 2;
+  const usableH = height - padTop - padBottom;
+  const pts = bars.map((bar, idx) => {
+    const x = padX + (usableW * idx) / Math.max(1, bars.length - 1);
+    const y = padTop + usableH * (1 - bar.pct / 100);
+    return { x, y };
+  });
+
+  if (pts.length === 0) return { linePath: '', areaPath: '', pts };
+
+  let linePath = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i += 1) {
+    const curr = pts[i];
+    const next = pts[i + 1];
+    const cpx = ((curr.x + next.x) / 2).toFixed(1);
+    linePath += ` C ${cpx} ${curr.y.toFixed(1)}, ${cpx} ${next.y.toFixed(1)}, ${next.x.toFixed(1)} ${next.y.toFixed(1)}`;
+  }
+
+  const baseY = (height - padBottom).toFixed(1);
+  const areaPath = `${linePath} L ${pts[pts.length - 1].x.toFixed(1)} ${baseY} L ${pts[0].x.toFixed(1)} ${baseY} Z`;
+
+  return { linePath, areaPath, pts };
+}
+
 export default function DashboardDemo() {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { amount: 0.35 });
@@ -96,12 +120,6 @@ export default function DashboardDemo() {
   const activeFeed = LIVE_FEED_EVENTS[feedIdx];
   const FeedIcon = activeFeed.icon;
 
-  const chartData = current.days.map((day, idx) => ({
-    dia: day,
-    ventas: current.bars[idx].value,
-    pedidos: current.bars[idx].orders
-  }));
-
   useEffect(() => {
     if (!isInView || prefersReduced) return;
     const interval = setInterval(() => {
@@ -112,6 +130,8 @@ export default function DashboardDemo() {
 
   const activePoint = current.bars[selectedBar] || current.bars[0];
   const activeLabel = current.days[selectedBar] || current.days[0];
+  const { linePath, areaPath, pts } = buildSmoothPaths(current.bars, 360, 114, 14, 12, 8);
+  const activeCoord = pts[selectedBar] || pts[0];
 
   return (
     <div ref={containerRef} className="visual-demo">
@@ -153,34 +173,25 @@ export default function DashboardDemo() {
         </div>
       </div>
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={period}
-          className="dash-kpi-grid"
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -4 }}
-          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="dash-kpi-primary">
-            <span className="dash-metric-label">Ingresos · {current.label.toLowerCase()}</span>
-            <strong className="dash-metric-value">
-              <NumberFlow value={current.salesNum} prefix="S/ " format={{ useGrouping: true }} />
-            </strong>
-          </div>
+      <div className="dash-kpi-grid">
+        <div className="dash-kpi-primary">
+          <span className="dash-metric-label">Ingresos · {current.label.toLowerCase()}</span>
+          <strong className="dash-metric-value">
+            <NumberFlow value={current.salesNum} prefix="S/ " format={{ useGrouping: true }} />
+          </strong>
+        </div>
 
-          <div className="dash-kpi-secondary">
-            <div className="dash-mini-stat">
-              <span className="dash-growth">
-                <TrendingUp size={13} /> {current.growth}
-              </span>
-              <span className="dash-orders">
-                {current.orders} · Ticket <NumberFlow value={current.avgTicketNum} prefix="S/ " />
-              </span>
-            </div>
+        <div className="dash-kpi-secondary">
+          <div className="dash-mini-stat">
+            <span className="dash-growth">
+              <TrendingUp size={13} /> {current.growth}
+            </span>
+            <span className="dash-orders">
+              {current.orders} · Ticket <NumberFlow value={current.avgTicketNum} prefix="S/ " />
+            </span>
           </div>
-        </motion.div>
-      </AnimatePresence>
+        </div>
+      </div>
 
       <div className="dash-chart-card">
         <div className="dash-inspect-bar">
@@ -193,37 +204,85 @@ export default function DashboardDemo() {
           </div>
         </div>
 
-        <div style={{ width: '100%', height: 140 }} aria-label="Gráfico interactivo de ventas">
-          <ResponsiveContainer width="100%" height={140}>
-            <AreaChart data={chartData} margin={{ top: 10, right: 8, left: 8, bottom: 0 }}>
-              <defs>
-                <linearGradient id="dashAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.38} />
-                  <stop offset="95%" stopColor="#3b82f6" stopOpacity={0.02} />
-                </linearGradient>
-              </defs>
-              <XAxis dataKey="dia" tick={{ fontSize: 11, fill: '#7f90ac' }} axisLine={false} tickLine={false} />
-              <Tooltip
-                cursor={{ stroke: 'rgba(59, 130, 246, 0.35)', strokeWidth: 1 }}
-                contentStyle={{
-                  background: 'var(--bg-glass-strong)',
-                  border: '1px solid var(--mirror-seam)',
-                  borderRadius: '8px',
-                  fontSize: '12px',
-                  color: 'var(--text-primary)'
-                }}
+        <div className="dash-svg-wrap" aria-label="Gráfico interactivo de ventas">
+          <svg
+            viewBox="0 0 360 114"
+            className="dash-svg-chart"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="dashAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.34" />
+                <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.02" />
+              </linearGradient>
+            </defs>
+
+            <path d={areaPath} fill="url(#dashAreaGrad)" />
+            <path
+              d={linePath}
+              fill="none"
+              stroke="#3b82f6"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+
+            {activeCoord && (
+              <line
+                x1={activeCoord.x}
+                y1={10}
+                x2={activeCoord.x}
+                y2={106}
+                stroke="rgba(59, 130, 246, 0.35)"
+                strokeWidth="1"
+                strokeDasharray="3 3"
               />
-              <Area
-                type="monotone"
-                dataKey="ventas"
-                stroke="#3b82f6"
-                strokeWidth={2.2}
-                fill="url(#dashAreaGrad)"
-                isAnimationActive={!prefersReduced}
-                animationDuration={550}
-              />
-            </AreaChart>
-          </ResponsiveContainer>
+            )}
+
+            {pts.map((pt, idx) => {
+              const isSelected = idx === selectedBar;
+              return (
+                <g key={current.days[idx]}>
+                  {isSelected && (
+                    <circle
+                      cx={pt.x}
+                      cy={pt.y}
+                      r="7"
+                      fill="rgba(59, 130, 246, 0.18)"
+                    />
+                  )}
+                  <circle
+                    cx={pt.x}
+                    cy={pt.y}
+                    r={isSelected ? '3.8' : '2.4'}
+                    fill={isSelected ? '#3b82f6' : 'var(--bg-elevated)'}
+                    stroke="#3b82f6"
+                    strokeWidth="1.8"
+                  />
+                </g>
+              );
+            })}
+          </svg>
+
+          <div className="dash-svg-hitlayer" role="tablist" aria-label="Puntos del gráfico">
+            {current.days.map((day, idx) => {
+              const isSelected = idx === selectedBar;
+              return (
+                <button
+                  key={day}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  aria-label={`${day}: S/ ${current.bars[idx].value}`}
+                  onMouseEnter={() => setSelectedBar(idx)}
+                  onClick={() => setSelectedBar(idx)}
+                  className={`dash-day-hit ${isSelected ? 'dash-day-active' : ''}`}
+                >
+                  <span>{day}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 

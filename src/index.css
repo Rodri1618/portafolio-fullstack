@@ -1082,3 +1082,25 @@ a:focus-visible,
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Adaptive Lightweight Mode for older CPUs / low-memory devices */
+[data-perf='lite'] {
+  --glass-blur-strong: none;
+}
+
+[data-perf='lite'] *,
+[data-perf='lite'] *::before,
+[data-perf='lite'] *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-perf='lite'] .ambient-fx-canvas {
+  display: none;
+}
+
+[data-perf='lite'] .hero-status-dot,
+[data-perf='lite'] .demo-live-dot,
+[data-perf='lite'] .project-live-dot {
+  animation: none !important;
+}

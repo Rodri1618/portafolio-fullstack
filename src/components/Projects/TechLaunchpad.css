@@ -122,24 +122,33 @@
   transform-style: preserve-3d;
   will-change: transform, opacity;
   box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.34);
-  transition: filter 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.38s ease, box-shadow 0.45s ease;
+  transition: border-color 0.3s ease, box-shadow 0.35s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-.coverflow-card-near {
-  filter: blur(1.4px) saturate(0.84);
-}
-
-.coverflow-card-far {
-  filter: blur(3px) saturate(0.7);
-}
-
 .coverflow-card-active {
-  filter: blur(0px) saturate(1.06);
   border-color: rgba(255, 255, 255, 0.34);
   box-shadow:
     0 24px 48px -14px rgba(0, 0, 0, 0.56),
     0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 821px) {
+  :root:not([data-perf='lite']) .coverflow-card {
+    transition: filter 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.38s ease;
+  }
+
+  :root:not([data-perf='lite']) .coverflow-card-near {
+    filter: blur(1.4px) saturate(0.84);
+  }
+
+  :root:not([data-perf='lite']) .coverflow-card-far {
+    filter: blur(3px) saturate(0.7);
+  }
+
+  :root:not([data-perf='lite']) .coverflow-card-active {
+    filter: blur(0px) saturate(1.06);
+  }
 }
 
 .coverflow-card-active::after {

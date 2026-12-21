@@ -1,6 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import * as Slider from '@radix-ui/react-slider';
-import { ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import { QRCodeSVG } from 'qrcode.react';
 import NumberFlow from '@number-flow/react';
 import { ArrowRight, Send, Building2 } from 'lucide-react';
@@ -102,10 +101,9 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
 
   // ================= PANTALLA 1: SIMULADOR HIPOTECARIO =================
   if (screen === 1) {
-    const pieData = [
-      { name: 'Inicial', value: downPct, color: '#10b981' },
-      { name: 'Banco', value: 100 - downPct, color: '#3b82f6' }
-    ];
+    const donutRadius = 35;
+    const donutCircumference = 2 * Math.PI * donutRadius;
+    const downArc = (downPct / 100) * donutCircumference;
 
     return (
       <div className="sys-view">
@@ -191,23 +189,27 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
           </SimItem>
 
           <SimItem className="sys-donut-box">
-            <ResponsiveContainer width={94} height={94}>
-              <PieChart>
-                <Pie
-                  data={pieData}
-                  dataKey="value"
-                  innerRadius={28}
-                  outerRadius={42}
-                  paddingAngle={3}
-                  stroke="none"
-                  animationDuration={520}
-                >
-                  {pieData.map((entry) => (
-                    <Cell key={entry.name} fill={entry.color} />
-                  ))}
-                </Pie>
-              </PieChart>
-            </ResponsiveContainer>
+            <svg width="88" height="88" viewBox="0 0 88 88" aria-label={`Inicial ${downPct}%, Banco ${100 - downPct}%`}>
+              <circle
+                cx="44"
+                cy="44"
+                r={donutRadius}
+                fill="none"
+                stroke="#3b82f6"
+                strokeWidth="12"
+              />
+              <circle
+                cx="44"
+                cy="44"
+                r={donutRadius}
+                fill="none"
+                stroke="#10b981"
+                strokeWidth="12"
+                strokeDasharray={`${downArc} ${donutCircumference}`}
+                transform="rotate(-90 44 44)"
+                style={{ transition: 'stroke-dasharray 0.32s cubic-bezier(0.22, 1, 0.36, 1)' }}
+              />
+            </svg>
             <div className="sys-donut-legend">
               <span><i style={{ background: '#10b981' }} />Inicial {downPct}%</span>
               <span><i style={{ background: '#3b82f6' }} />Banco {100 - downPct}%</span>

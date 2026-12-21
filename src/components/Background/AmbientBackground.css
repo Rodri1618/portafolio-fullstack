@@ -22,7 +22,6 @@
     rgba(var(--accent-secondary-rgb), 0.06) 46%,
     transparent 76%
   );
-  filter: blur(54px);
   transition: background 0.5s ease;
 }
 
