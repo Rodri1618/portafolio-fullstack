@@ -1,31 +1,35 @@
-# Rodrigo Dulanto · Desarrollo de Software Full Stack
+# Rodrigo Dulanto · Webs, Catálogos con IA y Sistemas Cloud
 
-> Portafolio profesional de Rodrigo Arturo Dulanto Tejeda, desarrollador de software en Lima, Perú (Desarrollo de Sistemas · ISIL · Registro MINEDU).
+> Portafolio profesional de Rodrigo Arturo Dulanto Tejeda, desarrollador de software Full Stack en Lima, Perú (Bachiller en Desarrollo de Sistemas · ISIL · Registro MINEDU). Especializado en páginas web estratégicas, catálogos con asistentes IA en WhatsApp y sistemas de gestión en la nube para empresas y MYPEs.
 
-## Perfil y Enfoque
-- Especialidad: Sistemas web a medida en la nube, catálogos virtuales conectados a WhatsApp con asistentes IA, páginas web corporativas SEO y validación digital por QR.
-- Ubicación: Lima, Perú (atención remota para MYPEs y empresas en Perú y Latinoamérica).
+## Secciones Principales
 
-## Soluciones Principales
-- **Catálogos Web con IA**: Pedidos armados directo a WhatsApp, consulta de inventario en vivo y enlaces de pago.
-- **Sistemas de Gestión Cloud**: Control de ventas, caja, stock, roles por usuario y trazabilidad en tiempo real.
-- **Webs Corporativas y QR**: Velocidad optimizada para dispositivos móviles, SEO local en Google y control de accesos por código QR único.
-- **Analítica Web, GPS y GPT**: Mapas de calor de clics, análisis geográfico de demanda en Lima y calificación automática de prospectos.
+- [Inicio y propuesta de valor](https://rodrigodulantotejeda.online/#home): Presentación, enfoque a medida y contacto directo sin intermediarios.
+- [Soluciones](https://rodrigodulantotejeda.online/#solutions): Catálogos Web con IA, Sistemas de Gestión Cloud, Webs Corporativas y QR, y Analítica Web/GPS/GPT con demostraciones interactivas.
+- [Proyectos en producción](https://rodrigodulantotejeda.online/#projects): Casos reales operando hoy en comercio electrónico, automatización por WhatsApp, eventos QR y plataformas SaaS B2B.
+- [Simulador por rubro](https://rodrigodulantotejeda.online/#demos): Pruebas interactivas para emprendedores, clínicas, inmobiliarias, restaurantes y logística.
+- [Proceso de trabajo](https://rodrigodulantotejeda.online/#workflow): Diagnóstico y alcance en el día, avances en vivo, entrega con inducción, pago 50/50 y propiedad total del código.
+- [Respaldo técnico](https://rodrigodulantotejeda.online/#certifications): Título de Bachiller en Desarrollo de Sistemas (ISIL · MINEDU) y especializaciones verificadas en IA y SaaS.
+- [Contacto](https://rodrigodulantotejeda.online/#contact): Diagnóstico gratuito y atención directa por WhatsApp desde Lima, Perú.
 
 ## Proyectos en Producción
-- **Bot IA · MinifraganciaPe**: Asistente comercial 24/7 con consulta de stock y armado de pedidos por WhatsApp.
-- **Mini Fragancias** (`https://www.minifragancia.com/`): Tienda y catálogo online conectado a WhatsApp con inventario en vivo.
-- **Vibe Pass** (`https://vibepass-one.vercel.app/`): Entradas digitales con validación QR instantánea y bloqueo de duplicados.
-- **Control y Reportes HSE** (`https://app.riskpreventionperu.com/`): Plataforma cloud de inspecciones operativas y hallazgos.
-- **RPP Bowtie SaaS** (`https://bowtie.riskpreventionperu.com/`): Software multi-empresa para análisis de riesgos críticos y controles por rol.
+
+- [Bot IA · MinifraganciaPe](https://wa.me/51944228935): Asistente comercial 24/7 que cotiza, valida stock y arma pedidos por WhatsApp.
+- [Mini Fragancias](https://www.minifragancia.com/): Tienda online conectada a WhatsApp con inventario sincronizado en vivo.
+- [Vibe Pass](https://vibepass-one.vercel.app/): Entradas digitales con validación QR instantánea y bloqueo de duplicados.
+- [Control y Reportes HSE](https://app.riskpreventionperu.com/): Inspecciones en campo, trazabilidad de hallazgos y reportes cloud automáticos.
+- [RPP Bowtie SaaS](https://bowtie.riskpreventionperu.com/): Plataforma B2B multi-empresa para análisis de riesgos críticos y permisos por rol.
 
 ## Forma de Trabajo y Condiciones
-- **Presupuesto cerrado** con documento de alcance antes de iniciar.
-- **Pago por etapas (50% / 50%)**: 50% de adelanto contra alcance aprobado y 50% tras validar avances en enlaces en vivo previo al lanzamiento.
-- **Propiedad e infraestructura**: Código y accesos a nombre del titular al completar el pago; nube, dominio y servicios según el plan elegido se cubren aparte acorde al consumo.
-- **Garantía y respaldo**: Inducción práctica, backups configurados en cloud y soporte técnico directo.
 
-## Contacto Directo
-- Web oficial: `https://rodrigodulantotejeda.online/`
-- WhatsApp: `+51 984 207 998`
-- LinkedIn: `https://www.linkedin.com/in/rodrigo-arturo-dulanto-tejeda-1a99a5318/`
+- **Presupuesto cerrado**: Alcance técnico y monto fijo definido antes de iniciar.
+- **Pago 50 / 50**: 50% al iniciar contra alcance aprobado y 50% contra avances validados antes del lanzamiento.
+- **Propiedad total**: Código fuente, repositorio, dominio y accesos a nombre del cliente al completar el pago.
+- **Plazos y respaldo**: Webs corporativas en días; sistemas cloud en 1 a 6 semanas según alcance, con inducción, backups y soporte post-entrega.
+
+## Contacto y Perfiles
+
+- [Web oficial](https://rodrigodulantotejeda.online/): Portafolio y simuladores en vivo.
+- [WhatsApp directo (+51 984 207 998)](https://wa.me/51984207998): Diagnóstico gratuito y cotizaciones en el día.
+- [LinkedIn](https://www.linkedin.com/in/rodrigo-arturo-dulanto-tejeda-1a99a5318/): Perfil profesional de Rodrigo Dulanto.
+- [GitHub](https://github.com/Rodrigodulanto): Repositorios y proyectos de ingeniería.

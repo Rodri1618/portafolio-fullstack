@@ -15,6 +15,8 @@ const SOLUTIONS = [
     id: 'ecommerce',
     num: '01',
     tabLabel: 'Catálogos',
+    before: 'Chats sin responder',
+    after: 'Ventas 24/7',
     title: 'Catálogos Web con IA',
     points: [
       'Pedidos directo a WhatsApp',
@@ -27,6 +29,8 @@ const SOLUTIONS = [
     id: 'sistemas',
     num: '02',
     tabLabel: 'Gestión',
+    before: 'Desorden en Excel',
+    after: 'Control en la nube',
     title: 'Sistemas de Gestión Cloud',
     points: [
       'Ventas, caja e inventario',
@@ -39,6 +43,8 @@ const SOLUTIONS = [
     id: 'corporativo',
     num: '03',
     tabLabel: 'Web y QR',
+    before: 'Web invisible',
+    after: 'Clientes desde Google',
     title: 'Webs Corporativas y QR',
     points: [
       'Diseño enfocado en conversión',
@@ -51,6 +57,8 @@ const SOLUTIONS = [
     id: 'inteligencia',
     num: '04',
     tabLabel: 'Analítica',
+    before: 'Decisiones a ciegas',
+    after: 'Datos y leads en vivo',
     title: 'Analítica Web, GPS y GPT',
     points: [
       'Mapas de calor web',
@@ -158,6 +166,12 @@ const Solutions = () => {
             transition={{ duration: 0.22, ease: APPLE_EASE }}
           >
             <div className="stage-content">
+              <div className="transformation-line" aria-label={`De ${active.before} a ${active.after}`}>
+                <span className="trans-before">{active.before}</span>
+                <span className="trans-arrow" aria-hidden="true">→</span>
+                <span className="trans-after">{active.after}</span>
+              </div>
+
               <motion.h3
                 className="stage-title"
                 initial={{ opacity: 0, y: 6 }}

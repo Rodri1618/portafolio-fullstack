@@ -145,7 +145,7 @@ const FloatingAdvisor = () => {
 
             <div className="advisor-deck-bar">
               <span className="advisor-deck-hint">
-                {isExpanded ? 'Elige una solución' : 'Pasa el cursor o toca para desplegar'}
+                {isExpanded ? 'Elige una solución' : 'Toca para ver 3 opciones'}
               </span>
               <button
                 type="button"
