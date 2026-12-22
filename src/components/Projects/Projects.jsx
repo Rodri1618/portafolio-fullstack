@@ -25,6 +25,16 @@ const ProjectVisual = ({ project, featured = false, mediaY = 0 }) => {
     <div
       className={`project-visual-frame ${featured ? 'project-visual-featured' : ''} ${project.frameClass || ''}`}
     >
+      {project.ambientBackdrop && (
+        <img
+          src={currentImageSrc}
+          alt=""
+          aria-hidden="true"
+          className="project-ambient-backdrop"
+          loading="lazy"
+          decoding="async"
+        />
+      )}
       <motion.div className="project-visual-parallax" style={{ y: mediaY }}>
         <AnimatePresence mode="wait">
           <motion.img
@@ -105,8 +115,9 @@ const ALL_PROJECTS = [
     srcSet: '/image-vibepass-sm.webp 440w, /image-vibepass.webp 760w',
     imgWidth: 760,
     imgHeight: 639,
-    imageClass: 'project-img-contain',
+    imageClass: 'project-img-contain project-img-vibepass',
     frameClass: 'project-frame-vibepass',
+    ambientBackdrop: true,
     live: 'https://vibepass-one.vercel.app/',
     ctaLabel: 'Ver app QR'
   },
