@@ -1,16 +1,9 @@
-import { useEffect, useRef, useState, lazy, Suspense } from 'react';
+import { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { APPLE_EASE, APPLE_SCROLL_SPRING, easeInOutCubic } from '../../utils/appleMotion';
 import './Hero.css';
-
-const HeroThemeProp = lazy(() =>
-  import('./HeroThemeProps').then((m) => ({ default: m.HeroThemeProp }))
-);
-const HeroThemeHorizon = lazy(() =>
-  import('./HeroThemeProps').then((m) => ({ default: m.HeroThemeHorizon }))
-);
 
 const HERO_METRICS = [
   { value: 'A medida', label: 'Alcance y presupuesto definidos' },
@@ -21,20 +14,6 @@ const HERO_METRICS = [
 const Hero = () => {
   const heroRef = useRef(null);
   const prefersReduced = useReducedMotion();
-  const [webStyle, setWebStyle] = useState(() =>
-    typeof document !== 'undefined' ? document.documentElement.getAttribute('data-style') || 'editorial' : 'editorial'
-  );
-
-  useEffect(() => {
-    if (typeof document === 'undefined') return undefined;
-    const obs = new MutationObserver(() => {
-      setWebStyle(document.documentElement.getAttribute('data-style') || 'editorial');
-    });
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-style'] });
-    return () => obs.disconnect();
-  }, []);
-
-  const isCustomStyle = webStyle !== 'editorial';
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -136,12 +115,6 @@ const Hero = () => {
                   decoding="sync"
                 />
               </div>
-
-              {isCustomStyle && (
-                <Suspense fallback={null}>
-                  <HeroThemeProp webStyle={webStyle} />
-                </Suspense>
-              )}
             </div>
 
             <div className="hero-portrait-caption">
@@ -160,12 +133,6 @@ const Hero = () => {
       >
         <span className="scroll-cue-dot" aria-hidden="true" />
       </motion.a>
-
-      {isCustomStyle && (
-        <Suspense fallback={null}>
-          <HeroThemeHorizon webStyle={webStyle} />
-        </Suspense>
-      )}
     </section>
   );
 };

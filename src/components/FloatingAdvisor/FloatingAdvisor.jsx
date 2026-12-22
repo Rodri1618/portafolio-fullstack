@@ -5,33 +5,6 @@ import { FaWhatsapp } from 'react-icons/fa';
 import { APPLE_EASE } from '../../utils/appleMotion';
 import './FloatingAdvisor.css';
 
-const STYLE_META = {
-  editorial: {
-    badge: 'Asesoría directa',
-    title: '¿Qué necesita tu empresa?',
-    ctaLabel: 'Solicitar diagnóstico',
-    ariaLabel: 'Cotizar por WhatsApp'
-  },
-  navidad: {
-    badge: 'Asesoría directa',
-    title: 'Prepara tu tienda y atención',
-    ctaLabel: 'Consultar proyecto',
-    ariaLabel: 'Cotizar por WhatsApp'
-  },
-  sanvalentin: {
-    badge: 'Asesoría directa',
-    title: 'Impulsa tus ventas online',
-    ctaLabel: 'Consultar proyecto',
-    ariaLabel: 'Cotizar por WhatsApp'
-  },
-  blackfriday: {
-    badge: 'Asesoría directa',
-    title: 'Escala tu sistema web',
-    ctaLabel: 'Consultar proyecto',
-    ariaLabel: 'Cotizar por WhatsApp'
-  }
-};
-
 const MYPE_SUGGESTIONS = [
   {
     id: 'whatsapp',
@@ -79,18 +52,8 @@ const FloatingAdvisor = () => {
   const foldTimerRef = useRef(null);
   const prefersReduced = useReducedMotion();
 
-  const [webStyle, setWebStyle] = useState(() =>
-    typeof document !== 'undefined' ? document.documentElement.getAttribute('data-style') || 'editorial' : 'editorial'
-  );
-
   useEffect(() => {
-    if (typeof document === 'undefined') return undefined;
-    const obs = new MutationObserver(() => {
-      setWebStyle(document.documentElement.getAttribute('data-style') || 'editorial');
-    });
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-style'] });
     return () => {
-      obs.disconnect();
       if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
       if (foldTimerRef.current) clearTimeout(foldTimerRef.current);
     };
@@ -104,7 +67,6 @@ const FloatingAdvisor = () => {
     activeSuggestion.id,
     ...MYPE_SUGGESTIONS.filter((item) => item.id !== activeSuggestion.id).map((item) => item.id)
   ];
-  const styleMeta = STYLE_META[webStyle] || STYLE_META.editorial;
 
   const handleDeckEnter = () => {
     if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
@@ -163,8 +125,8 @@ const FloatingAdvisor = () => {
                   />
                 </div>
                 <div>
-                  <span className="advisor-badge">{styleMeta.badge}</span>
-                  <h4>{styleMeta.title}</h4>
+                  <span className="advisor-badge">Asesoría directa</span>
+                  <h4>¿Qué necesita tu empresa?</h4>
                 </div>
               </div>
               <button
@@ -282,7 +244,7 @@ const FloatingAdvisor = () => {
               className="advisor-wa-cta"
             >
               <FaWhatsapp size={17} />
-              <span>{styleMeta.ctaLabel}</span>
+              <span>Solicitar diagnóstico</span>
             </a>
           </motion.div>
         ) : (
@@ -291,7 +253,7 @@ const FloatingAdvisor = () => {
             type="button"
             className="advisor-launcher-btn"
             onClick={() => setIsOpen(true)}
-            aria-label={styleMeta.ariaLabel}
+            aria-label="Cotizar por WhatsApp"
             initial={prefersReduced ? false : { opacity: 0, y: 12, scale: 0.94 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             whileHover={{ y: -2, scale: 1.03 }}

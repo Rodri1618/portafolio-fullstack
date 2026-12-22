@@ -1,8 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
-import StyleStudio from './StyleStudio';
-import { loadStyleFonts } from '../../utils/loadStyleFonts';
 import './Navbar.css';
 
 const Navbar = () => {
@@ -14,32 +12,10 @@ const Navbar = () => {
     if (savedTheme) return savedTheme;
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   });
-  const [webStyle, setWebStyle] = useState(() => {
-    if (typeof window === 'undefined') return 'editorial';
-    const allowed = new Set(['editorial', 'navidad', 'sanvalentin', 'blackfriday']);
-    const saved = localStorage.getItem('web-style') || 'editorial';
-    const normalized = allowed.has(saved) ? saved : 'editorial';
-    if (normalized !== 'editorial') {
-      document.documentElement.setAttribute('data-style', normalized);
-    } else {
-      document.documentElement.removeAttribute('data-style');
-    }
-    return normalized;
-  });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
-
-  useEffect(() => {
-    if (webStyle === 'editorial') {
-      document.documentElement.removeAttribute('data-style');
-    } else {
-      loadStyleFonts();
-      document.documentElement.setAttribute('data-style', webStyle);
-    }
-    localStorage.setItem('web-style', webStyle);
-  }, [webStyle]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -62,7 +38,6 @@ const Navbar = () => {
   const toggleTheme = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
     setTheme(newTheme);
-    document.documentElement.setAttribute('data-theme', newTheme);
     localStorage.setItem('theme', newTheme);
   };
 
@@ -92,7 +67,6 @@ const Navbar = () => {
           </ul>
 
           <div className="navbar-right">
-            <StyleStudio webStyle={webStyle} onChangeStyle={setWebStyle} />
             <button onClick={toggleTheme} className="theme-toggle" aria-label="Cambiar tema">
               {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
             </button>
@@ -104,7 +78,6 @@ const Navbar = () => {
         </nav>
 
         <div className="mobile-controls">
-          <StyleStudio webStyle={webStyle} onChangeStyle={setWebStyle} />
           <button onClick={toggleTheme} className="theme-toggle" aria-label="Cambiar tema">
             {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </button>

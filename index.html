@@ -34,10 +34,6 @@
         try {
           var t = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
           document.documentElement.setAttribute('data-theme', t);
-          var s = localStorage.getItem('web-style');
-          if (s && s !== 'editorial' && /^(navidad|sanvalentin|blackfriday)$/.test(s)) {
-            document.documentElement.setAttribute('data-style', s);
-          }
         } catch (e) {}
       })();
     </script>
