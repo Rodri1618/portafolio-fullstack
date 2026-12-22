@@ -237,7 +237,7 @@
   bottom: 1.4rem;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 2;
+  z-index: 5;
   width: 20px;
   height: 32px;
   border-radius: 999px;
@@ -245,7 +245,14 @@
   display: flex;
   justify-content: center;
   padding-top: 6px;
+  cursor: pointer;
   transition: border-color 0.25s ease;
+}
+
+.hero-scroll-cue::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
 }
 
 .hero-scroll-cue:hover {

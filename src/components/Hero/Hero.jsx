@@ -6,9 +6,9 @@ import { APPLE_EASE, APPLE_SCROLL_SPRING, easeInOutCubic } from '../../utils/app
 import './Hero.css';
 
 const HERO_METRICS = [
-  { value: 'A medida', label: 'Alcance y presupuesto definidos' },
-  { value: 'En la nube', label: 'Operación continua y segura' },
-  { value: 'Directo', label: 'Soporte técnico sin intermediarios' }
+  { value: 'A medida', label: 'Alcance y código propio' },
+  { value: 'En la nube', label: 'Operación continua 24/7' },
+  { value: 'Trato directo', label: 'Soporte sin intermediarios' }
 ];
 
 const Hero = () => {
@@ -44,12 +44,12 @@ const Hero = () => {
             </p>
 
             <h1 className="hero-title">
-              Software y webs{' '}
-              <span className="hero-highlight">con respaldo real</span>
+              Webs y sistemas{' '}
+              <span className="hero-highlight">que elevan tu negocio</span>
             </h1>
 
             <p className="hero-description">
-              Diseño soluciones digitales sólidas para ordenar tu operación, fortalecer tu atención comercial y escalar con seguridad.
+              Páginas web estratégicas, catálogos con IA y software en la nube.
             </p>
 
             <motion.div
@@ -129,6 +129,7 @@ const Hero = () => {
         href="#solutions"
         className="hero-scroll-cue"
         aria-label="Explorar servicios"
+        onMouseUp={(e) => e.currentTarget.blur()}
         style={prefersReduced ? undefined : { opacity: cueOpacity }}
       >
         <span className="scroll-cue-dot" aria-hidden="true" />

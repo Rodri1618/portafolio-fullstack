@@ -17,9 +17,9 @@ const SOLUTIONS = [
     tabLabel: 'Catálogos',
     title: 'Catálogos Web con IA',
     points: [
-      'Pedidos armados directo a WhatsApp',
-      'Respuestas de precio y stock 24/7',
-      'Panel simple para fotos y precios'
+      'Pedidos directo a WhatsApp',
+      'Stock y precios 24/7',
+      'Panel simple de gestión'
     ],
     whatsappText: 'Hola Rodrigo, me interesa cotizar una Tienda / Catálogo Web con IA.'
   },
@@ -29,9 +29,9 @@ const SOLUTIONS = [
     tabLabel: 'Gestión',
     title: 'Sistemas de Gestión Cloud',
     points: [
-      'Ventas, caja e inventario al día',
-      'Accesos por trabajador o rol',
-      'Reportes automáticos sin cruces'
+      'Ventas, caja e inventario',
+      'Accesos por usuario',
+      'Reportes sin Excel'
     ],
     whatsappText: 'Hola Rodrigo, me interesa cotizar un Sistema Web a Medida.'
   },
@@ -41,9 +41,9 @@ const SOLUTIONS = [
     tabLabel: 'Web y QR',
     title: 'Webs Corporativas y QR',
     points: [
-      'Diseño rápido adaptado a celular',
-      'Posicionamiento en Google local',
-      'Validación de entradas QR única'
+      'Diseño enfocado en conversión',
+      'SEO local en Google',
+      'Control de accesos QR'
     ],
     whatsappText: 'Hola Rodrigo, me interesa cotizar una Página Web o Sistema QR.'
   },
@@ -53,9 +53,9 @@ const SOLUTIONS = [
     tabLabel: 'Analítica',
     title: 'Analítica Web, GPS y GPT',
     points: [
-      'Mapas de calor de clics en tu web',
-      'GPT que califica clientes potenciales',
-      'Zonas GPS y métricas en tiempo real'
+      'Mapas de calor web',
+      'Calificación de leads con IA',
+      'Métricas y zonas GPS'
     ],
     whatsappText: 'Hola Rodrigo, me interesa implementar Analíticas, Mapas de Calor o GPT de Clientes.'
   }

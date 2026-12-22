@@ -2831,6 +2831,10 @@
 }
 
 @media (max-width: 640px) {
+  .demos-section .section-lead {
+    display: none;
+  }
+
   .mini-browser-frame {
     background: var(--test-surface-bg);
     border: 1px solid var(--border-hairline);

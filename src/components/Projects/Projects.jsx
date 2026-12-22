@@ -68,7 +68,7 @@ const ALL_PROJECTS = [
     tag: '01 · Bot IA & E-Commerce',
     title: 'Bot IA · MinifraganciaPe',
     description:
-      'Asistente comercial 24/7 que cotiza fragancias, consulta stock en tiempo real y arma pedidos directo a WhatsApp.',
+      'Asistente 24/7 que cotiza, valida stock y arma pedidos por WhatsApp.',
     images: ['/mini-chatbot.webp'],
     srcSet: '/mini-chatbot-sm.webp 420w, /mini-chatbot.webp 760w',
     imgWidth: 760,
@@ -83,7 +83,8 @@ const ALL_PROJECTS = [
     category: 'ecommerce',
     tag: '02 · Catálogo Web',
     title: 'Mini Fragancias',
-    description: 'Tienda y catálogo online conectado a WhatsApp con gestión de inventario en vivo.',
+    description:
+      'Tienda online conectada a WhatsApp con inventario sincronizado en vivo.',
     images: ['/image-minifragancia.webp'],
     srcSet: '/image-minifragancia-sm.webp 400w, /image-minifragancia.webp 740w',
     imgWidth: 740,
@@ -98,7 +99,8 @@ const ALL_PROJECTS = [
     category: 'qr',
     tag: '03 · Eventos QR',
     title: 'Vibe Pass',
-    description: 'Emisión de entradas digitales con validación QR al instante y bloqueo de duplicados desde el celular.',
+    description:
+      'Entradas digitales con validación QR instantánea y bloqueo de duplicados.',
     images: ['/image-vibepass.webp'],
     srcSet: '/image-vibepass-sm.webp 440w, /image-vibepass.webp 760w',
     imgWidth: 760,
@@ -113,7 +115,8 @@ const ALL_PROJECTS = [
     category: 'saas',
     tag: '04 · Sistema Gestión',
     title: 'Control y Reportes HSE',
-    description: 'Inspecciones operativas, seguimiento de hallazgos y reportes automáticos en la nube.',
+    description:
+      'Inspecciones en campo, trazabilidad de hallazgos y reportes cloud automáticos.',
     images: ['/image-hse.webp'],
     srcSet: '/image-hse-sm.webp 480w, /image-hse.webp 840w',
     imgWidth: 840,
@@ -128,7 +131,8 @@ const ALL_PROJECTS = [
     category: 'saas',
     tag: '05 · Software SaaS',
     title: 'RPP Bowtie SaaS',
-    description: 'Plataforma multi-empresa para análisis de riesgos críticos, controles y permisos por rol.',
+    description:
+      'Plataforma B2B para análisis de riesgos críticos y permisos por rol.',
     images: ['/image-bowtie.webp'],
     srcSet: '/image-bowtie-sm.webp 480w, /image-bowtie.webp 840w',
     imgWidth: 840,
@@ -164,7 +168,7 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
           <AppleItem as="span" className="section-index">02 · Portafolio</AppleItem>
           <AppleItem as="h2" className="section-heading">Proyectos en producción</AppleItem>
           <AppleItem as="p" className="section-lead">
-            Cada solución diseñada a medida, operando hoy con clientes reales.
+            Soluciones a medida operando hoy con clientes reales.
           </AppleItem>
         </AppleSequence>
 
@@ -245,7 +249,7 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
                         <AppleItem as="p" className="project-showcase-desc">
                           {project.description}
                         </AppleItem>
-                        <AppleItem>
+                        <AppleItem className="project-links-row">
                           <a
                             href={project.live}
                             target="_blank"
@@ -254,6 +258,17 @@ const Projects = ({ filter: controlledFilter, setFilter: setControlledFilter }) 
                           >
                             <span>{project.ctaLabel}</span>
                             <ArrowUpRight size={15} />
+                          </a>
+                          <a
+                            href={`https://wa.me/51984207998?text=${encodeURIComponent(
+                              `Hola Rodrigo, vi "${project.title}" en tu portafolio y me interesa cotizar una solución similar.`
+                            )}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-quote-link"
+                          >
+                            <span>Cotizar similar</span>
+                            <ArrowUpRight size={14} />
                           </a>
                         </AppleItem>
                       </AppleSequence>

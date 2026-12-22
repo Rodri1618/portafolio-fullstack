@@ -335,6 +335,9 @@ const TechLaunchpad = ({ onSelectCategory }) => {
         <AppleSequence className="section-header" stagger={0.14} amount={0.28}>
           <AppleItem as="span" className="section-index">03 · Demos en vivo</AppleItem>
           <AppleItem as="h2" className="section-heading">Simulador por rubro</AppleItem>
+          <AppleItem as="p" className="section-lead">
+            Explora un sistema real adaptado a tu rubro.
+          </AppleItem>
         </AppleSequence>
 
         <motion.div
@@ -452,7 +455,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
           </aside>
 
           {/* Columna derecha: Espacio de trabajo estable */}
-          <div className="sys-workspace">
+          <div className="sys-workspace" onPointerDown={stopGuide}>
             <AnimatePresence>
               {notice && (
                 <motion.div

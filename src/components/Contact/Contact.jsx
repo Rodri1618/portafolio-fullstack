@@ -36,10 +36,10 @@ const Contact = () => {
             <span>Agenda abierta · Diagnóstico gratuito</span>
           </AppleItem>
 
-          <AppleItem as="h2" className="contact-heading">Hablemos de tu proyecto</AppleItem>
+          <AppleItem as="h2" className="contact-heading">Conversemos sobre tu proyecto</AppleItem>
 
           <AppleItem as="p" className="contact-sub">
-            Escríbeme por WhatsApp y revisamos tu proyecto hoy.
+            Cuéntame tu proyecto y cotizamos hoy mismo.
           </AppleItem>
 
           <AppleItem>
@@ -56,9 +56,9 @@ const Contact = () => {
           </AppleItem>
 
           <AppleItem className="contact-guarantees">
-            <span><CheckCircle2 size={14} className="contact-check" /> Respuesta en el día</span>
-            <span><CheckCircle2 size={14} className="contact-check" /> Presupuesto cerrado</span>
-            <span><CheckCircle2 size={14} className="contact-check" /> Código y accesos propios</span>
+            <span><CheckCircle2 size={14} className="contact-check" /> Diagnóstico en el día</span>
+            <span><CheckCircle2 size={14} className="contact-check" /> Alcance y precio fijo</span>
+            <span><CheckCircle2 size={14} className="contact-check" /> Propiedad total del código</span>
           </AppleItem>
 
           <AppleItem className="contact-meta-list">

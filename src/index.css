@@ -181,7 +181,7 @@ html,
 body,
 #root {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img,
@@ -191,8 +191,13 @@ video {
 }
 
 html {
-  scroll-padding-top: 5.5rem;
   background-color: var(--bg-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -203,7 +208,7 @@ body {
   color: var(--text-primary);
   line-height: 1.65;
   letter-spacing: -0.011em;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;

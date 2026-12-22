@@ -18,21 +18,21 @@ const DEGREE = {
 const CERTS = [
   {
     id: 'iso-ai',
-    meta: 'Udemy · IA',
+    meta: 'Especialización · IA',
     title: 'Gobernanza de IA · ISO 42001',
     image: '/UC-1fa52804-b92b-4b41-a2bc-f5c9501c12be.webp',
     verifyUrl: 'https://ude.my/UC-1fa52804-b92b-4b41-a2bc-f5c9501c12be'
   },
   {
     id: 'nextjs-saas',
-    meta: 'Udemy · SaaS',
+    meta: 'Arquitectura · SaaS',
     title: 'SaaS Full Stack · Next.js 15',
     image: '/UC-211072b8-9973-4d30-bde0-c16e4ddfe290.webp',
     verifyUrl: 'https://ude.my/UC-211072b8-9973-4d30-bde0-c16e4ddfe290'
   },
   {
     id: 'vector-rag',
-    meta: 'Udemy · RAG',
+    meta: 'IA Aplicada · RAG',
     title: 'Bases Vectoriales y LLM RAG',
     image: '/UC-6e468abe-c4ae-4325-ace2-bf5b402b4dd3.webp',
     verifyUrl: 'https://ude.my/UC-6e468abe-c4ae-4325-ace2-bf5b402b4dd3'

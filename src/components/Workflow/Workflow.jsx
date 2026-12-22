@@ -8,8 +8,8 @@ const STEPS = [
   {
     num: '01',
     icon: <MessageSquare size={17} />,
-    title: 'Cotización en el día',
-    detail: 'Alcance y precio fijo por WhatsApp.'
+    title: 'Diagnóstico y alcance',
+    detail: 'Propuesta y precio fijo hoy.'
   },
   {
     num: '02',
@@ -20,26 +20,26 @@ const STEPS = [
   {
     num: '03',
     icon: <ShieldCheck size={17} />,
-    title: 'Entrega y respaldo',
-    detail: 'Publicación en la nube con soporte.'
+    title: 'Entrega e inducción',
+    detail: 'Puesta en nube y soporte.'
   }
 ];
 
 const TERMS = [
   {
     title: 'Pago 50 / 50',
-    detail: 'Mitad al iniciar y contra avance.'
+    detail: 'Mitad al inicio y contra entrega.'
   },
   {
-    title: 'Código propio',
-    detail: 'Accesos tuyos; nube según el plan.'
+    title: 'Propiedad total',
+    detail: 'Código y accesos a tu nombre.'
   },
   {
     title: '1 a 6 semanas',
-    detail: 'Web en días; Cloud por alcance.'
+    detail: 'Webs en días; sistemas por alcance.'
   },
   {
-    title: 'Garantía y soporte',
+    title: 'Garantía y respaldo',
     detail: 'Backups y soporte post-entrega.'
   }
 ];

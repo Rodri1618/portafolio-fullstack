@@ -23,6 +23,7 @@ function App() {
     typeof window !== 'undefined' && window.location.hash === '#demos'
   );
   const demosRef = useRef(null);
+  const lenisRef = useRef(null);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -65,6 +66,41 @@ function App() {
     };
   }, [showLaunchpad]);
 
+  // Reliable anchor scrolling from first paint (Lenis when active, smooth native fallback otherwise)
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return undefined;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const handleAnchorClick = (e) => {
+      const link = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+      if (!link) return;
+      const hash = link.getAttribute('href');
+      if (!hash || hash === '#') return;
+      if (hash === '#demos') setShowLaunchpad(true);
+      const target = document.querySelector(hash);
+      if (!target) return;
+
+      e.preventDefault();
+      // Sections already have generous top padding (92px–136px) to clear the navbar;
+      // inner sub-anchors get a negative offset so they sit cleanly below the header.
+      const isSectionBand = target.matches('section.section, #home');
+      const offset = isSectionBand ? 0 : -84;
+
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(target, { offset, duration: 1.15 });
+      } else {
+        const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY + offset);
+        window.scrollTo({
+          top,
+          behavior: reducedMotion ? 'auto' : 'smooth'
+        });
+      }
+    };
+
+    document.addEventListener('click', handleAnchorClick);
+    return () => document.removeEventListener('click', handleAnchorClick);
+  }, []);
+
   // Silky Apple-like inertial scroll with Lenis on fast fine-pointer desktops
   useEffect(() => {
     if (typeof window === 'undefined' || typeof document === 'undefined') return undefined;
@@ -77,19 +113,6 @@ function App() {
     let lenis = null;
     let rafId = 0;
 
-    const handleAnchorClick = (e) => {
-      const link = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
-      if (!link) return;
-      const hash = link.getAttribute('href');
-      if (!hash || hash === '#') return;
-      if (hash === '#demos') setShowLaunchpad(true);
-      const target = document.querySelector(hash);
-      if (target && lenis) {
-        e.preventDefault();
-        lenis.scrollTo(target, { offset: -72, duration: 1.38 });
-      }
-    };
-
     const startLenis = async () => {
       const { default: Lenis } = await import('lenis');
       if (cancelled) return;
@@ -98,12 +121,12 @@ function App() {
         wheelMultiplier: 0.88,
         smoothWheel: true
       });
+      lenisRef.current = lenis;
       const raf = (time) => {
         lenis.raf(time);
         rafId = requestAnimationFrame(raf);
       };
       rafId = requestAnimationFrame(raf);
-      document.addEventListener('click', handleAnchorClick);
     };
 
     const idleId =
@@ -113,12 +136,12 @@ function App() {
 
     return () => {
       cancelled = true;
+      lenisRef.current = null;
       if ('cancelIdleCallback' in window) {
         window.cancelIdleCallback(idleId);
       } else {
         window.clearTimeout(idleId);
       }
-      document.removeEventListener('click', handleAnchorClick);
       if (rafId) cancelAnimationFrame(rafId);
       if (lenis) lenis.destroy();
     };

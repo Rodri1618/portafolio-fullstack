@@ -66,7 +66,7 @@ const LIVE_FEED_EVENTS = [
     id: 'stripe',
     icon: SiStripe,
     color: '#635bff',
-    text: 'Stripe · Cobro aprobado Pedido #1049 · S/ 185.00'
+    text: 'Pasarela Web · Cobro aprobado Pedido #1049 · S/ 185.00'
   },
   {
     id: 'supabase',

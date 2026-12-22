@@ -15,13 +15,13 @@ const CHAT_SCENARIOS = [
     card: {
       icon: SiShopify,
       brandColor: '#95bf47',
-      tag: 'Shopify · SKU #SVG-10',
+      tag: 'Catálogo Cloud · SKU #SVG-10',
       title: 'Sauvage EDP · 10 ml',
       meta: '8 uds. en stock · S/ 55.00',
       badge: 'Disponible'
     },
     quickReply: '¿Envíos hoy a Miraflores?',
-    footer: 'Stock Shopify sincronizado · 1.1s'
+    footer: 'Stock en vivo sincronizado · 1.1s'
   },
   {
     id: 'shipping',
@@ -51,7 +51,7 @@ const CHAT_SCENARIOS = [
     card: {
       icon: SiMercadopago,
       brandColor: '#009ee3',
-      tag: 'Mercado Pago · Link Seguro',
+      tag: 'Yape / Plin / Tarjeta · Link Seguro',
       title: 'Pedido #1048 · 2× Sauvage + Envío',
       meta: 'Total confirmado: S/ 120.00',
       badge: 'Listo para pago'

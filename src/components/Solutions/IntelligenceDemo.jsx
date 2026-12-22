@@ -173,6 +173,7 @@ export default function IntelligenceDemo() {
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.22 }}
             className="intel-panel"
+            onPointerDown={() => setAutoCycle(false)}
           >
             <WebClickHeatmap />
           </motion.div>
@@ -186,6 +187,7 @@ export default function IntelligenceDemo() {
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.22 }}
             className="intel-panel"
+            onPointerDown={() => setAutoCycle(false)}
           >
             <Suspense fallback={<div style={{ height: 260 }} aria-hidden="true" />}>
               <LimaGeoMap mode="heatmap" height={260} />
@@ -201,6 +203,7 @@ export default function IntelligenceDemo() {
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.22 }}
             className="intel-panel"
+            onPointerDown={() => setAutoCycle(false)}
           >
             <div className="gpt-table-wrap">
               <table className="gpt-table">
