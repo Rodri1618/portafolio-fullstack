@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import { Check, CheckCheck, RotateCcw, ArrowUpRight } from 'lucide-react';
-import { SiWhatsapp, SiShopify, SiGooglemaps, SiMercadopago } from 'react-icons/si';
+import { SiWhatsapp, SiShopify, SiMercadopago } from 'react-icons/si';
 import { RiOpenaiFill } from 'react-icons/ri';
+import { GoogleMapsLogo } from '../Brand/GoogleLogos';
 
 const CHAT_SCENARIOS = [
   {
@@ -31,8 +32,8 @@ const CHAT_SCENARIOS = [
     user: '¿Hacen envíos hoy a Miraflores?',
     bot: 'Confirmando tu pedido antes de las 4:00 p. m., llega hoy mismo por courier.',
     card: {
-      icon: SiGooglemaps,
-      brandColor: '#34a853',
+      icon: GoogleMapsLogo,
+      brandColor: undefined,
       tag: 'Google Maps · Cobertura Lima',
       title: 'Entrega Express · Miraflores',
       meta: 'Llegada estimada: Hoy 5:00 – 7:00 p. m.',

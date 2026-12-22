@@ -23,21 +23,21 @@ import {
   Wallet
 } from 'lucide-react';
 import {
-  SiReact,
-  SiNextdotjs,
-  SiTypescript,
-  SiNodedotjs,
-  SiPostgresql,
-  SiSupabase,
-  SiVercel,
   SiWhatsapp,
-  SiTailwindcss,
-  SiDocker,
-  SiVite,
-  SiGraphql,
+  SiMeta,
+  SiNextdotjs,
   SiCloudflare,
-  SiGooglecloud
+  SiVercel,
+  SiSupabase,
+  SiPostgresql
 } from 'react-icons/si';
+import { RiOpenaiFill } from 'react-icons/ri';
+import {
+  GoogleLogo,
+  GoogleMapsLogo,
+  GoogleAnalyticsLogo,
+  GoogleCloudLogo
+} from '../Brand/GoogleLogos';
 import EmprendedoresSimulator from './EmprendedoresSimulator';
 import SectorCoverflow from './SectorCoverflow';
 import { useEmprendedoresPos } from './useEmprendedoresPos';
@@ -137,20 +137,18 @@ const INDUSTRIES = [
 ];
 
 const MARQUEE_STACK = [
-  { name: 'React 19', icon: SiReact },
+  { name: 'Google SEO', icon: GoogleLogo },
+  { name: 'Google Maps', icon: GoogleMapsLogo },
+  { name: 'Google Analytics', icon: GoogleAnalyticsLogo },
+  { name: 'WhatsApp API', icon: SiWhatsapp, color: '#25d366' },
+  { name: 'OpenAI IA', icon: RiOpenaiFill },
+  { name: 'Meta & Ads', icon: SiMeta, color: '#0081fb' },
   { name: 'Next.js', icon: SiNextdotjs },
-  { name: 'TypeScript', icon: SiTypescript },
-  { name: 'Node.js', icon: SiNodedotjs },
-  { name: 'PostgreSQL', icon: SiPostgresql },
-  { name: 'Supabase', icon: SiSupabase },
-  { name: 'WhatsApp API', icon: SiWhatsapp },
-  { name: 'GraphQL', icon: SiGraphql },
-  { name: 'Tailwind CSS', icon: SiTailwindcss },
-  { name: 'Vite', icon: SiVite },
+  { name: 'Cloudflare', icon: SiCloudflare, color: '#f38020' },
   { name: 'Vercel Cloud', icon: SiVercel },
-  { name: 'Cloudflare', icon: SiCloudflare },
-  { name: 'Docker', icon: SiDocker },
-  { name: 'Google Cloud', icon: SiGooglecloud }
+  { name: 'Supabase', icon: SiSupabase, color: '#3ecf8e' },
+  { name: 'PostgreSQL', icon: SiPostgresql, color: '#336791' },
+  { name: 'Google Cloud', icon: GoogleCloudLogo }
 ];
 
 const TechLaunchpad = ({ onSelectCategory }) => {
@@ -519,7 +517,12 @@ const TechLaunchpad = ({ onSelectCategory }) => {
             const StackIcon = item.icon;
             return (
               <div key={`${item.name}-${idx}`} className="stack-marquee-item">
-                <StackIcon size={15} className="stack-marquee-icon" aria-hidden="true" />
+                <StackIcon
+                  size={15}
+                  className="stack-marquee-icon"
+                  style={item.color ? { color: item.color } : undefined}
+                  aria-hidden="true"
+                />
                 <span>{item.name}</span>
               </div>
             );

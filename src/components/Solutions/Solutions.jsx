@@ -42,16 +42,16 @@ const SOLUTIONS = [
   {
     id: 'corporativo',
     num: '03',
-    tabLabel: 'Web y QR',
-    before: 'Web invisible',
-    after: 'Clientes desde Google',
-    title: 'Webs Corporativas y QR',
+    tabLabel: 'Web y SEO',
+    before: 'Marca invisible',
+    after: '#1 en Google y Maps',
+    title: 'Webs Corporativas y SEO',
     points: [
       'Diseño enfocado en conversión',
-      'SEO local en Google',
+      'Google Search y Maps local',
       'Control de accesos QR'
     ],
-    whatsappText: 'Hola Rodrigo, me interesa cotizar una Página Web o Sistema QR.'
+    whatsappText: 'Hola Rodrigo, me interesa posicionar mi marca con una Página Web SEO o Sistema QR.'
   },
   {
     id: 'inteligencia',

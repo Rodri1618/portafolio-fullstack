@@ -9,8 +9,9 @@ import {
   flexRender
 } from '@tanstack/react-table';
 import { Flame, MapPin, Sparkles, ArrowUpDown, Plus } from 'lucide-react';
-import { SiGoogleanalytics, SiGooglemaps, SiWhatsapp, SiGoogle } from 'react-icons/si';
+import { SiWhatsapp } from 'react-icons/si';
 import { RiOpenaiFill } from 'react-icons/ri';
+import { GoogleLogo, GoogleMapsLogo, GoogleAnalyticsLogo } from '../Brand/GoogleLogos';
 import WebClickHeatmap from './WebClickHeatmap';
 
 const LimaGeoMap = lazy(() => import('./LimaGeoMap'));
@@ -65,7 +66,7 @@ export default function IntelligenceDemo() {
                 {isWa ? (
                   <SiWhatsapp size={11} className="gpt-src-wa" aria-hidden="true" />
                 ) : (
-                  <SiGoogle size={10} className="gpt-src-google" aria-hidden="true" />
+                  <GoogleLogo size={11} className="gpt-src-google" />
                 )}
                 <strong>{row.name}</strong>
               </div>
@@ -119,9 +120,9 @@ export default function IntelligenceDemo() {
         <div className="demo-live-group">
           <span className="demo-live-label">
             {mode === 'webheat' ? (
-              <SiGoogleanalytics size={12} style={{ color: '#e37400' }} aria-hidden="true" />
+              <GoogleAnalyticsLogo size={13} />
             ) : mode === 'geomap' ? (
-              <SiGooglemaps size={12} style={{ color: '#34a853' }} aria-hidden="true" />
+              <GoogleMapsLogo size={14} />
             ) : (
               <RiOpenaiFill size={13} style={{ color: '#10a37f' }} aria-hidden="true" />
             )}
