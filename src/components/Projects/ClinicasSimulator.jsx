@@ -90,8 +90,9 @@ export default function ClinicasSimulator({ agenda, screen, onSwitchModule, stop
         </SimSequence>
 
         <div className="sys-footer-bar">
-          <span className="sys-hint sys-hint-keep">
-            {activeDoc.doctor} ·{' '}
+          <span className="sys-hint sys-hint-keep sys-hint-split">
+            <span className="sys-hint-label">{activeDoc.doctor}</span>
+            <span aria-hidden="true">·</span>
             <strong className="sys-val-accent">
               <NumberFlow value={fee} prefix="S/ " suffix=".00" />
             </strong>

@@ -82,8 +82,9 @@ export default function InmobiliariaSimulator({ sim, screen, onSwitchModule, sto
         </SimSequence>
 
         <div className="sys-footer-bar">
-          <span className="sys-hint sys-hint-keep">
-            {activeUnit.shortLabel} ·{' '}
+          <span className="sys-hint sys-hint-keep sys-hint-split">
+            <span className="sys-hint-label">{activeUnit.shortLabel}</span>
+            <span aria-hidden="true">·</span>
             <strong className="sys-val-accent">
               <NumberFlow value={activeUnit.price} prefix="$" format={{ useGrouping: true }} />
             </strong>

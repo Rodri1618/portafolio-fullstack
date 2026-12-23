@@ -2938,7 +2938,6 @@
   .rest-timer-pill,
   .log-unit-top .sys-mono,
   .log-unit-route span,
-  .cli-doctor-meta .cli-price-line,
   .cli-reminder-row,
   .sys-donut-box,
   .log-mini-bar {
@@ -3033,8 +3032,42 @@
   .cli-doctor-tile {
     grid-template-columns: 50px minmax(0, 1fr);
     width: 100%;
-    padding: 0.48rem 0.45rem;
+    padding: 0.48rem 0.5rem;
     border-radius: 10px;
+  }
+
+  .cli-doctor-meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.55rem;
+    row-gap: 0.06rem;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .cli-doctor-meta strong {
+    grid-column: 1;
+    grid-row: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cli-doctor-meta > span:not(.cli-price-line) {
+    grid-column: 1;
+    grid-row: 2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cli-doctor-meta .cli-price-line {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+    font-size: 0.74rem;
+    white-space: nowrap;
+    justify-self: end;
   }
 
   .cli-doctor-tile.emp-tile-active {
@@ -3178,7 +3211,28 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-size: 0.76rem;
+    font-size: 0.75rem;
+  }
+
+  .sys-hint-split {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .sys-hint-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sys-hint-keep .sys-val-accent {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 0.84rem;
   }
 
   .sys-primary-btn {
