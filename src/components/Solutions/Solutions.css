@@ -263,6 +263,45 @@
   margin-top: 0.25rem;
 }
 
+.stage-actions-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.15rem;
+  margin-top: 0.35rem;
+}
+
+.stage-actions-row .stage-quote-link {
+  margin-top: 0;
+}
+
+.stage-bio-demo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: 999px;
+  background: var(--badge-bg);
+  border: 1px solid var(--border-accent);
+  color: var(--badge-text);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease;
+}
+
+.stage-bio-demo-pill:hover {
+  transform: translateY(-1px);
+  background: rgba(var(--accent-rgb), 0.18);
+}
+
+.stage-mobile-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
 .stage-quote-link {
   display: inline-flex;
   align-items: center;

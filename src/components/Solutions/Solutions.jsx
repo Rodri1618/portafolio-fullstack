@@ -1,6 +1,6 @@
 import { useEffect, useState, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check, ArrowUpRight } from 'lucide-react';
+import { Check, ArrowUpRight, ScanFace } from 'lucide-react';
 import { WhatsAppDemo } from './SolutionDemos';
 import { AppleSection, AppleSequence, AppleItem } from '../Motion/AppleMotion';
 import { APPLE_EASE } from '../../utils/appleMotion';
@@ -34,9 +34,10 @@ const SOLUTIONS = [
     title: 'Sistemas de Gestión Cloud',
     points: [
       'Ventas, caja e inventario',
-      'Accesos por usuario',
+      'Accesos por usuario y biometría facial',
       'Reportes sin Excel'
     ],
+    biometricDemoLabel: 'Probar validación facial',
     whatsappText: 'Hola Rodrigo, me interesa cotizar un Sistema Web a Medida.'
   },
   {
@@ -69,7 +70,7 @@ const SOLUTIONS = [
   }
 ];
 
-const Solutions = () => {
+const Solutions = ({ onOpenBiometrics }) => {
   const [activeId, setActiveId] = useState('ecommerce');
   const active = SOLUTIONS.find((item) => item.id === activeId) || SOLUTIONS[0];
 
@@ -195,15 +196,28 @@ const Solutions = () => {
                 ))}
               </ul>
 
-              <a
-                href={`https://wa.me/51984207998?text=${encodeURIComponent(active.whatsappText)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="stage-quote-link"
-              >
-                <span>Cotizar {active.tabLabel.toLowerCase()}</span>
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
+              <div className="stage-actions-row">
+                <a
+                  href={`https://wa.me/51984207998?text=${encodeURIComponent(active.whatsappText)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="stage-quote-link"
+                >
+                  <span>Cotizar {active.tabLabel.toLowerCase()}</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+                {active.biometricDemoLabel && onOpenBiometrics && (
+                  <button
+                    type="button"
+                    onClick={onOpenBiometrics}
+                    className="stage-bio-demo-pill"
+                  >
+                    <ScanFace size={14} aria-hidden="true" />
+                    <span>{active.biometricDemoLabel}</span>
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </button>
+                )}
+              </div>
             </div>
 
             <motion.div
@@ -217,15 +231,27 @@ const Solutions = () => {
 
             <div className="stage-mobile-summary">
               <span className="stage-mobile-point">{active.points[0]}</span>
-              <a
-                href={`https://wa.me/51984207998?text=${encodeURIComponent(active.whatsappText)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="stage-quote-link"
-              >
-                <span>Cotizar</span>
-                <ArrowUpRight size={13} aria-hidden="true" />
-              </a>
+              <div className="stage-mobile-links">
+                {active.biometricDemoLabel && onOpenBiometrics && (
+                  <button
+                    type="button"
+                    onClick={onOpenBiometrics}
+                    className="stage-bio-demo-pill"
+                  >
+                    <ScanFace size={13} aria-hidden="true" />
+                    <span>Demo facial</span>
+                  </button>
+                )}
+                <a
+                  href={`https://wa.me/51984207998?text=${encodeURIComponent(active.whatsappText)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="stage-quote-link"
+                >
+                  <span>Cotizar</span>
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </motion.div>
         </AnimatePresence>

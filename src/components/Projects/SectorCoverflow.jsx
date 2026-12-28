@@ -107,6 +107,7 @@ const SectorCoverflow = ({ items, activeId, onSelect }) => {
             const offset = getWrappedOffset(idx, activeIndex, total);
             const absOffset = Math.abs(offset);
             const isCenter = offset === 0;
+            const isHiddenBack = absOffset > 2;
 
             const xStep = isCompact
               ? absOffset === 1
@@ -116,11 +117,11 @@ const SectorCoverflow = ({ items, activeId, onSelect }) => {
                 ? 126
                 : 218;
 
-            const x = offset === 0 ? 0 : Math.sign(offset) * xStep;
-            const scale = isCenter ? 1.04 : absOffset === 1 ? 0.84 : 0.68;
-            const rotateY = offset === 0 ? 0 : offset * (isCompact ? -15 : -18);
-            const opacity = isCenter ? 1 : absOffset === 1 ? 0.72 : 0.42;
-            const zIndex = isCenter ? 5 : absOffset === 1 ? 3 : 1;
+            const x = isHiddenBack ? 0 : offset === 0 ? 0 : Math.sign(offset) * xStep;
+            const scale = isHiddenBack ? 0.54 : isCenter ? 1.04 : absOffset === 1 ? 0.84 : 0.68;
+            const rotateY = isHiddenBack ? 0 : offset === 0 ? 0 : offset * (isCompact ? -15 : -18);
+            const opacity = isHiddenBack ? 0 : isCenter ? 1 : absOffset === 1 ? 0.72 : 0.42;
+            const zIndex = isHiddenBack ? 0 : isCenter ? 5 : absOffset === 1 ? 3 : 1;
             const dimOpacity = isCenter ? 0 : absOffset === 1 ? 0.34 : 0.58;
             const depthClass = isCenter
               ? 'coverflow-card-active'
@@ -133,6 +134,8 @@ const SectorCoverflow = ({ items, activeId, onSelect }) => {
                 key={item.id}
                 type="button"
                 role="tab"
+                tabIndex={isHiddenBack ? -1 : 0}
+                aria-hidden={isHiddenBack}
                 aria-selected={isCenter}
                 aria-label={`${item.label} · ${item.photoBadge}`}
                 onClick={() => selectItem(item.id)}
@@ -145,10 +148,11 @@ const SectorCoverflow = ({ items, activeId, onSelect }) => {
                   opacity
                 }}
                 transition={springTransition}
-                whileHover={isCenter || prefersReduced ? undefined : { scale: scale + 0.03, opacity: 0.9 }}
+                whileHover={isCenter || isHiddenBack || prefersReduced ? undefined : { scale: scale + 0.03, opacity: 0.9 }}
                 style={{
                   zIndex,
-                  transformPerspective: 1050
+                  transformPerspective: 1050,
+                  pointerEvents: isHiddenBack ? 'none' : 'auto'
                 }}
               >
                 <img

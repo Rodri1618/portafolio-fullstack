@@ -19,11 +19,26 @@ const CURRENT_YEAR = new Date().getFullYear();
 function App() {
   const [projectFilter, setProjectFilter] = useState('all');
   const [legalDoc, setLegalDoc] = useState(null);
+  const [demoIndustry, setDemoIndustry] = useState('emprendedores');
   const [showLaunchpad, setShowLaunchpad] = useState(() =>
     typeof window !== 'undefined' && window.location.hash === '#demos'
   );
   const demosRef = useRef(null);
   const lenisRef = useRef(null);
+
+  const openSimulatorIndustry = (industry) => {
+    setDemoIndustry(industry);
+    setShowLaunchpad(true);
+    setTimeout(() => {
+      const target = document.getElementById('demos') || demosRef.current;
+      if (!target) return;
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(target, { offset: 0, duration: 1.1 });
+      } else {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 40);
+  };
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -156,14 +171,18 @@ function App() {
         <main style={{ position: 'relative', zIndex: 1 }}>
           <Hero />
           <Suspense fallback={<section id="solutions" className="section section-muted solutions-section" style={{ minHeight: '620px' }} aria-label="Soluciones" />}>
-            <Solutions />
+            <Solutions onOpenBiometrics={() => openSimulatorIndustry('biometria')} />
           </Suspense>
           <Suspense fallback={<section id="projects" className="section projects-section" style={{ minHeight: '1100px' }} aria-label="Proyectos" />}>
             <Projects filter={projectFilter} setFilter={setProjectFilter} />
           </Suspense>
           {showLaunchpad ? (
             <Suspense fallback={<div style={{ minHeight: '520px' }} aria-hidden="true" />}>
-              <TechLaunchpad onSelectCategory={setProjectFilter} />
+              <TechLaunchpad
+                onSelectCategory={setProjectFilter}
+                controlledIndustry={demoIndustry}
+                onSelectIndustry={setDemoIndustry}
+              />
             </Suspense>
           ) : (
             <section

@@ -20,7 +20,9 @@ import {
   ClipboardCheck,
   Info,
   Store,
-  Wallet
+  Wallet,
+  ScanFace,
+  Camera
 } from 'lucide-react';
 import {
   SiWhatsapp,
@@ -45,6 +47,7 @@ import { useClinicasAgenda } from './useClinicasAgenda';
 import { useInmobiliariaSim } from './useInmobiliariaSim';
 import { useRestauranteSim } from './useRestauranteSim';
 import { useLogisticaSim } from './useLogisticaSim';
+import { useBiometriaSim } from './useBiometriaSim';
 import './TechLaunchpad.css';
 
 const BTN_PRESETS = [
@@ -57,6 +60,7 @@ const ClinicasSimulator = lazy(() => import('./ClinicasSimulator'));
 const InmobiliariaSimulator = lazy(() => import('./InmobiliariaSimulator'));
 const RestaurantesSimulator = lazy(() => import('./RestaurantesSimulator'));
 const LogisticaSimulator = lazy(() => import('./LogisticaSimulator'));
+const BiometriaSimulator = lazy(() => import('./BiometriaSimulator'));
 
 const INDUSTRIES = [
   {
@@ -133,6 +137,21 @@ const INDUSTRIES = [
       { label: '2. Mapa GPS', icon: Navigation },
       { label: '3. Firma POD', icon: ShieldCheck }
     ]
+  },
+  {
+    id: 'biometria',
+    label: 'Biometría',
+    icon: ScanFace,
+    categoryFilter: 'saas',
+    url: 'acceso.pe/biometria',
+    photo: '/solutions/biometria-access.webp',
+    photoAlt: 'Validación biométrica facial',
+    photoBadge: 'Acceso Facial · Asistencia y DNI',
+    modules: [
+      { label: '1. Tu foto', icon: ScanFace },
+      { label: '2. Cámara', icon: Camera },
+      { label: '3. Resultado', icon: ShieldCheck }
+    ]
   }
 ];
 
@@ -151,12 +170,14 @@ const MARQUEE_STACK = [
   { name: 'Google Cloud', icon: GoogleCloudLogo }
 ];
 
-const TechLaunchpad = ({ onSelectCategory }) => {
+const TechLaunchpad = ({ onSelectCategory, controlledIndustry, onSelectIndustry }) => {
   const containerRef = useRef(null);
   const isInView = useInView(containerRef, { amount: 0.22 });
   const prefersReduced = useReducedMotion();
 
-  const [industryId, setIndustryId] = useState('emprendedores');
+  const [localIndustryId, setLocalIndustryId] = useState('emprendedores');
+  const industryId = controlledIndustry ?? localIndustryId;
+  const setIndustryId = onSelectIndustry ?? setLocalIndustryId;
   const [screen, setScreen] = useState(0);
   const [autoGuide, setAutoGuide] = useState(true);
   const [btnPreset, setBtnPreset] = useState('capsula');
@@ -210,10 +231,13 @@ const TechLaunchpad = ({ onSelectCategory }) => {
   // 5. Emprendedores (POS + Yape QR + TanStack Ventas + Recharts Caja)
   const emprendedoresPos = useEmprendedoresPos();
 
+  // 6. Biometría Facial (ResNet-34 128-D + Liveness + Anti-Spoof)
+  const biometriaSim = useBiometriaSim();
+
   const active = INDUSTRIES.find((i) => i.id === industryId) || INDUSTRIES[0];
 
   useEffect(() => {
-    if (!autoGuide || !isInView || prefersReduced) return;
+    if (!autoGuide || !isInView || prefersReduced || industryId === 'biometria') return;
     const timer = setInterval(() => {
       setScreen((prev) => (prev + 1) % 3);
     }, 6400);
@@ -250,6 +274,9 @@ const TechLaunchpad = ({ onSelectCategory }) => {
     }
     if (industryId === 'restaurantes') {
       return restauranteSim.sidebarSummary;
+    }
+    if (industryId === 'biometria') {
+      return biometriaSim.sidebarSummary;
     }
     return logisticaSim.sidebarSummary;
   };
@@ -314,10 +341,25 @@ const TechLaunchpad = ({ onSelectCategory }) => {
     }
 
     // ================= 4. LOGÍSTICA =================
+    if (industryId === 'logistica') {
+      return (
+        <Suspense fallback={<div style={{ minHeight: '280px' }} aria-hidden="true" />}>
+          <LogisticaSimulator
+            sim={logisticaSim}
+            screen={screen}
+            onSwitchModule={handleSwitchModule}
+            stopGuide={stopGuide}
+            showNotice={showNotice}
+          />
+        </Suspense>
+      );
+    }
+
+    // ================= 5. BIOMETRÍA =================
     return (
       <Suspense fallback={<div style={{ minHeight: '280px' }} aria-hidden="true" />}>
-        <LogisticaSimulator
-          sim={logisticaSim}
+        <BiometriaSimulator
+          sim={biometriaSim}
           screen={screen}
           onSwitchModule={handleSwitchModule}
           stopGuide={stopGuide}
@@ -478,7 +520,7 @@ const TechLaunchpad = ({ onSelectCategory }) => {
             </AnimatePresence>
 
             <motion.div
-              key={`${active.id}-${screen}`}
+              key={active.id === 'biometria' ? active.id : `${active.id}-${screen}`}
               initial={prefersReduced ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.22, ease: APPLE_EASE }}

@@ -14,6 +14,13 @@ export default defineConfig({
           if (id.includes('node_modules/framer-motion')) {
             return 'vendor-motion';
           }
+          if (
+            id.includes('node_modules/@vladmandic/human') ||
+            id.includes('node_modules/@vladmandic/face-api') ||
+            id.includes('node_modules/tesseract.js')
+          ) {
+            return 'vendor-biometrics';
+          }
           return undefined;
         }
       }
