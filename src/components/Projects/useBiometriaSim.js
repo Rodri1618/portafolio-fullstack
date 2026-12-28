@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { getBiometricEngines } from './biometricEngine';
+import { getBiometricEngines, getFaceApiEngine } from './biometricEngine';
 
 export const BIOMETRIA_USE_CASES = [
   { id: 'asistencia', label: 'Asistencia', actionLabel: 'Marcar ingreso', defaultUser: 'Carlos Mendoza' },
@@ -23,6 +23,7 @@ function formatTimeNow() {
  */
 export function useBiometriaSim() {
   const enginesRef = useRef(null);
+  const faceApiRef = useRef(null);
 
   const [useCaseId, setUseCaseId] = useState('dni');
   const [userName, setUserName] = useState('Andrea Paredes');
@@ -50,19 +51,39 @@ export function useBiometriaSim() {
   const activeThreshold =
     enrolled?.source === 'file' ? MATCH_THRESHOLD_DOCUMENT : MATCH_THRESHOLD_SELFIE;
 
+  const ensureFaceApi = useCallback(async () => {
+    if (faceApiRef.current) return faceApiRef.current;
+    setEngineStatus('loading');
+    setEngineMessage('Cargando...');
+    try {
+      const faceapi = await getFaceApiEngine((msg) => setEngineMessage(msg));
+      faceApiRef.current = faceapi;
+      if (!enginesRef.current) {
+        setEngineStatus('faceapi-ready');
+        setEngineMessage('Listo para foto');
+      }
+      return faceapi;
+    } catch (err) {
+      setEngineStatus('error');
+      setEngineMessage('Reintentar carga');
+      throw err;
+    }
+  }, []);
+
   const ensureEngines = useCallback(async () => {
     if (enginesRef.current) return enginesRef.current;
     setEngineStatus('loading');
     setEngineMessage('Cargando...');
     try {
       const engines = await getBiometricEngines((msg) => setEngineMessage(msg));
+      faceApiRef.current = engines.faceapi;
       enginesRef.current = engines;
       setEngineStatus('ready');
       setEngineMessage('Listo');
       return engines;
     } catch (err) {
       setEngineStatus('error');
-      setEngineMessage('Error al cargar');
+      setEngineMessage('Reintentar carga');
       throw err;
     }
   }, []);
@@ -91,6 +112,8 @@ export function useBiometriaSim() {
 
   return {
     enginesRef,
+    faceApiRef,
+    ensureFaceApi,
     ensureEngines,
     engineStatus,
     engineMessage,

@@ -2694,8 +2694,20 @@
   border-color: var(--accent-primary);
 }
 
-.bio-sim-hidden-input {
-  display: none;
+.bio-sim-sr-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.bio-spin {
+  animation: txSpin 0.9s linear infinite;
 }
 
 /* Desktop 4:3 Camera Split */
@@ -2721,10 +2733,18 @@
 }
 
 .bio-sim-video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   transform: scaleX(-1);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bio-sim-video.is-active {
+  opacity: 1;
 }
 
 .bio-sim-canvas {
@@ -2781,6 +2801,8 @@
 }
 
 .bio-sim-empty {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;

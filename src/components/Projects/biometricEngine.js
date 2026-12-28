@@ -3,8 +3,27 @@
 // - @vladmandic/face-api: ResNet-34 (128-D faceRecognitionNet) for high-separation 1:1 ID matching
 // All models are self-hosted in /models/human/ and /models/faceapi/.
 
-let enginesPromise = null;
-let cachedEngines = null;
+let faceApiPromise = null;
+let cachedFaceApi = null;
+let humanPromise = null;
+let cachedHuman = null;
+
+function isLikelyMobileDevice() {
+  if (typeof navigator === 'undefined') return false;
+  if (/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return true;
+  if (typeof window !== 'undefined' && navigator.maxTouchPoints > 1 && window.innerWidth <= 900) {
+    return true;
+  }
+  return false;
+}
+
+function withTimeout(promise, ms, label = 'Timeout') {
+  let timerId;
+  const timeoutPromise = new Promise((_, reject) => {
+    timerId = setTimeout(() => reject(new Error(label)), ms);
+  });
+  return Promise.race([promise, timeoutPromise]).finally(() => clearTimeout(timerId));
+}
 
 const HUMAN_FACE_CONFIG = {
   enabled: true,
@@ -42,8 +61,13 @@ function detectPreferredHumanBackend() {
   if (typeof document === 'undefined') return 'cpu';
   try {
     const testCanvas = document.createElement('canvas');
-    if (testCanvas.getContext('webgl2')) return 'humangl';
-    if (testCanvas.getContext('webgl') || testCanvas.getContext('experimental-webgl')) {
+    const mobile = isLikelyMobileDevice();
+    if (!mobile && testCanvas.getContext('webgl2')) return 'humangl';
+    if (
+      testCanvas.getContext('webgl2') ||
+      testCanvas.getContext('webgl') ||
+      testCanvas.getContext('experimental-webgl')
+    ) {
       return 'webgl';
     }
   } catch {
@@ -52,19 +76,54 @@ function detectPreferredHumanBackend() {
   return 'cpu';
 }
 
-export async function getBiometricEngines(onProgress) {
-  if (cachedEngines) return cachedEngines;
-  if (enginesPromise) return enginesPromise;
+export async function getFaceApiEngine(onProgress) {
+  if (cachedFaceApi) return cachedFaceApi;
+  if (faceApiPromise) return faceApiPromise;
 
-  enginesPromise = (async () => {
-    onProgress?.('Cargando modelos...');
-    const [humanMod, faceApiMod] = await Promise.all([
-      import('@vladmandic/human'),
-      import('@vladmandic/face-api')
-    ]);
-
-    const HumanCtor = humanMod.Human || humanMod.default;
+  faceApiPromise = (async () => {
+    onProgress?.('Cargando lector facial...');
+    const faceApiMod = await import('@vladmandic/face-api');
     const faceapi = faceApiMod.default?.nets ? faceApiMod.default : faceApiMod;
+
+    try {
+      const webglOk = await withTimeout(faceapi.tf.setBackend('webgl'), 5000, 'WebGL timeout');
+      if (!webglOk) await faceapi.tf.setBackend('cpu');
+    } catch {
+      await faceapi.tf.setBackend('cpu');
+    }
+    await withTimeout(faceapi.tf.ready(), 8000, 'TF ready timeout');
+
+    const modelUri = '/models/faceapi';
+    await withTimeout(
+      Promise.all([
+        faceapi.nets.ssdMobilenetv1.loadFromUri(modelUri),
+        faceapi.nets.faceLandmark68Net.loadFromUri(modelUri),
+        faceapi.nets.faceRecognitionNet.loadFromUri(modelUri)
+      ]),
+      22000,
+      'Modelos faciales tardaron demasiado'
+    );
+
+    cachedFaceApi = faceapi;
+    return cachedFaceApi;
+  })();
+
+  try {
+    return await faceApiPromise;
+  } catch (err) {
+    faceApiPromise = null;
+    throw err;
+  }
+}
+
+export async function getHumanEngine(onProgress) {
+  if (cachedHuman) return cachedHuman;
+  if (humanPromise) return humanPromise;
+
+  humanPromise = (async () => {
+    onProgress?.('Cargando detector en vivo...');
+    const humanMod = await import('@vladmandic/human');
+    const HumanCtor = humanMod.Human || humanMod.default;
 
     const preferredBackend = detectPreferredHumanBackend();
     const humanConfig = {
@@ -74,9 +133,9 @@ export async function getBiometricEngines(onProgress) {
       validateModels: false,
       debug: false,
       async: true,
-      warmup: 'face',
+      warmup: 'none',
       cacheSensitivity: 0.65,
-      filter: { enabled: true, equalization: false },
+      filter: { enabled: !isLikelyMobileDevice(), equalization: false },
       face: HUMAN_FACE_CONFIG,
       body: { enabled: false },
       hand: { enabled: false },
@@ -85,52 +144,39 @@ export async function getBiometricEngines(onProgress) {
       segmentation: { enabled: false }
     };
 
-    const initHuman = async () => {
-      let instance = new HumanCtor(humanConfig);
-      try {
-        await instance.init();
-        await instance.load();
-      } catch {
-        instance = new HumanCtor({ ...humanConfig, backend: 'cpu' });
-        await instance.init();
-        await instance.load();
-      }
-      try {
-        await instance.warmup();
-      } catch {
-        // Warmup is optional
-      }
+    const loadWithBackend = async (cfg) => {
+      const instance = new HumanCtor(cfg);
+      await withTimeout(instance.init(), 10000, 'Human init timeout');
+      await withTimeout(instance.load(), 22000, 'Human load timeout');
       return instance;
     };
 
-    const initFaceApi = async () => {
-      try {
-        await faceapi.tf.setBackend('webgl');
-      } catch {
-        await faceapi.tf.setBackend('cpu');
-      }
-      await faceapi.tf.ready();
+    let instance;
+    try {
+      instance = await loadWithBackend(humanConfig);
+    } catch {
+      instance = await loadWithBackend({ ...humanConfig, backend: 'cpu' });
+    }
 
-      const modelUri = '/models/faceapi';
-      await Promise.all([
-        faceapi.nets.ssdMobilenetv1.loadFromUri(modelUri),
-        faceapi.nets.faceLandmark68Net.loadFromUri(modelUri),
-        faceapi.nets.faceRecognitionNet.loadFromUri(modelUri)
-      ]);
-      return faceapi;
-    };
-
-    const [human, loadedFaceApi] = await Promise.all([initHuman(), initFaceApi()]);
-    cachedEngines = { human, faceapi: loadedFaceApi };
-    return cachedEngines;
+    cachedHuman = instance;
+    return cachedHuman;
   })();
 
   try {
-    return await enginesPromise;
+    return await humanPromise;
   } catch (err) {
-    enginesPromise = null;
+    humanPromise = null;
     throw err;
   }
+}
+
+export async function getBiometricEngines(onProgress) {
+  if (cachedFaceApi && cachedHuman) {
+    return { faceapi: cachedFaceApi, human: cachedHuman };
+  }
+  const faceapi = await getFaceApiEngine(onProgress);
+  const human = await getHumanEngine(onProgress);
+  return { faceapi, human };
 }
 
 function renderRotatedCanvas(source, angleDeg = 0) {
@@ -139,7 +185,7 @@ function renderRotatedCanvas(source, angleDeg = 0) {
   if (!srcW || !srcH) return null;
 
   const swap = angleDeg === 90 || angleDeg === 270;
-  const maxDim = 1280;
+  const maxDim = 1024;
   const scale = Math.min(1, maxDim / Math.max(srcW, srcH));
   const w = Math.round((swap ? srcH : srcW) * scale);
   const h = Math.round((swap ? srcW : srcH) * scale);
@@ -276,6 +322,9 @@ export async function extractBiometricProfile(engines, mediaSource, options = {}
   for (const angle of angles) {
     const candidate = renderRotatedCanvas(mediaSource, angle);
     if (!candidate) continue;
+
+    // Yield to browser paint loop between rotations on mobile
+    await new Promise((r) => setTimeout(r, 0));
 
     const dets = await faceapi
       .detectAllFaces(candidate, new faceapi.SsdMobilenetv1Options({ minConfidence: 0.2 }))

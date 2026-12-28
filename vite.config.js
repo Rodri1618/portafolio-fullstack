@@ -14,12 +14,14 @@ export default defineConfig({
           if (id.includes('node_modules/framer-motion')) {
             return 'vendor-motion';
           }
-          if (
-            id.includes('node_modules/@vladmandic/human') ||
-            id.includes('node_modules/@vladmandic/face-api') ||
-            id.includes('node_modules/tesseract.js')
-          ) {
-            return 'vendor-biometrics';
+          if (id.includes('node_modules/@vladmandic/face-api')) {
+            return 'vendor-faceapi';
+          }
+          if (id.includes('node_modules/@vladmandic/human')) {
+            return 'vendor-human';
+          }
+          if (id.includes('node_modules/tesseract.js')) {
+            return 'vendor-tesseract';
           }
           return undefined;
         }

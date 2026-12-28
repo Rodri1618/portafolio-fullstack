@@ -34,12 +34,21 @@ import {
 } from './useBiometriaSim';
 
 const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
+const ENROLL_INPUT_ID = 'bio-enroll-file-input';
+const VERIFY_INPUT_ID = 'bio-verify-file-input';
 
 function loadImageElement(src) {
   return new Promise((resolve, reject) => {
     const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error('Imagen inválida'));
+    const timer = setTimeout(() => reject(new Error('Imagen tardó demasiado')), 15000);
+    img.onload = () => {
+      clearTimeout(timer);
+      resolve(img);
+    };
+    img.onerror = () => {
+      clearTimeout(timer);
+      reject(new Error('Imagen inválida'));
+    };
     img.src = src;
   });
 }
@@ -65,6 +74,7 @@ export default function BiometriaSimulator({ sim, screen, onSwitchModule, stopGu
   const prefersReduced = useReducedMotion();
   const {
     enginesRef,
+    ensureFaceApi,
     ensureEngines,
     engineStatus,
     engineMessage,
@@ -101,12 +111,11 @@ export default function BiometriaSimulator({ sim, screen, onSwitchModule, stopGu
   const lastFaceBoxRef = useRef(null);
   const liveSimRef = useRef(0);
 
-  const enrollInputRef = useRef(null);
-  const verifyPhotoInputRef = useRef(null);
-
   const [cameraActive, setCameraActive] = useState(false);
+  const [cameraStarting, setCameraStarting] = useState(false);
   const [cameraError, setCameraError] = useState('');
   const [isDragging, setIsDragging] = useState(false);
+  const [isProcessingFile, setIsProcessingFile] = useState(false);
   const [isReadingName, setIsReadingName] = useState(false);
   const [stepDir, setStepDir] = useState(1);
   const nameEditedRef = useRef(false);
@@ -133,8 +142,8 @@ export default function BiometriaSimulator({ sim, screen, onSwitchModule, stopGu
   }, [showMesh]);
 
   useEffect(() => {
-    ensureEngines().catch(() => {});
-  }, [ensureEngines]);
+    ensureFaceApi().catch(() => {});
+  }, [ensureFaceApi]);
 
   const releaseCameraTracks = useCallback(() => {
     if (rafRef.current) {
@@ -184,30 +193,28 @@ export default function BiometriaSimulator({ sim, screen, onSwitchModule, stopGu
     stopGuide();
     setCameraError('');
 
-    try {
-      await ensureEngines();
-    } catch {
-      setCameraError('Error al cargar modelos.');
-      return;
-    }
-
     if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
       setCameraError('Sin acceso a cámara.');
       return;
     }
 
+    setCameraStarting(true);
+    // Warm up biometric engines in parallel so getUserMedia preserves user-tap activation on mobile
+    ensureEngines().catch(() => {});
+
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 720 } },
+        video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
         audio: false
       });
       streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        await videoRef.current.play();
-      }
       setCameraActive(true);
       setLivenessStep(enrolledRef.current ? 'center' : 'idle');
+
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+        await videoRef.current.play().catch(() => {});
+      }
     } catch (err) {
       const name = err?.name || '';
       if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
@@ -217,6 +224,8 @@ export default function BiometriaSimulator({ sim, screen, onSwitchModule, stopGu
       } else {
         setCameraError('No se pudo abrir la cámara.');
       }
+    } finally {
+      setCameraStarting(false);
     }
   };
 
@@ -380,18 +389,16 @@ export default function BiometriaSimulator({ sim, screen, onSwitchModule, stopGu
   const processEnrollFile = async (file) => {
     if (!file || !validateImageUpload(file)) return;
     stopGuide();
-    let engines;
-    try {
-      engines = await ensureEngines();
-    } catch {
-      showNotice('Error cargando modelos', 'info');
-      return;
-    }
+    setIsProcessingFile(true);
 
     const objectUrl = URL.createObjectURL(file);
     try {
-      const img = await loadImageElement(objectUrl);
-      const profile = await extractBiometricProfile(engines, img, { isStaticDocument: true });
+      const [faceapi, img] = await Promise.all([ensureFaceApi(), loadImageElement(objectUrl)]);
+      const profile = await extractBiometricProfile(
+        { faceapi, human: null },
+        img,
+        { isStaticDocument: true }
+      );
       if (!profile.ok) {
         showNotice(profile.reason, 'info');
         return;
@@ -426,9 +433,10 @@ export default function BiometriaSimulator({ sim, screen, onSwitchModule, stopGu
           setIsReadingName(false);
         });
     } catch {
-      showNotice('No se pudo leer la imagen', 'info');
+      showNotice('No se pudo leer la imagen. Intenta con JPG o PNG.', 'info');
     } finally {
       URL.revokeObjectURL(objectUrl);
+      setIsProcessingFile(false);
     }
   };
 
@@ -484,20 +492,24 @@ export default function BiometriaSimulator({ sim, screen, onSwitchModule, stopGu
     if (!file || !enrolled || !validateImageUpload(file)) return;
 
     stopGuide();
-    const engines = await ensureEngines().catch(() => null);
-    if (!engines) return;
+    const faceapi = await ensureFaceApi().catch(() => null);
+    if (!faceapi) return;
 
     const objectUrl = URL.createObjectURL(file);
     try {
       const img = await loadImageElement(objectUrl);
-      const profile = await extractBiometricProfile(engines, img, { isStaticDocument: true });
+      const profile = await extractBiometricProfile(
+        { faceapi, human: null },
+        img,
+        { isStaticDocument: true }
+      );
       if (!profile.ok) {
         showNotice(profile.reason, 'info');
         return;
       }
 
       const simPct = Math.round(
-        compareDescriptors(engines.faceapi, profile.descriptor, enrolled.descriptors) * 100
+        compareDescriptors(faceapi, profile.descriptor, enrolled.descriptors) * 100
       );
       const passed = simPct >= activeThreshold;
       const realPct = profile.realScore !== null ? Math.round(profile.realScore * 100) : null;
@@ -601,21 +613,10 @@ export default function BiometriaSimulator({ sim, screen, onSwitchModule, stopGu
 
           <div className="bio-sim-setup-grid">
             <div>
-              <div
-                role="button"
-                tabIndex={0}
+              <label
+                htmlFor={ENROLL_INPUT_ID}
                 className={`bio-sim-dropzone ${isDragging ? 'is-drag' : ''} ${enrolled ? 'is-ready' : ''}`}
-                onClick={() => {
-                  stopGuide();
-                  enrollInputRef.current?.click();
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    stopGuide();
-                    enrollInputRef.current?.click();
-                  }
-                }}
+                onClick={stopGuide}
                 onDragOver={(e) => {
                   e.preventDefault();
                   setIsDragging(true);
@@ -623,7 +624,15 @@ export default function BiometriaSimulator({ sim, screen, onSwitchModule, stopGu
                 onDragLeave={() => setIsDragging(false)}
                 onDrop={handleDropEnroll}
               >
-                {enrolled ? (
+                {isProcessingFile ? (
+                  <>
+                    <div className="bio-sim-drop-icon">
+                      <RefreshCw size={20} className="bio-spin" />
+                    </div>
+                    <strong>Analizando imagen...</strong>
+                    <span>Detectando rostro localmente</span>
+                  </>
+                ) : enrolled ? (
                   <>
                     {enrolled.avatar && (
                       <img src={enrolled.avatar} alt={enrolled.name} className="bio-sim-drop-avatar" />
@@ -640,15 +649,15 @@ export default function BiometriaSimulator({ sim, screen, onSwitchModule, stopGu
                       <ImagePlus size={20} />
                     </div>
                     <strong>Sube una foto o tu DNI</strong>
-                    <span>Clic o arrastra aquí</span>
+                    <span>Toca para elegir o arrastra aquí</span>
                   </>
                 )}
-              </div>
+              </label>
               <input
-                ref={enrollInputRef}
+                id={ENROLL_INPUT_ID}
                 type="file"
                 accept="image/*"
-                className="bio-sim-hidden-input"
+                className="bio-sim-sr-input"
                 onChange={handleEnrollFromFile}
               />
             </div>
@@ -757,15 +766,15 @@ export default function BiometriaSimulator({ sim, screen, onSwitchModule, stopGu
             <div className="bio-sim-stage">
               <video
                 ref={videoRef}
-                className="bio-sim-video"
+                className={`bio-sim-video ${cameraActive ? 'is-active' : ''}`}
+                autoPlay
                 playsInline
                 muted
-                style={{ display: cameraActive ? 'block' : 'none' }}
               />
               <canvas
                 ref={canvasRef}
                 className="bio-sim-canvas"
-                style={{ display: cameraActive ? 'block' : 'none' }}
+                style={{ opacity: cameraActive ? 1 : 0 }}
               />
 
               {cameraActive && <div className={`bio-sim-oval ${ovalTone}`} aria-hidden="true" />}
@@ -786,7 +795,9 @@ export default function BiometriaSimulator({ sim, screen, onSwitchModule, stopGu
 
               {cameraActive ? (
                 <div className="bio-sim-hud">
-                  <span>{telemetry.gestureHint}</span>
+                  <span>
+                    {engineStatus === 'ready' ? telemetry.gestureHint : 'Activando detector facial...'}
+                  </span>
                   {enrolled && (
                     <span className="bio-sim-hud-score">{telemetry.similarity}%</span>
                   )}
@@ -799,10 +810,10 @@ export default function BiometriaSimulator({ sim, screen, onSwitchModule, stopGu
                     type="button"
                     className="sys-primary-btn"
                     onClick={startCamera}
-                    disabled={engineStatus === 'error'}
+                    disabled={cameraStarting}
                   >
                     <Camera size={13} />
-                    <span>{engineStatus === 'loading' ? 'Cargando...' : 'Activar cámara'}</span>
+                    <span>{cameraStarting ? 'Abriendo cámara...' : 'Activar cámara'}</span>
                   </button>
                 </div>
               )}
@@ -856,20 +867,16 @@ export default function BiometriaSimulator({ sim, screen, onSwitchModule, stopGu
               )}
 
               {enrolled && (
-                <button
-                  type="button"
-                  className="bio-sim-text-link"
-                  onClick={() => verifyPhotoInputRef.current?.click()}
-                >
+                <label htmlFor={VERIFY_INPUT_ID} className="bio-sim-text-link">
                   <span>¿Sin cámara? Comparar con otra foto</span>
-                </button>
+                </label>
               )}
 
               <input
-                ref={verifyPhotoInputRef}
+                id={VERIFY_INPUT_ID}
                 type="file"
                 accept="image/*"
-                className="bio-sim-hidden-input"
+                className="bio-sim-sr-input"
                 onChange={handleVerifyFromFile}
               />
             </div>
