@@ -33,6 +33,8 @@ import {
   MATCH_THRESHOLD_SELFIE
 } from './useBiometriaSim';
 
+const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
+
 function loadImageElement(src) {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -363,8 +365,20 @@ export default function BiometriaSimulator({ sim, screen, onSwitchModule, stopGu
     };
   }, [screen, cameraActive, engineStatus, enginesRef, setLivenessStep, setTelemetry]);
 
+  const validateImageUpload = (file) => {
+    if (file.type && !file.type.startsWith('image/')) {
+      showNotice('Selecciona un archivo de imagen válido', 'info');
+      return false;
+    }
+    if (file.size > MAX_IMAGE_BYTES) {
+      showNotice('La imagen supera el límite de 15 MB', 'info');
+      return false;
+    }
+    return true;
+  };
+
   const processEnrollFile = async (file) => {
-    if (!file) return;
+    if (!file || !validateImageUpload(file)) return;
     stopGuide();
     let engines;
     try {
@@ -428,7 +442,7 @@ export default function BiometriaSimulator({ sim, screen, onSwitchModule, stopGu
     e.preventDefault();
     setIsDragging(false);
     const file = e.dataTransfer?.files?.[0];
-    if (file && file.type.startsWith('image/')) {
+    if (file) {
       await processEnrollFile(file);
     }
   };
@@ -467,7 +481,7 @@ export default function BiometriaSimulator({ sim, screen, onSwitchModule, stopGu
   const handleVerifyFromFile = async (e) => {
     const file = e.target.files?.[0];
     e.target.value = '';
-    if (!file || !enrolled) return;
+    if (!file || !enrolled || !validateImageUpload(file)) return;
 
     stopGuide();
     const engines = await ensureEngines().catch(() => null);
